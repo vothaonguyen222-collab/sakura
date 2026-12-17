@@ -460,49 +460,96 @@
     .chibi-talk-img { width: 62px; height: 70px; object-fit: contain; flex-shrink: 0; }
     .chibi-talk-txt { font-size: 0.9rem; line-height: 1.55; }
 
-    /* ================= DEDICATED TREE GARDEN PAGE (VƯỜN CÂY) ================= */
+    /* ================= DEDICATED TREE GARDEN PAGE (VÒNG ĐỜI CÂY ANH ĐÀO) ================= */
     .garden-layout {
       display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 26px;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 24px;
       align-items: stretch;
     }
-    @media (max-width: 860px) { .garden-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 880px) { .garden-layout { grid-template-columns: 1fr; } }
 
     .tree-canvas-card {
+      --wind-speed: 1;
+      --wind-amp: 1;
       position: relative;
       border-radius: 26px;
       border: 2px solid var(--pink-border);
-      background: linear-gradient(180deg, #fff0f6 0%, #fef9fb 65%, #eefaf0 100%);
-      padding: 24px 20px 18px;
+      background: linear-gradient(180deg, #fff5f8 0%, #fdfbf7 66%, #eef8ec 100%);
+      padding: 18px 18px 16px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      min-height: 410px;
+      min-height: 455px;
       overflow: hidden;
     }
+    .tree-canvas-card.wind-strong {
+      --wind-speed: 0.62;
+      --wind-amp: 1.85;
+    }
     html.dark .tree-canvas-card {
-      background: linear-gradient(180deg, #2d1b2c 0%, #231a27 68%, #1a2a24 100%);
+      background: linear-gradient(180deg, #2d1b2c 0%, #241c27 68%, #1a2a23 100%);
     }
 
+    .tree-top-bar {
+      width: 100%;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      z-index: 3;
+    }
     .tree-stage-pill {
-      align-self: flex-start;
       background: var(--card-white);
       border: 1.5px solid var(--pink-border);
       color: var(--pink-deep);
-      padding: 5px 14px;
+      padding: 5px 13px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       font-weight: 800;
-      z-index: 2;
+    }
+    .stage-quick-dots {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      z-index: 3;
+    }
+    .stage-dot-btn {
+      width: 28px;
+      height: 28px;
+      padding: 0;
+      border-radius: 50%;
+      font-size: 0.76rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--card-white);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+    }
+    .stage-dot-btn.unlocked {
+      color: var(--pink-deep);
+      border-color: var(--pink-border);
+    }
+    .stage-dot-btn.active {
+      background: var(--pink-main);
+      border-color: var(--pink-main);
+      color: #ffffff;
+      box-shadow: 0 3px 10px rgba(236, 72, 153, 0.32);
+    }
+    .stage-dot-btn.locked {
+      opacity: 0.42;
+      cursor: not-allowed;
     }
 
     .tree-svg-wrap {
       position: relative;
       width: 100%;
-      max-width: 360px;
-      height: 295px;
+      max-width: 440px;
+      height: 325px;
       display: flex;
       align-items: flex-end;
       justify-content: center;
@@ -512,14 +559,122 @@
       height: 100%;
       overflow: visible;
     }
-    @keyframes gentleSway {
-      0%, 100% { transform: rotate(0deg); }
-      50% { transform: rotate(1.4deg); }
+
+    /* Multi-layered natural wind sway animations */
+    @keyframes trunkWindSway {
+      0%, 100% { transform: rotate(calc(-0.65deg * var(--wind-amp))); }
+      38% { transform: rotate(calc(1.45deg * var(--wind-amp))); }
+      70% { transform: rotate(calc(0.45deg * var(--wind-amp))); }
     }
-    .tree-canopy-group {
-      transform-origin: 180px 235px;
-      animation: gentleSway 4.8s ease-in-out infinite;
+    @keyframes boughWindLeft {
+      0%, 100% { transform: rotate(calc(-1.1deg * var(--wind-amp))); }
+      44% { transform: rotate(calc(2.5deg * var(--wind-amp))); }
+      76% { transform: rotate(calc(0.85deg * var(--wind-amp))); }
     }
+    @keyframes boughWindCenter {
+      0%, 100% { transform: rotate(calc(-0.95deg * var(--wind-amp))) translateX(0px); }
+      48% { transform: rotate(calc(2.3deg * var(--wind-amp))) translateX(calc(1.8px * var(--wind-amp))); }
+    }
+    @keyframes boughWindRight {
+      0%, 100% { transform: rotate(calc(-0.75deg * var(--wind-amp))); }
+      42% { transform: rotate(calc(2.8deg * var(--wind-amp))); }
+      78% { transform: rotate(calc(1.05deg * var(--wind-amp))); }
+    }
+    @keyframes seedlingWindSway {
+      0%, 100% { transform: rotate(calc(-2.1deg * var(--wind-amp))); }
+      45% { transform: rotate(calc(4.0deg * var(--wind-amp))); }
+      75% { transform: rotate(calc(1.2deg * var(--wind-amp))); }
+    }
+    @keyframes leafFlutterA {
+      0%, 100% { transform: rotate(calc(-2.3deg * var(--wind-amp))); }
+      50% { transform: rotate(calc(3.6deg * var(--wind-amp))); }
+    }
+    @keyframes leafFlutterB {
+      0%, 100% { transform: rotate(calc(1.9deg * var(--wind-amp))); }
+      50% { transform: rotate(calc(-3.3deg * var(--wind-amp))); }
+    }
+    @keyframes cherryPendulum {
+      0%, 100% { transform: rotate(calc(-3.4deg * var(--wind-amp))); }
+      48% { transform: rotate(calc(6.4deg * var(--wind-amp))); }
+      76% { transform: rotate(calc(1.6deg * var(--wind-amp))); }
+    }
+    @keyframes grassWindSway {
+      0%, 100% { transform: skewX(calc(-4deg * var(--wind-amp))); }
+      50% { transform: skewX(calc(10deg * var(--wind-amp))); }
+    }
+    @keyframes breezeStream {
+      0% { stroke-dashoffset: 180; opacity: 0; }
+      22% { opacity: 0.55; }
+      75% { opacity: 0.42; }
+      100% { stroke-dashoffset: -180; opacity: 0; }
+    }
+    @keyframes petalDrift {
+      0% { opacity: 0; transform: translate(0px, 0px) rotate(0deg) scale(0.85); }
+      15% { opacity: 0.95; }
+      85% { opacity: 0.9; }
+      100% { opacity: 0; transform: translate(calc(76px * var(--wind-amp)), 118px) rotate(235deg) scale(1); }
+    }
+
+    .wind-trunk {
+      transform-box: view-box;
+      transform-origin: 185px 254px;
+      animation: trunkWindSway calc(4.8s * var(--wind-speed)) ease-in-out infinite;
+    }
+    .wind-seedling {
+      transform-box: view-box;
+      transform-origin: 210px 232px;
+      animation: seedlingWindSway calc(3.5s * var(--wind-speed)) ease-in-out infinite;
+    }
+    .wind-sapling {
+      transform-box: view-box;
+      transform-origin: 210px 248px;
+      animation: boughWindCenter calc(4.0s * var(--wind-speed)) ease-in-out infinite;
+    }
+    .wind-bough-l {
+      transform-box: view-box;
+      transform-origin: 158px 175px;
+      animation: boughWindLeft calc(3.7s * var(--wind-speed)) ease-in-out -0.8s infinite;
+    }
+    .wind-bough-c {
+      transform-box: view-box;
+      transform-origin: 185px 150px;
+      animation: boughWindCenter calc(4.2s * var(--wind-speed)) ease-in-out -1.9s infinite;
+    }
+    .wind-bough-r {
+      transform-box: view-box;
+      transform-origin: 212px 172px;
+      animation: boughWindRight calc(3.9s * var(--wind-speed)) ease-in-out -2.7s infinite;
+    }
+    .wind-flutter-a {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: leafFlutterA calc(2.5s * var(--wind-speed)) ease-in-out infinite;
+    }
+    .wind-flutter-b {
+      transform-box: fill-box;
+      transform-origin: 50% 90%;
+      animation: leafFlutterB calc(3.0s * var(--wind-speed)) ease-in-out -1.2s infinite;
+    }
+    .wind-cherry {
+      transform-box: fill-box;
+      transform-origin: 50% 5%;
+      animation: cherryPendulum calc(2.8s * var(--wind-speed)) ease-in-out infinite;
+    }
+    .wind-grass {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: grassWindSway calc(2.4s * var(--wind-speed)) ease-in-out infinite;
+    }
+    .wind-breeze-line {
+      stroke-dasharray: 85 210;
+      animation: breezeStream calc(4.3s * var(--wind-speed)) linear infinite;
+    }
+    .falling-petal {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: petalDrift calc(5.2s * var(--wind-speed)) ease-in-out infinite;
+    }
+
     @keyframes dropFall {
       0% { opacity: 0; transform: translateY(-25px); }
       35% { opacity: 1; }
@@ -531,48 +686,51 @@
 
     .garden-chibi-left {
       position: absolute;
-      left: 16px;
-      bottom: 18px;
-      height: 82px;
+      left: 12px;
+      bottom: 14px;
+      height: 76px;
       width: auto;
       object-fit: contain;
       filter: drop-shadow(0 5px 10px rgba(0,0,0,0.12));
+      z-index: 2;
     }
     .garden-chibi-right {
       position: absolute;
-      right: 16px;
-      bottom: 18px;
-      height: 78px;
+      right: 12px;
+      bottom: 14px;
+      height: 72px;
       width: auto;
       object-fit: contain;
       filter: drop-shadow(0 5px 10px rgba(0,0,0,0.12));
+      z-index: 2;
     }
 
     .garden-info-col {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
     .xp-box {
       background: var(--pink-soft);
       border: 1.5px solid var(--pink-border);
       border-radius: 22px;
-      padding: 20px 22px;
+      padding: 18px 20px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
     }
     .xp-box-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .xp-remain { font-size: 0.95rem; font-weight: 800; color: var(--pink-deep); }
+    .xp-remain { font-size: 0.92rem; font-weight: 800; color: var(--pink-deep); }
     .xp-pct-pill {
       background: var(--card-white);
       color: var(--pink-main);
       border: 1px solid var(--pink-border);
       font-weight: 900;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       padding: 4px 12px;
       border-radius: 999px;
+      flex-shrink: 0;
     }
     .xp-bar-track {
       width: 100%;
@@ -588,21 +746,25 @@
       border-radius: 999px;
       transition: width 0.45s ease;
     }
-    .xp-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+    .xp-meta { display: flex; justify-content: space-between; font-size: 0.79rem; color: var(--muted); font-weight: 700; }
 
     .stages-ladder {
       display: grid;
-      gap: 8px;
+      gap: 6px;
+      max-height: 360px;
+      overflow-y: auto;
+      padding-right: 3px;
     }
     .ladder-step {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 10px 14px;
-      border-radius: 15px;
+      gap: 10px;
+      padding: 8px 13px;
+      border-radius: 14px;
       border: 1.5px solid var(--border);
       background: var(--card-subtle);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       cursor: pointer;
       transition: all 0.16s;
     }
@@ -616,16 +778,18 @@
       font-weight: 800;
     }
     .ladder-step.locked {
-      opacity: 0.58;
+      opacity: 0.56;
       cursor: not-allowed;
     }
     .step-badge {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 800;
-      padding: 2px 10px;
+      padding: 2px 9px;
       border-radius: 999px;
       background: var(--pink-pill);
       color: var(--pink-deep);
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     /* ================= 2 CHẶNG HỌC & LESSON CARDS ================= */
@@ -1042,44 +1206,54 @@
       </div>
     </section>
 
-    <!-- PAGE 2: VƯỜN CÂY TRƯỞNG THÀNH RIÊNG BIỆT (6 CẤP ĐỘ TỰ NHIÊN) -->
+    <!-- PAGE 2: VÒNG ĐỜI CỦA CÂY ANH ĐÀO (8 GIAI ĐOẠN SINH HỌC & HIỆU ỨNG GIÓ LAY) -->
     <section id="page-garden" class="hidden">
       <div class="white-stage">
-        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
-          <div>
-            <h2 id="tree-stage-name" class="stage-title" style="margin-bottom:4px;">Cấp 1: Hạt giống trong đất</h2>
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:20px;">
+          <div style="max-width:650px;">
+            <div style="font-size:0.74rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:var(--pink-main);margin-bottom:3px;">
+              Vòng đời của cây anh đào (Life Cycle of a Cherry Tree)
+            </div>
+            <h2 id="tree-stage-name" class="stage-title" style="margin-bottom:4px;">1. Hạt (Seed)</h2>
             <p class="stage-sub" style="margin:0;">
-              Mỗi thẻ đánh dấu đã thuộc cộng <b>25 XP</b> và mỗi câu Quiz đúng cộng <b>15 XP</b>. Khi đủ điểm mỗi cấp, cây sẽ tự động nảy mầm, vươn thân gỗ, ra tán lá xanh, đơm hoa và kết trái.
+              Mỗi thẻ đã thuộc cộng <b>25 XP</b> và mỗi câu Quiz đúng cộng <b>15 XP</b>. Cây anh đào phát triển tự nhiên qua <b>8 giai đoạn</b> từ hạt giống, nảy mầm, cây non, trưởng thành, nở hoa anh đào, kết quả đến thu hoạch hạt và đung đưa theo làn gió.
             </p>
           </div>
-          <button class="primary" onclick="waterTreeEffect()">Tưới nước chăm cây</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+            <button id="btn-wind-toggle" onclick="toggleWindStrength()">Chế độ gió: Gió nhẹ</button>
+            <button id="btn-autoplay-cycle" onclick="toggleLifecycleAutoplay()">Trình chiếu vòng đời</button>
+            <button class="primary" onclick="waterTreeEffect()">Tưới nước chăm cây</button>
+          </div>
         </div>
 
         <div class="garden-layout">
-          <!-- Left: Natural Botanical SVG Tree Stage -->
-          <div class="tree-canvas-card">
-            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;">
-              <span id="tree-preview-badge" class="tree-stage-pill">Đang ở Cấp 1 / 6</span>
-              <button id="btn-reset-preview" class="sm hidden" onclick="exitStagePreview()">Quay về cấp hiện tại</button>
+          <!-- Left: 8-Stage Botanical Cherry Tree SVG Stage with Wind Physics -->
+          <div id="tree-canvas-card" class="tree-canvas-card">
+            <div class="tree-top-bar">
+              <span id="tree-preview-badge" class="tree-stage-pill">Giai đoạn 1 / 8</span>
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <div id="stage-quick-dots" class="stage-quick-dots"></div>
+                <button id="btn-reset-preview" class="sm hidden" onclick="exitStagePreview()">Về cấp hiện tại</button>
+              </div>
             </div>
 
             <div class="tree-svg-wrap">
-              <svg id="natural-tree-svg" class="tree-svg-main" viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg"></svg>
+              <svg id="natural-tree-svg" class="tree-svg-main" viewBox="0 0 430 305" xmlns="http://www.w3.org/2000/svg"></svg>
             </div>
 
             <img src="./assets/sakura.png" alt="Sakura" class="garden-chibi-left" />
             <img src="./assets/sasuke.png" alt="Sasuke" class="garden-chibi-right" />
 
-            <div id="tree-stage-desc" style="font-size:0.84rem;font-weight:700;color:var(--muted);text-align:center;z-index:2;max-width:75%;">
-              Hạt giống đã nằm ấm áp dưới đất mềm, sẵn sàng nảy mầm khi bạn hoàn thành những bài học đầu tiên.
+            <div id="tree-stage-desc" style="font-size:0.83rem;font-weight:700;color:var(--muted);text-align:center;z-index:2;max-width:74%;">
+              Hạt anh đào nằm ấm áp trong lớp đất mềm, tích tụ dưỡng chất chuẩn bị cho hành trình nảy mầm.
             </div>
           </div>
 
-          <!-- Right: XP Bar & 6 Growth Levels -->
+          <!-- Right: XP Bar & 8 Cherry Tree Lifecycle Levels -->
           <div class="garden-info-col">
             <div class="xp-box">
               <div class="xp-box-top">
-                <span id="xp-remain-label" class="xp-remain">Còn 150 XP để đạt Cấp 2: Nảy mầm non</span>
+                <span id="xp-remain-label" class="xp-remain">Còn 120 XP để đạt 2. Hạt nảy mầm</span>
                 <span id="xp-pct-badge" class="xp-pct-pill">0%</span>
               </div>
               <div class="xp-bar-track">
@@ -1092,7 +1266,7 @@
             </div>
 
             <div>
-              <label style="margin-bottom:8px;">Các giai đoạn phát triển của cây (nhấn vào cấp đã mở để xem lại):</label>
+              <label style="margin-bottom:7px;">8 giai đoạn vòng đời cây anh đào (nhấn vào giai đoạn đã mở để xem):</label>
               <div id="stages-ladder" class="stages-ladder"></div>
             </div>
           </div>
@@ -1417,6 +1591,18 @@
             <input type="password" id="login-pass" placeholder="Nhập mật khẩu của bạn" onkeydown="if(event.key==='Enter') doLogin()" />
           </div>
           <button id="btn-submit-login" class="primary" style="width:100%;padding:11px;" onclick="doLogin()">Đăng nhập và Đồng bộ tiến trình</button>
+
+          <div style="margin-top:4px;padding:12px 14px;border-radius:16px;background:var(--card-subtle);border:1.5px dashed var(--pink-border);display:grid;gap:7px;">
+            <div style="font-size:0.8rem;font-weight:800;color:var(--pink-deep);">
+              Tài khoản mẫu đã hoàn thành 100% (Mở khóa đủ 8 giai đoạn cây anh đào):
+            </div>
+            <div style="font-size:0.78rem;color:var(--muted);">
+              Email: <code>demo@sakura.vn</code> &nbsp;|&nbsp; Mật khẩu: <code>123456</code>
+            </div>
+            <button type="button" class="sm" style="justify-self:start;border-color:var(--pink-main);color:var(--pink-deep);" onclick="loginDemoAccount()">
+              Đăng nhập nhanh Tài khoản mẫu
+            </button>
+          </div>
         </div>
 
         <div id="form-register" class="hidden" style="display:grid;gap:11px;">
@@ -1537,197 +1723,543 @@
     })();
 
     // =========================================================================
-    // 2. NATURAL 6-STAGE BOTANICAL TREE GROWTH SYSTEM (REAL SVG ART)
+    // 2. 8-STAGE CHERRY TREE LIFECYCLE (VÒNG ĐỜI CỦA CÂY ANH ĐÀO) & WIND PHYSICS
     // =========================================================================
     const TREE_STAGES = [
       {
-        level: 1, min: 0, max: 150,
-        name: "Hạt giống trong đất",
-        next: "Cấp 2: Nảy mầm non",
-        desc: "Hạt giống nằm ấm áp trong lớp đất màu mỡ, bắt đầu bén những sợi rễ đầu tiên."
+        level: 1, min: 0, max: 120,
+        name: "Hạt (Seed)",
+        shortName: "Hạt",
+        next: "2. Hạt nảy mầm",
+        desc: "Hạt anh đào vỏ gỗ ấm áp nằm yên trong lòng đất màu mỡ, tích tụ dưỡng chất chuẩn bị cho hành trình nảy mầm."
       },
       {
-        level: 2, min: 150, max: 350,
-        name: "Nảy mầm non",
-        next: "Cấp 3: Cây con cứng cáp",
-        desc: "Mầm xanh non vươn lên khỏi mặt đất, xòe hai chiếc lá mầm đón ánh nắng."
+        level: 2, min: 120, max: 260,
+        name: "Hạt nảy mầm (Sprouting Seed)",
+        shortName: "Hạt nảy mầm",
+        next: "3. Cây mầm",
+        desc: "Lớp vỏ hạt tách nhẹ, những sợi rễ trắng đâm xuống lòng đất ẩm và chồi xanh non đầu tiên uốn cong vươn lên đón nắng."
       },
       {
-        level: 3, min: 350, max: 600,
-        name: "Cây con cứng cáp",
-        next: "Cấp 4: Cây trưởng thành tán xanh",
-        desc: "Thân cây bắt đầu hóa gỗ vững chãi, đâm nhánh nhỏ và ra nhiều lá xanh tươi."
+        level: 3, min: 260, max: 450,
+        name: "Cây mầm (Seedling)",
+        shortName: "Cây mầm",
+        next: "4. Cây non",
+        desc: "Bộ rễ tơ lan rộng dưới lòng đất, thân mầm vươn thẳng cùng 4 chiếc lá anh đào xanh nhọn có gân lá đung đưa nhẹ trong gió."
       },
       {
-        level: 4, min: 600, max: 900,
-        name: "Cây trưởng thành tán xanh",
-        next: "Cấp 5: Cây đơm hoa",
-        desc: "Thân gỗ lớn khỏe khoắn cùng vòm tán lá xanh rậm rạp đung đưa trong gió."
+        level: 4, min: 450, max: 700,
+        name: "Cây non (Sapling)",
+        shortName: "Cây non",
+        next: "5. Cây trưởng thành",
+        desc: "Thân cây bắt đầu hóa gỗ thanh mảnh, đâm nhiều cành nhánh nhỏ với những chùm lá anh đào non lay động theo từng cơn gió."
       },
       {
-        level: 5, min: 900, max: 1300,
-        name: "Cây đơm hoa",
-        next: "Cấp 6: Đại thụ kết trái",
-        desc: "Trên vòm lá xanh mướt, những chùm hoa hồng phấn bắt đầu bung nở rực rỡ."
+        level: 5, min: 700, max: 1000,
+        name: "Cây trưởng thành (Young Mature Tree)",
+        shortName: "Cây trưởng thành",
+        next: "6. Ra hoa anh đào",
+        desc: "Thân gỗ anh đào vững chãi phân cành rộng mở, nâng đỡ vòm tán lá xanh tươi dày đặc rì rào uốn mình theo làn gió."
       },
       {
-        level: 6, min: 1300, max: 2200,
-        name: "Đại thụ kết trái",
-        next: "Đỉnh cao viên mãn",
-        desc: "Cây đại thụ bám rễ sâu, tán lá xum xuê vừa nở hoa vừa trĩu quả ngọt chín mọng."
+        level: 6, min: 1000, max: 1350,
+        name: "Ra hoa anh đào (Blossoming / Flowering)",
+        shortName: "Ra hoa anh đào",
+        next: "7. Kết quả",
+        desc: "Toàn bộ vòm cây bung nở sắc hoa anh đào 5 cánh hồng phấn dịu dàng, những cánh hoa mỏng nhẹ bay theo làn gió xuân."
+      },
+      {
+        level: 7, min: 1350, max: 1700,
+        name: "Kết quả (Fruiting / Cherries)",
+        shortName: "Kết quả",
+        next: "8. Thu hoạch hạt & Tiếp tục chu kỳ",
+        desc: "Sau mùa hoa nở rộ, vòm lá xanh kết đầy từng chùm quả anh đào đỏ mọng bóng bẩy đung đưa trĩu cành trong gió."
+      },
+      {
+        level: 8, min: 1700, max: 2200,
+        name: "Thu hoạch hạt & Tiếp tục chu kỳ (Seeds / Cycle Restarts)",
+        shortName: "Thu hoạch hạt",
+        next: "Hoàn thành trọn vẹn vòng đời",
+        desc: "Quả anh đào chín mọng mang bên trong hạt giống hoàn chỉnh, khép lại vòng đời viên mãn và sẵn sàng tiếp tục chu kỳ mới."
       }
     ];
 
     let previewTreeLevel = null; // null = show user's actual earned level
+    let isStrongWind = false;
+    let lifecycleAutoTimer = null;
+
+    function toggleWindStrength() {
+      isStrongWind = !isStrongWind;
+      const card = document.getElementById("tree-canvas-card");
+      if (card) card.classList.toggle("wind-strong", isStrongWind);
+      const btn = document.getElementById("btn-wind-toggle");
+      if (btn) btn.textContent = isStrongWind ? "Chế độ gió: Gió xuân mạnh" : "Chế độ gió: Gió nhẹ";
+    }
+
+    function stopLifecycleAutoplay() {
+      if (lifecycleAutoTimer) {
+        clearInterval(lifecycleAutoTimer);
+        lifecycleAutoTimer = null;
+      }
+      const btn = document.getElementById("btn-autoplay-cycle");
+      if (btn) {
+        btn.textContent = "Trình chiếu vòng đời";
+        btn.classList.remove("primary");
+      }
+    }
+
+    function toggleLifecycleAutoplay() {
+      if (lifecycleAutoTimer) {
+        stopLifecycleAutoplay();
+        return;
+      }
+      const earned = getEarnedTreeStage(calcTotalXp());
+      const maxUnlocked = earned.level;
+      if (maxUnlocked <= 1) {
+        alert("Hãy tích lũy thêm XP hoặc đăng nhập Tài khoản mẫu (demo@sakura.vn / 123456) để xem trình chiếu đủ 8 giai đoạn vòng đời cây anh đào.");
+        return;
+      }
+      let step = 1;
+      previewTreeLevel = step;
+      renderGardenPage();
+      const btn = document.getElementById("btn-autoplay-cycle");
+      if (btn) {
+        btn.textContent = "Dừng trình chiếu";
+        btn.classList.add("primary");
+      }
+      lifecycleAutoTimer = setInterval(() => {
+        step = step >= maxUnlocked ? 1 : step + 1;
+        previewTreeLevel = step === earned.level ? null : step;
+        renderGardenPage();
+      }, 2400);
+    }
+
+    // Botanical SVG primitive helpers
+    function svgPointedLeaf(x, y, deg, scale, tone) {
+      const gradId = tone === "dark" ? "leafDeepGrad" : (tone === "light" ? "leafSpringGrad" : "leafMidGrad");
+      const veinColor = tone === "dark" ? "#86efac" : "#dcfce7";
+      return `
+        <g transform="translate(${x},${y}) rotate(${deg}) scale(${scale})">
+          <path d="M0,0 C-5.2,-6.5 -6.2,-15.5 0,-23 C6.2,-15.5 5.2,-6.5 0,0 Z" fill="url(#${gradId})" stroke="#2d6a2e" stroke-width="0.45" stroke-opacity="0.45"/>
+          <path d="M0,-1.5 L0,-19.5 M0,-7 L-2.6,-10.2 M0,-11 L2.7,-14.2 M0,-14.5 L-2.1,-17.2" stroke="${veinColor}" stroke-width="0.65" stroke-opacity="0.7" fill="none" stroke-linecap="round"/>
+        </g>
+      `;
+    }
+
+    function svgLeafSpray(x, y, deg, scale, flutterCls, delaySec) {
+      const cls = flutterCls || "wind-flutter-a";
+      const dStyle = delaySec ? ` style="animation-delay:${delaySec}s"` : "";
+      return `
+        <g transform="translate(${x},${y}) rotate(${deg}) scale(${scale})">
+          <g class="${cls}"${dStyle}>
+            ${svgPointedLeaf(0, 0, -34, 0.88, "dark")}
+            ${svgPointedLeaf(0, 0, 32, 0.88, "Mid")}
+            ${svgPointedLeaf(0, -2, -10, 1.0, "light")}
+            ${svgPointedLeaf(2, -1, 14, 0.94, "Mid")}
+          </g>
+        </g>
+      `;
+    }
+
+    function svgSakuraFlower(x, y, scale, rotDeg, flutterCls, delaySec) {
+      const cls = flutterCls || "wind-flutter-a";
+      const dStyle = delaySec ? ` style="animation-delay:${delaySec}s"` : "";
+      let petals = "";
+      for (let a = 0; a < 360; a += 72) {
+        petals += `<path transform="rotate(${a})" d="M0,-1.2 C-4.8,-4.5 -6.6,-11.5 -2.2,-14.6 L0,-12.6 L2.2,-14.6 C6.6,-11.5 4.8,-4.5 0,-1.2 Z" fill="url(#sakuraPetalGrad)" stroke="#f472b6" stroke-width="0.45" stroke-opacity="0.6"/>`;
+      }
+      return `
+        <g transform="translate(${x},${y}) rotate(${rotDeg || 0}) scale(${scale || 1})">
+          <g class="${cls}"${dStyle}>
+            ${petals}
+            <circle cx="0" cy="0" r="2.5" fill="#ec4899" opacity="0.55"/>
+            <path d="M0,0 L0,-4.4 M0,0 L4.1,-1.4 M0,0 L2.6,3.5 M0,0 L-2.6,3.5 M0,0 L-4.1,-1.4" stroke="#be185d" stroke-width="0.55" stroke-linecap="round"/>
+            <circle cx="0" cy="-4.6" r="0.8" fill="#fde047"/>
+            <circle cx="4.3" cy="-1.5" r="0.8" fill="#fde047"/>
+            <circle cx="2.7" cy="3.7" r="0.8" fill="#fde047"/>
+            <circle cx="-2.7" cy="3.7" r="0.8" fill="#fde047"/>
+            <circle cx="-4.3" cy="-1.5" r="0.8" fill="#fde047"/>
+          </g>
+        </g>
+      `;
+    }
+
+    function svgCherryPair(x, y, scale, delaySec) {
+      const dStyle = typeof delaySec === "number" ? ` style="animation-delay:${delaySec}s"` : "";
+      return `
+        <g transform="translate(${x},${y}) scale(${scale || 1})">
+          <g class="wind-cherry"${dStyle}>
+            <path d="M0,0 Q-6,10 -8,19 M0,0 Q6,10 7,20" stroke="#4d7c0f" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+            ${svgPointedLeaf(0, 1, 52, 0.55, "light")}
+            <circle cx="-8.5" cy="22" r="6.3" fill="url(#cherryRubyGrad)" stroke="#7f1d1d" stroke-width="0.6"/>
+            <path d="M-11.2,19.2 Q-9.5,17.8 -7.8,19.2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.82"/>
+            <circle cx="7.2" cy="23" r="6.6" fill="url(#cherryRubyGrad)" stroke="#7f1d1d" stroke-width="0.6"/>
+            <path d="M4.5,20.1 Q6.3,18.6 8.0,20.0" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" fill="none" opacity="0.85"/>
+          </g>
+        </g>
+      `;
+    }
+
+    function svgGrassTuft(x, y, scale, delaySec) {
+      return `
+        <g transform="translate(${x},${y}) scale(${scale || 1})">
+          <g class="wind-grass" style="animation-delay:${delaySec || 0}s">
+            <path d="M0,0 Q-3,-9 -6,-14 M0,0 Q1,-11 3,-16 M0,0 Q5,-8 8,-12" stroke="#4d9a38" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      `;
+    }
 
     function buildNaturalTreeSvg(level, showWaterDrops) {
-      // Base meadow + rich soil mound shared across all stages
       let svg = `
         <defs>
-          <radialGradient id="sunGlow" cx="50%" cy="22%" r="48%">
-            <stop offset="0%" stop-color="#fff3c4" stop-opacity="0.75"/>
-            <stop offset="100%" stop-color="#fff3c4" stop-opacity="0"/>
+          <radialGradient id="sunGlow" cx="46%" cy="22%" r="52%">
+            <stop offset="0%" stop-color="#fff4cc" stop-opacity="0.85"/>
+            <stop offset="60%" stop-color="#ffe4ee" stop-opacity="0.32"/>
+            <stop offset="100%" stop-color="#fff4cc" stop-opacity="0"/>
           </radialGradient>
-          <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stop-color="#6d4c3d"/>
-            <stop offset="55%" stop-color="#8d634f"/>
-            <stop offset="100%" stop-color="#5c3d2e"/>
+          <linearGradient id="trunkBarkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#5c3d28"/>
+            <stop offset="45%" stop-color="#875d42"/>
+            <stop offset="100%" stop-color="#4a2f1d"/>
           </linearGradient>
-          <radialGradient id="leafRich" cx="38%" cy="32%" r="65%">
-            <stop offset="0%" stop-color="#6ee7b7"/>
-            <stop offset="55%" stop-color="#22c55e"/>
-            <stop offset="100%" stop-color="#15803d"/>
+          <linearGradient id="soilCrossGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#8d6243"/>
+            <stop offset="52%" stop-color="#6e472d"/>
+            <stop offset="100%" stop-color="#4e301c"/>
+          </linearGradient>
+          <linearGradient id="seedShellGrad" x1="20%" y1="10%" x2="85%" y2="90%">
+            <stop offset="0%" stop-color="#e7c396"/>
+            <stop offset="55%" stop-color="#c38e59"/>
+            <stop offset="100%" stop-color="#8f5d34"/>
+          </linearGradient>
+          <linearGradient id="leafSpringGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#a3e635"/>
+            <stop offset="55%" stop-color="#65a30d"/>
+            <stop offset="100%" stop-color="#3f6212"/>
+          </linearGradient>
+          <linearGradient id="leafMidGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#86efac"/>
+            <stop offset="50%" stop-color="#4d9a38"/>
+            <stop offset="100%" stop-color="#285e22"/>
+          </linearGradient>
+          <linearGradient id="leafDeepGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+            <stop offset="0%" stop-color="#589c42"/>
+            <stop offset="100%" stop-color="#1e461b"/>
+          </linearGradient>
+          <radialGradient id="sakuraPetalGrad" cx="50%" cy="80%" r="85%">
+            <stop offset="0%" stop-color="#f472b6"/>
+            <stop offset="45%" stop-color="#fbcfe8"/>
+            <stop offset="100%" stop-color="#fff7fa"/>
           </radialGradient>
-          <radialGradient id="leafDeep" cx="40%" cy="35%" r="65%">
-            <stop offset="0%" stop-color="#4ade80"/>
-            <stop offset="100%" stop-color="#166534"/>
+          <radialGradient id="cherryRubyGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#fb7185"/>
+            <stop offset="40%" stop-color="#dc2626"/>
+            <stop offset="100%" stop-color="#7f1d1d"/>
+          </radialGradient>
+          <radialGradient id="cherryFleshGrad" cx="48%" cy="48%" r="58%">
+            <stop offset="0%" stop-color="#fda4af"/>
+            <stop offset="65%" stop-color="#e11d48"/>
+            <stop offset="100%" stop-color="#9f1239"/>
           </radialGradient>
         </defs>
 
-        <!-- Warm Sunlight Halo -->
-        <circle cx="180" cy="78" r="95" fill="url(#sunGlow)" />
+        <!-- Warm Botanical Sun Halo -->
+        <circle cx="195" cy="82" r="115" fill="url(#sunGlow)" />
 
-        <!-- Soft Meadow Ground -->
-        <ellipse cx="180" cy="256" rx="135" ry="18" fill="#bbf7d0" />
-        <ellipse cx="180" cy="257" rx="95" ry="12" fill="#86efac" />
-        <!-- Earth Soil Mound -->
-        <path d="M126 256 Q180 232 234 256 Z" fill="#7c5338" />
-        <ellipse cx="180" cy="256" rx="54" ry="7" fill="#63402a" />
+        <!-- Soft Animated Wind Breeze Ribbons -->
+        <path class="wind-breeze-line" d="M22 72 Q95 54 168 74 T315 68" stroke="#f9a8d4" stroke-width="1.6" stroke-linecap="round" fill="none" opacity="0.45"/>
+        <path class="wind-breeze-line" style="animation-delay:-1.8s" d="M38 128 Q125 112 212 130 T382 118" stroke="#cbd5e1" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+        <path class="wind-breeze-line" style="animation-delay:-3.1s" d="M55 182 Q138 168 225 184 T365 174" stroke="#bbf7d0" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.45"/>
       `;
 
-      if (level === 1) {
-        // Stage 1: Plump Seed in Soil with tiny rootlets
+      if (level <= 3) {
+        // Rich Botanical Soil Cross-Section (Showing Seed & Underground Roots clearly like Stages 1-3 in diagram)
         svg += `
-          <g class="tree-canopy-group">
-            <path d="M180 248 Q177 258 171 263 M180 248 Q184 259 189 264" stroke="#d6b588" stroke-width="2" fill="none" stroke-linecap="round"/>
-            <ellipse cx="180" cy="245" rx="11" ry="8" transform="rotate(-14 180 245)" fill="#c68b59" stroke="#5c3d2e" stroke-width="1.8"/>
-            <path d="M175 244 Q180 241 185 244" stroke="#e7c39c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
-          </g>
-        `;
-      } else if (level === 2) {
-        // Stage 2: Tender green sprout with 2 cotyledon leaves
-        svg += `
-          <g class="tree-canopy-group">
-            <path d="M180 250 Q178 220 181 196" stroke="#22c55e" stroke-width="5.5" fill="none" stroke-linecap="round"/>
-            <path d="M180 206 C158 196 150 176 168 175 C180 175 182 194 180 206 Z" fill="url(#leafRich)"/>
-            <path d="M181 198 C202 186 212 168 194 167 C182 167 180 186 181 198 Z" fill="url(#leafRich)"/>
-            <path d="M167 184 Q175 194 180 204 M194 176 Q186 186 181 196" stroke="#bbf7d0" stroke-width="1.3" fill="none"/>
-          </g>
-        `;
-      } else if (level === 3) {
-        // Stage 3: Sturdy young sapling with woody lower stem & several leaves
-        svg += `
-          <g class="tree-canopy-group">
-            <!-- Woody young stem & two small twigs -->
-            <path d="M180 252 Q178 205 180 142" stroke="url(#trunkGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
-            <path d="M179 202 Q158 186 146 174" stroke="url(#trunkGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-            <path d="M180 185 Q202 170 214 156" stroke="url(#trunkGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
-
-            <!-- Sapling leaf clusters -->
-            <ellipse cx="143" cy="170" rx="18" ry="11" transform="rotate(-24 143 170)" fill="url(#leafRich)"/>
-            <ellipse cx="158" cy="182" rx="14" ry="9" transform="rotate(18 158 182)" fill="url(#leafDeep)"/>
-            <ellipse cx="216" cy="153" rx="18" ry="11" transform="rotate(24 216 153)" fill="url(#leafRich)"/>
-            <ellipse cx="201" cy="167" rx="14" ry="9" transform="rotate(-18 201 167)" fill="url(#leafDeep)"/>
-            <ellipse cx="168" cy="142" rx="19" ry="12" transform="rotate(-32 168 142)" fill="url(#leafRich)"/>
-            <ellipse cx="192" cy="140" rx="19" ry="12" transform="rotate(30 192 140)" fill="url(#leafRich)"/>
-            <ellipse cx="180" cy="126" rx="16" ry="20" fill="url(#leafRich)"/>
-          </g>
-        `;
-      } else if (level >= 4) {
-        // Stage 4, 5, 6: Real Full Tree with Roots, Branching Wooden Trunk & Layered Leaf Canopy
-        const isGrand = level === 6;
-        const trunkScale = isGrand ? 1.07 : 1.0;
-
-        svg += `
-          <g transform="translate(180,252) scale(${trunkScale}) translate(-180,-252)">
-            <!-- Surface Roots & Solid Wooden Trunk -->
-            <path d="M162 254 Q171 242 172 215 L173 145 L187 145 L188 215 Q190 242 199 254 Z" fill="url(#trunkGrad)"/>
-            <path d="M175 168 Q145 144 126 122" stroke="url(#trunkGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
-            <path d="M185 164 Q215 140 234 118" stroke="url(#trunkGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
-            <path d="M180 150 Q180 120 180 96" stroke="url(#trunkGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
-
-            <!-- swaying canopy -->
-            <g class="tree-canopy-group">
-              <!-- Back deep green shadow foliage -->
-              <circle cx="125" cy="122" r="36" fill="url(#leafDeep)"/>
-              <circle cx="235" cy="120" r="36" fill="url(#leafDeep)"/>
-              <circle cx="152" cy="86" r="40" fill="url(#leafDeep)"/>
-              <circle cx="208" cy="86" r="40" fill="url(#leafDeep)"/>
-
-              <!-- Front vibrant sunlit green canopy -->
-              <circle cx="115" cy="132" r="29" fill="url(#leafRich)"/>
-              <circle cx="245" cy="130" r="29" fill="url(#leafRich)"/>
-              <circle cx="148" cy="118" r="35" fill="url(#leafRich)"/>
-              <circle cx="212" cy="118" r="35" fill="url(#leafRich)"/>
-              <circle cx="180" cy="76" r="44" fill="url(#leafRich)"/>
-              <circle cx="180" cy="112" r="38" fill="url(#leafRich)"/>
+          <ellipse cx="215" cy="272" rx="125" ry="14" fill="#d9f0d1" opacity="0.8"/>
+          <path d="M118 236 Q165 218 215 222 Q265 218 312 236 L300 268 Q215 282 130 268 Z" fill="url(#soilCrossGrad)"/>
+          <path d="M118 236 Q165 220 215 224 Q265 220 312 236 Q265 244 215 242 Q165 244 118 236 Z" fill="#9c6f4e"/>
+          <!-- Soil pebbles texture -->
+          <circle cx="152" cy="252" r="3.2" fill="#432818" opacity="0.45"/>
+          <circle cx="272" cy="249" r="3.8" fill="#432818" opacity="0.42"/>
+          <circle cx="176" cy="264" r="2.5" fill="#b08968" opacity="0.5"/>
+          <circle cx="248" cy="262" r="2.8" fill="#b08968" opacity="0.48"/>
+          ${svgGrassTuft(128, 236, 0.9, 0)}
+          ${svgGrassTuft(298, 236, 0.85, -1.1)}
         `;
 
-        // Stage 5 & 6: Add Delicate Pink-White Tree Blossoms across the canopy
-        if (level >= 5) {
-          const flowers = [
-            [132, 108], [156, 76], [184, 58], [212, 78], [232, 112],
-            [116, 134], [168, 106], [198, 104], [244, 134], [146, 136], [214, 136]
-          ];
-          flowers.forEach(([fx, fy]) => {
-            svg += `
-              <g transform="translate(${fx},${fy})">
-                <circle cx="0" cy="-5" r="4.2" fill="#fbcfe8"/>
-                <circle cx="4.8" cy="-1.5" r="4.2" fill="#f9a8d4"/>
-                <circle cx="3" cy="4" r="4.2" fill="#fbcfe8"/>
-                <circle cx="-3" cy="4" r="4.2" fill="#f9a8d4"/>
-                <circle cx="-4.8" cy="-1.5" r="4.2" fill="#fbcfe8"/>
-                <circle cx="0" cy="0" r="2.6" fill="#fde047"/>
+        if (level === 1) {
+          // 1. Hạt (Seed) — Realistic cracked cherry pit nestled in soil pocket
+          svg += `
+            <ellipse cx="215" cy="233" rx="28" ry="10" fill="#4e301c" opacity="0.65"/>
+            <g transform="translate(215,223) rotate(-8)">
+              <path d="M0,-22 C14,-19 18,-6 16,9 C14,19 6,23 0,23 C-6,23 -14,19 -16,9 C-18,-6 -14,-19 0,-22 Z" fill="url(#seedShellGrad)" stroke="#5c3a1e" stroke-width="1.6"/>
+              <path d="M0,-21 C-3,-8 -3,8 0,22" stroke="#5c3a1e" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+              <path d="M1,-19 C4,-7 4,7 0.5,21" stroke="#f3d8b6" stroke-width="1.1" fill="none" opacity="0.75"/>
+              <path d="M-9,-10 Q-5,-2 -8,11 M9,-9 Q6,-1 8,11" stroke="#8f5d34" stroke-width="0.9" fill="none" opacity="0.55"/>
+            </g>
+          `;
+        } else if (level === 2) {
+          // 2. Hạt nảy mầm (Sprouting Seed) — Underground seed + white rootlets + emerging curved green shoot swaying in wind
+          svg += `
+            <!-- White roots descending from seed into soil -->
+            <path d="M214 247 Q211 259 204 269 M214 247 Q218 260 226 271 M211 256 Q200 261 194 266 M218 258 Q228 262 234 266" stroke="#f8f4ec" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <!-- Buried cherry seed -->
+            <g transform="translate(212,240) rotate(-18) scale(0.76)">
+              <path d="M0,-22 C14,-19 18,-6 16,9 C14,19 6,23 0,23 C-6,23 -14,19 -16,9 C-18,-6 -14,-19 0,-22 Z" fill="url(#seedShellGrad)" stroke="#5c3a1e" stroke-width="1.6"/>
+              <path d="M0,-21 C-2,-8 -2,8 0,22" stroke="#5c3a1e" stroke-width="2" fill="none"/>
+            </g>
+            <!-- Tender green sprout swaying in breeze -->
+            <g class="wind-seedling">
+              <path d="M213 232 C211 214 206 196 215 180" stroke="#65a30d" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <g class="wind-flutter-a">
+                ${svgPointedLeaf(215, 182, 26, 0.88, "light")}
+                ${svgPointedLeaf(213, 187, -28, 0.62, "Mid")}
               </g>
-            `;
+            </g>
+          `;
+        } else if (level === 3) {
+          // 3. Cây mầm (Seedling) — Full white root network in soil + upright green stem + 4 veined cherry leaves
+          svg += `
+            <!-- Branching white root system below soil -->
+            <path d="M215 232 L214 269 M215 238 Q198 248 184 262 M215 241 Q232 251 247 264 M214 251 Q202 260 195 270 M215 253 Q226 262 233 271 M198 250 Q188 251 180 255 M231 252 Q241 253 249 257" stroke="#f8f4ec" stroke-width="1.75" fill="none" stroke-linecap="round"/>
+            <!-- Swaying seedling stem & 4 pointed serrated cherry leaves -->
+            <g class="wind-seedling">
+              <path d="M215 232 Q213 192 215 148" stroke="#4d8f2a" stroke-width="4.8" fill="none" stroke-linecap="round"/>
+              <!-- Lower pair of cherry leaves -->
+              <path d="M214 196 Q201 190 194 185 M215 194 Q228 188 235 183" stroke="#4d8f2a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <g class="wind-flutter-b">${svgPointedLeaf(196, 187, -56, 1.08, "Mid")}</g>
+              <g class="wind-flutter-a">${svgPointedLeaf(233, 185, 56, 1.08, "Mid")}</g>
+              <!-- Upper larger pair of cherry leaves + apical shoot -->
+              <path d="M215 162 Q202 154 196 148 M215 160 Q228 152 234 146" stroke="#65a30d" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+              <g class="wind-flutter-a">${svgPointedLeaf(198, 150, -48, 1.32, "light")}</g>
+              <g class="wind-flutter-b">${svgPointedLeaf(232, 148, 48, 1.32, "light")}</g>
+              ${svgPointedLeaf(215, 149, 4, 0.72, "light")}
+            </g>
+          `;
+        }
+      } else if (level === 4) {
+        // 4. Cây non (Sapling) — Slender woody young trunk with alternating twigs & 16 distinct pointed cherry leaves
+        svg += `
+          <ellipse cx="215" cy="256" rx="125" ry="16" fill="#ccebc5" />
+          <path d="M158 256 Q215 237 272 256 Z" fill="#845a3c" />
+          <ellipse cx="215" cy="256" rx="58" ry="6.5" fill="#68442b" />
+          ${svgGrassTuft(156, 255, 0.95, 0)}
+          ${svgGrassTuft(272, 255, 0.9, -0.9)}
+
+          <g class="wind-sapling">
+            <!-- Slender tapering woody trunk -->
+            <path d="M211 253 Q213 185 215 104 L217 104 Q218 185 220 253 Z" fill="url(#trunkBarkGrad)"/>
+            <!-- Alternating young woody twigs -->
+            <path d="M214 212 Q192 197 177 184" stroke="url(#trunkBarkGrad)" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+            <path d="M217 198 Q239 183 255 169" stroke="url(#trunkBarkGrad)" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+            <path d="M215 170 Q190 153 174 136" stroke="url(#trunkBarkGrad)" stroke-width="3.0" fill="none" stroke-linecap="round"/>
+            <path d="M216 156 Q241 139 256 122" stroke="url(#trunkBarkGrad)" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+            <path d="M215 130 Q198 115 188 102" stroke="url(#trunkBarkGrad)" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+            <path d="M216 125 Q232 110 242 98" stroke="url(#trunkBarkGrad)" stroke-width="2.3" fill="none" stroke-linecap="round"/>
+
+            <!-- Individual fluttering pointed cherry leaves arranged along twigs -->
+            <g class="wind-flutter-a">
+              ${svgPointedLeaf(177, 184, -64, 1.05, "Mid")}
+              ${svgPointedLeaf(192, 196, -32, 0.95, "light")}
+              ${svgPointedLeaf(174, 136, -58, 1.12, "Mid")}
+              ${svgPointedLeaf(190, 151, -26, 1.0, "dark")}
+              ${svgPointedLeaf(188, 102, -45, 1.08, "light")}
+              ${svgPointedLeaf(201, 117, -20, 0.92, "Mid")}
+              ${svgPointedLeaf(215, 104, -4, 1.18, "light")}
+            </g>
+            <g class="wind-flutter-b">
+              ${svgPointedLeaf(255, 169, 62, 1.05, "Mid")}
+              ${svgPointedLeaf(238, 182, 30, 0.95, "dark")}
+              ${svgPointedLeaf(256, 122, 58, 1.12, "light")}
+              ${svgPointedLeaf(239, 138, 28, 1.0, "Mid")}
+              ${svgPointedLeaf(242, 98, 46, 1.08, "light")}
+              ${svgPointedLeaf(229, 112, 22, 0.92, "Mid")}
+              ${svgPointedLeaf(184, 166, -74, 0.88, "light")}
+              ${svgPointedLeaf(246, 152, 74, 0.88, "light")}
+            </g>
+          </g>
+        `;
+      } else {
+        // Stages 5, 6, 7, 8: Mature Sculpted Cherry Tree with Multi-Bough Wind Physics
+        const cx = level === 5 ? 210 : (level === 8 ? 162 : 174);
+        const treeScale = level === 8 ? 0.94 : 1.0;
+
+        svg += `
+          <!-- Meadow Ground -->
+          <ellipse cx="${cx}" cy="258" rx="118" ry="15" fill="#ccebc5" />
+          <ellipse cx="${cx}" cy="259" rx="82" ry="9.5" fill="#9fd89b" />
+          ${svgGrassTuft(cx - 72, 257, 0.92, 0)}
+          ${svgGrassTuft(cx + 74, 257, 0.88, -1.3)}
+          ${svgGrassTuft(cx - 34, 260, 0.76, -0.6)}
+        `;
+
+        // Fallen sakura petals on grass for Stage 6 & Stage 8
+        if (level === 6 || level === 8) {
+          const groundPetals = [[-55, 257], [-28, 262], [24, 261], [48, 256], [68, 262], [-75, 261]];
+          groundPetals.forEach(([ dx, dy ]) => {
+            svg += `<ellipse cx="${cx + dx}" cy="${dy}" rx="4.2" ry="2.1" transform="rotate(-14 ${cx + dx} ${dy})" fill="#fbcfe8" opacity="0.9"/>`;
           });
         }
 
-        // Stage 6: Add Ripe Plump Fruits hanging naturally among the leaves
-        if (level >= 6) {
-          const fruits = [
-            [138, 125], [176, 88], [220, 124], [158, 132], [202, 128], [192, 72], [122, 118]
+        // Open main tree group centered at cx (default trunk base at 185,254 shifted to cx)
+        svg += `
+          <g transform="translate(${cx - 185}, 2) scale(${treeScale})" style="transform-origin:185px 254px;">
+            <g class="wind-trunk">
+              <!-- Flared Roots & Sculpted Cherry Bark Trunk -->
+              <path d="M161 256 Q173 246 175 218 L177 166 L193 166 L195 218 Q197 246 209 256 Q196 253 185 255 Q174 253 161 256 Z" fill="url(#trunkBarkGrad)"/>
+              <!-- Bark grain highlights -->
+              <path d="M181 246 Q182 210 181 174 M188 242 Q189 212 188 180" stroke="#a47551" stroke-width="1.3" fill="none" opacity="0.55" stroke-linecap="round"/>
+
+              <!-- Primary & Secondary Spreading Branches -->
+              <path d="M180 176 Q152 152 124 128 M148 150 Q136 126 132 104" stroke="url(#trunkBarkGrad)" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+              <path d="M190 174 Q218 150 246 126 M222 148 Q234 124 238 102" stroke="url(#trunkBarkGrad)" stroke-width="8.5" fill="none" stroke-linecap="round"/>
+              <path d="M185 168 Q183 132 185 88 M184 132 Q162 106 154 84 M186 128 Q208 104 216 82" stroke="url(#trunkBarkGrad)" stroke-width="7.5" fill="none" stroke-linecap="round"/>
+        `;
+
+        if (level === 5 || level === 7 || level === 8) {
+          // Pointed Green Cherry Leaf Canopy split across 3 independently swaying boughs
+          const leftSprays = [
+            [112, 138, -55, 1.05], [126, 118, -35, 1.12], [142, 102, -22, 1.1],
+            [102, 122, -68, 0.96], [136, 138, -18, 1.05], [150, 122, -12, 1.08]
           ];
-          fruits.forEach(([gx, gy]) => {
-            svg += `
-              <g transform="translate(${gx},${gy})">
-                <line x1="0" y1="-8" x2="0" y2="-3" stroke="#5c3d2e" stroke-width="1.6"/>
-                <circle cx="0" cy="2" r="6.8" fill="#fb7185"/>
-                <circle cx="-2" cy="0" r="2.1" fill="#ffe4e6" opacity="0.8"/>
-              </g>
-            `;
+          const centerSprays = [
+            [164, 86, -24, 1.15], [185, 74, 0, 1.2], [206, 86, 24, 1.15],
+            [154, 104, -32, 1.1], [174, 102, -8, 1.14], [196, 102, 10, 1.14],
+            [216, 104, 30, 1.1], [168, 124, -14, 1.08], [202, 124, 14, 1.08], [185, 116, 2, 1.12]
+          ];
+          const rightSprays = [
+            [258, 136, 55, 1.05], [244, 116, 35, 1.12], [228, 100, 22, 1.1],
+            [268, 120, 68, 0.96], [234, 138, 18, 1.05], [220, 122, 12, 1.08]
+          ];
+
+          // Left Bough
+          svg += `<g class="wind-bough-l">
+            <circle cx="126" cy="122" r="34" fill="#4d9a38" opacity="0.26"/>
+            ${leftSprays.map((p, i) => svgLeafSpray(p[0], p[1], p[2], p[3], i % 2 === 0 ? "wind-flutter-a" : "wind-flutter-b", -i * 0.4)).join("")}
+            ${level >= 7 ? svgCherryPair(114, 132, 0.92, -0.3) + svgCherryPair(138, 116, 0.95, -1.4) + svgCherryPair(148, 138, 0.9, -2.1) : ""}
+          </g>`;
+
+          // Center Crown Bough
+          svg += `<g class="wind-bough-c">
+            <ellipse cx="185" cy="96" rx="52" ry="38" fill="#4d9a38" opacity="0.25"/>
+            ${centerSprays.map((p, i) => svgLeafSpray(p[0], p[1], p[2], p[3], i % 2 === 0 ? "wind-flutter-b" : "wind-flutter-a", -i * 0.35)).join("")}
+            ${level >= 7 ? svgCherryPair(164, 92, 0.95, -0.7) + svgCherryPair(186, 82, 0.98, -1.8) + svgCherryPair(207, 94, 0.95, -0.5) + svgCherryPair(175, 118, 0.94, -2.3) + svgCherryPair(198, 116, 0.94, -1.1) : ""}
+            ${level === 8 ? svgSakuraFlower(158, 76, 0.72, -12, "wind-flutter-a", -0.5) + svgSakuraFlower(212, 76, 0.72, 15, "wind-flutter-b", -1.3) : ""}
+          </g>`;
+
+          // Right Bough
+          svg += `<g class="wind-bough-r">
+            <circle cx="244" cy="120" r="34" fill="#4d9a38" opacity="0.26"/>
+            ${rightSprays.map((p, i) => svgLeafSpray(p[0], p[1], p[2], p[3], i % 2 === 0 ? "wind-flutter-a" : "wind-flutter-b", -i * 0.45)).join("")}
+            ${level >= 7 ? svgCherryPair(232, 114, 0.95, -0.9) + svgCherryPair(254, 130, 0.92, -1.9) + svgCherryPair(222, 138, 0.9, -0.4) : ""}
+          </g>`;
+        } else if (level === 6) {
+          // 6. Ra hoa anh đào (Blossoming / Flowering) — Full pastel pink Sakura canopy + drifting petals
+          const leftFlowers = [[106, 132, 0.92], [122, 112, 1.05], [138, 98, 0.98], [126, 136, 0.95], [146, 122, 1.0], [112, 116, 0.85]];
+          const centerFlowers = [
+            [162, 78, 1.08], [185, 66, 1.15], [208, 78, 1.08],
+            [152, 98, 1.02], [174, 92, 1.1], [197, 92, 1.1], [218, 98, 1.02],
+            [164, 116, 1.0], [185, 110, 1.06], [206, 116, 1.0], [185, 82, 0.95]
+          ];
+          const rightFlowers = [[262, 130, 0.92], [246, 110, 1.05], [230, 96, 0.98], [242, 134, 0.95], [222, 120, 1.0], [256, 114, 0.86]];
+
+          svg += `<g class="wind-bough-l">
+            <circle cx="126" cy="120" r="35" fill="#fbcfe8" opacity="0.55"/>
+            ${leftFlowers.map((f, i) => svgSakuraFlower(f[0], f[1], f[2], i * 22, i % 2 ? "wind-flutter-a" : "wind-flutter-b", -i * 0.4)).join("")}
+          </g>`;
+
+          svg += `<g class="wind-bough-c">
+            <ellipse cx="185" cy="92" rx="55" ry="40" fill="#fce7f3" opacity="0.7"/>
+            <ellipse cx="185" cy="96" rx="44" ry="30" fill="#fbcfe8" opacity="0.55"/>
+            ${centerFlowers.map((f, i) => svgSakuraFlower(f[0], f[1], f[2], i * 19, i % 2 ? "wind-flutter-b" : "wind-flutter-a", -i * 0.35)).join("")}
+          </g>`;
+
+          svg += `<g class="wind-bough-r">
+            <circle cx="244" cy="118" r="35" fill="#fbcfe8" opacity="0.55"/>
+            ${rightFlowers.map((f, i) => svgSakuraFlower(f[0], f[1], f[2], i * 25, i % 2 ? "wind-flutter-a" : "wind-flutter-b", -i * 0.45)).join("")}
+          </g>`;
+
+          // Falling sakura petals drifting diagonally in the wind
+          const drifting = [
+            [135, 125, 0], [168, 115, -1.1], [205, 118, -2.3],
+            [232, 128, -3.4], [152, 138, -4.2], [192, 132, -1.7], [220, 105, -2.9]
+          ];
+          drifting.forEach(([px, py, delay]) => {
+            svg += `<path class="falling-petal" style="animation-delay:${delay}s" d="M${px},${py} C${px - 3},${py - 3} ${px - 4},${py - 8} ${px},${py - 9} C${px + 4},${py - 8} ${px + 3},${py - 3} ${px},${py} Z" fill="#f9a8d4"/>`;
           });
         }
 
+        // Close .wind-trunk and tree shift wrapper
         svg += `
             </g>
           </g>
         `;
+
+        // Botanical Zoom-In Callouts on Right Side for Stages 6, 7, and 8 (matching the reference diagram!)
+        if (level === 6) {
+          // Zoomed Hoa anh đào medallion
+          svg += `
+            <line x1="252" y1="112" x2="313" y2="108" stroke="#b08968" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <circle cx="354" cy="108" r="40" fill="#fffafc" stroke="#c39b7b" stroke-width="1.8"/>
+            ${svgSakuraFlower(354, 108, 2.15, 8, "wind-flutter-a", -0.4)}
+            <text x="354" y="164" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor" opacity="0.82">Hoa anh đào</text>
+          `;
+        } else if (level === 7) {
+          // Zoomed Quả anh đào medallion
+          svg += `
+            <line x1="248" y1="126" x2="311" y2="118" stroke="#b08968" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <circle cx="354" cy="116" r="42" fill="#fffafc" stroke="#c39b7b" stroke-width="1.8"/>
+            <g transform="translate(350,86)">
+              <path d="M-12,-4 L14,8" stroke="#6d4c3d" stroke-width="3.2" stroke-linecap="round"/>
+              ${svgPointedLeaf(12, 7, 118, 1.05, "Mid")}
+              <g class="wind-cherry" style="animation-delay:-0.5s">
+                <path d="M-2,1 Q-13,14 -14,26 M0,2 Q0,16 -1,29 M2,3 Q12,15 13,25" stroke="#4d7c0f" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+                <circle cx="-14" cy="29" r="9.5" fill="url(#cherryRubyGrad)" stroke="#7f1d1d" stroke-width="0.7"/>
+                <path d="M-18,25 Q-15,23 -12,25" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.85"/>
+                <circle cx="13" cy="28" r="9.5" fill="url(#cherryRubyGrad)" stroke="#7f1d1d" stroke-width="0.7"/>
+                <path d="M9,24 Q12,22 15,24" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity="0.85"/>
+                <circle cx="-1" cy="34" r="10.2" fill="url(#cherryRubyGrad)" stroke="#7f1d1d" stroke-width="0.7"/>
+                <path d="M-5.5,29.5 Q-2,27.5 1.5,29.5" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.88"/>
+              </g>
+            </g>
+            <text x="354" y="174" text-anchor="middle" font-size="11.5" font-weight="800" fill="currentColor" opacity="0.82">Quả anh đào</text>
+          `;
+        } else if (level === 8) {
+          // 8. Thu hoạch hạt & Tiếp tục chu kỳ — Halved Cherry revealing inner Seed Pit + Cycle Restarts Arrow
+          svg += `
+            <line x1="234" y1="124" x2="292" y2="118" stroke="#b08968" stroke-width="1.3" stroke-dasharray="3 3"/>
+            <circle cx="344" cy="116" r="50" fill="#fffafc" stroke="#d4a373" stroke-width="2"/>
+            <g transform="translate(342,76)">
+              <g class="wind-cherry" style="animation-delay:-0.4s">
+                <!-- Twin green cherry stems + veined leaf -->
+                <path d="M2,0 Q-14,18 -17,36 M2,0 Q13,18 15,35" stroke="#4d7c0f" stroke-width="2.1" fill="none" stroke-linecap="round"/>
+                <circle cx="2" cy="0" r="2.2" fill="#785238"/>
+                ${svgPointedLeaf(3, 1, 132, 1.18, "Mid")}
+
+                <!-- Left: Whole ripe ruby cherry -->
+                <circle cx="-17" cy="41" r="14.5" fill="url(#cherryRubyGrad)" stroke="#7f1d1d" stroke-width="0.9"/>
+                <path d="M-23,34 Q-18,31 -14,34" stroke="#ffffff" stroke-width="1.7" fill="none" stroke-linecap="round" opacity="0.86"/>
+
+                <!-- Right: Halved cherry showing juicy flesh & golden-brown Seed Pit inside -->
+                <circle cx="14" cy="43" r="15" fill="#9f1239" stroke="#7f1d1d" stroke-width="0.9"/>
+                <circle cx="14" cy="43" r="13.2" fill="url(#cherryFleshGrad)"/>
+                <!-- Inner cherry seed / pit -->
+                <ellipse cx="14" cy="43" rx="5.8" ry="7.8" transform="rotate(-8 14 43)" fill="url(#seedShellGrad)" stroke="#5c3a1e" stroke-width="1.1"/>
+                <path d="M14,36.2 Q12.8,43 14,49.8" stroke="#6e472d" stroke-width="0.9" fill="none"/>
+              </g>
+            </g>
+            <!-- Cycle Restart Curved Arrow -->
+            <path d="M376 164 Q344 184 310 166" stroke="#be185d" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+            <path d="M315 162 L308 165 L313 171" stroke="#be185d" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <text x="344" y="191" text-anchor="middle" font-size="11" font-weight="800" fill="currentColor" opacity="0.85">Chu kỳ lặp lại</text>
+          `;
+        }
       }
 
       // Optional watering droplets effect
       if (showWaterDrops) {
-        const drops = [[155, 55], [175, 42], [195, 50], [165, 72], [205, 68]];
+        const drops = [[175, 52], [198, 40], [220, 48], [186, 70], [232, 66]];
         drops.forEach(([wx, wy], i) => {
           svg += `<path class="water-drop" style="animation-delay:${i * 0.08}s" d="M${wx} ${wy} Q${wx - 5} ${wy + 9} ${wx} ${wy + 13} Q${wx + 5} ${wy + 9} ${wx} ${wy} Z" fill="#38bdf8"/>`;
         });
@@ -1755,6 +2287,7 @@
     }
 
     function previewStage(lvl) {
+      stopLifecycleAutoplay();
       const earned = getEarnedTreeStage(calcTotalXp());
       if (lvl > earned.level) return;
       previewTreeLevel = lvl === earned.level ? null : lvl;
@@ -1762,6 +2295,7 @@
     }
 
     function exitStagePreview() {
+      stopLifecycleAutoplay();
       previewTreeLevel = null;
       renderGardenPage();
     }
@@ -1774,12 +2308,22 @@
       const displayLvl = previewTreeLevel || earned.level;
       const displayObj = TREE_STAGES.find(s => s.level === displayLvl) || earned;
 
-      document.getElementById("tree-stage-name").textContent = `Cấp ${displayObj.level}: ${displayObj.name}`;
+      document.getElementById("tree-stage-name").textContent = `${displayObj.level}. ${displayObj.name}`;
       document.getElementById("tree-stage-desc").textContent = displayObj.desc;
       document.getElementById("tree-preview-badge").textContent = previewTreeLevel
-        ? `Đang xem lại Cấp ${displayObj.level} (Cấp hiện tại của bạn: Cấp ${earned.level})`
-        : `Cấp hiện tại: Cấp ${earned.level} / 6`;
+        ? `Đang xem Giai đoạn ${displayObj.level}/8 (Cấp hiện tại: ${earned.level}/8)`
+        : `Giai đoạn hiện tại: ${earned.level} / 8`;
       document.getElementById("btn-reset-preview").classList.toggle("hidden", !previewTreeLevel);
+
+      const quickDots = document.getElementById("stage-quick-dots");
+      if (quickDots) {
+        quickDots.innerHTML = TREE_STAGES.map(s => {
+          const unlocked = s.level <= earned.level;
+          const isAct = s.level === displayLvl;
+          const cls = isAct ? "active" : (unlocked ? "unlocked" : "locked");
+          return `<button type="button" class="stage-dot-btn ${cls}" title="${s.level}. ${s.name}" onclick="previewStage(${s.level})">${s.level}</button>`;
+        }).join("");
+      }
 
       document.getElementById("natural-tree-svg").innerHTML = buildNaturalTreeSvg(displayLvl, false);
 
@@ -1790,8 +2334,8 @@
       const remain = Math.max(0, earned.max - xp);
 
       document.getElementById("xp-remain-label").textContent = !isMax && remain > 0
-        ? `Còn ${remain.toLocaleString("vi-VN")} XP để cây phát triển lên ${earned.next}`
-        : `Cây của bạn đã phát triển tới giai đoạn viên mãn nhất (${earned.name})`;
+        ? `Còn ${remain.toLocaleString("vi-VN")} XP để đạt ${earned.next}`
+        : `Đã hoàn thành trọn vẹn 8 giai đoạn vòng đời cây anh đào`;
       document.getElementById("xp-pct-badge").textContent = `${pct}%`;
       document.getElementById("xp-bar-fill").style.width = `${pct}%`;
       document.getElementById("xp-total-label").textContent = `Tổng tích lũy: ${xp.toLocaleString("vi-VN")} XP`;
@@ -1801,12 +2345,12 @@
         const unlocked = s.level <= earned.level;
         const isCurrent = s.level === displayLvl;
         const cls = isCurrent ? "current" : (unlocked ? "unlocked" : "locked");
-        const statusTxt = s.level === earned.level ? "Đang ở cấp này" : (unlocked ? "Đã đạt (Nhấn để xem)" : `Mở ở ${s.min} XP`);
+        const statusTxt = s.level === earned.level ? "Cấp hiện tại" : (unlocked ? "Đã mở (Nhấn xem)" : `Mở ở ${s.min} XP`);
         return `
           <div class="ladder-step ${cls}" onclick="previewStage(${s.level})">
             <div>
-              <strong>Cấp ${s.level}: ${s.name}</strong>
-              <div style="font-size:0.76rem;color:var(--muted);">Mốc điểm: ${s.min} XP</div>
+              <strong>${s.level}. ${s.name}</strong>
+              <div style="font-size:0.74rem;color:var(--muted);">Mốc điểm: ${s.min} XP</div>
             </div>
             <span class="step-badge">${statusTxt}</span>
           </div>
@@ -2282,7 +2826,51 @@
       closeAuthModal();
     }
 
-    async function doLogin() {
+    const DEMO_EMAIL = "demo@sakura.vn";
+    const DEMO_PASS = "123456";
+
+    function createCompletedDemoProfile() {
+      const today = new Date().toISOString().slice(0, 10);
+      return {
+        displayName: "Tài khoản Mẫu (Hoàn thành)",
+        avatar: "duo",
+        mastered: DEFAULT_CARDS.map(c => c.id),
+        customCards: [],
+        quizXp: 1375,
+        bestStreak: 25,
+        dailyChecks: { date: today, items: [true, true, true] },
+        lastTrack: "comm",
+        lastCat: "Chào hỏi & Small Talk",
+        lastIdx: 0,
+        standupDraft: {
+          greetingIdx: 0,
+          yesterday: "completing all Software Engineering and Conversational English lessons",
+          today: "reviewing vocabulary flashcards and practicing fluent daily standups",
+          blocker: ""
+        },
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    function ensureLocalDemoSeeded() {
+      if (!appStore.users[DEMO_EMAIL]) {
+        appStore.users[DEMO_EMAIL] = {
+          username: DEMO_EMAIL,
+          displayName: "Tài khoản Mẫu (Hoàn thành)",
+          passwordHash: simpleHash(DEMO_PASS),
+          avatar: "duo",
+          profile: createCompletedDemoProfile()
+        };
+      }
+    }
+
+    async function loginDemoAccount() {
+      document.getElementById("login-email").value = DEMO_EMAIL;
+      document.getElementById("login-pass").value = DEMO_PASS;
+      await doLogin(true);
+    }
+
+    async function doLogin(jumpToGarden) {
       const email = document.getElementById("login-email").value.trim().toLowerCase();
       const pass = document.getElementById("login-pass").value;
 
@@ -2297,13 +2885,29 @@
         btn.textContent = "Đăng nhập và Đồng bộ tiến trình";
 
         if (error) {
+          // Offline fallback specifically for the sample demo account
+          if (email === DEMO_EMAIL && pass === DEMO_PASS) {
+            ensureLocalDemoSeeded();
+            isCloudConfigured = false;
+            appStore.currentUser = DEMO_EMAIL;
+            persistAll("Đang dùng Tài khoản mẫu");
+            loadProfileIntoRuntime();
+            closeAuthModal();
+            if (jumpToGarden) navigate("garden");
+            return;
+          }
           showAuthMsg("Email hoặc mật khẩu chưa đúng (" + error.message + ")", true);
           return;
         }
         cloudSessionUser = data.user;
         await pullStateFromSupabase(data.user);
         closeAuthModal();
+        if (jumpToGarden || email === DEMO_EMAIL) navigate("garden");
         return;
+      }
+
+      if (email === DEMO_EMAIL && pass === DEMO_PASS) {
+        ensureLocalDemoSeeded();
       }
 
       const u = appStore.users[email];
@@ -2315,15 +2919,19 @@
       persistAll("Đã khôi phục tiến trình");
       loadProfileIntoRuntime();
       closeAuthModal();
+      if (jumpToGarden || email === DEMO_EMAIL) navigate("garden");
     }
 
     async function doLogout() {
-      if (isCloudConfigured && sbClient) {
+      stopLifecycleAutoplay();
+      previewTreeLevel = null;
+      if (isCloudConfigured && sbClient && cloudSessionUser) {
         await pushStateToSupabase();
         await sbClient.auth.signOut();
         cloudSessionUser = null;
       } else {
         appStore.currentUser = null;
+        if (sbClient) isCloudConfigured = true;
       }
       persistAll("Đã đăng xuất");
       loadProfileIntoRuntime();
@@ -2365,7 +2973,7 @@
                 <img src="${avSrc}" alt="Avatar" style="width:40px;height:44px;object-fit:contain;" />
                 <div>
                   <div style="font-weight:900;">${escapeHtml(row.display_name)}${isMe ? " (Bạn)" : ""}</div>
-                  <div style="font-size:0.78rem;color:var(--muted);">Cây Cấp ${st.level} (${st.name}) • Đã thuộc ${row.mastered_count} thẻ • Chuỗi Quiz: ${row.best_streak}</div>
+                  <div style="font-size:0.78rem;color:var(--muted);">Giai đoạn ${st.level}/8 (${st.shortName || st.name}) • Đã thuộc ${row.mastered_count} thẻ • Chuỗi Quiz: ${row.best_streak}</div>
                 </div>
               </div>
               <div class="xp-pct-pill">${row.total_xp.toLocaleString("vi-VN")} XP</div>
@@ -2428,6 +3036,7 @@
     }
 
     function navigate(page) {
+      if (page !== "garden") stopLifecycleAutoplay();
       currentPage = page;
       hidePopup();
       ["home", "garden", "roadmap", "review", "materials", "tools", "leaderboard"].forEach(p => {
@@ -2469,14 +3078,14 @@
         document.getElementById("nav-avatar").src = "./assets/sakura.png";
         document.getElementById("nav-user-label").textContent = `Đăng nhập / Đăng ký`;
         document.getElementById("hero-welcome-tag").textContent = isCloudConfigured
-          ? `Nhấn "Đăng nhập / Đăng ký" ở góc phải trên để lưu tiến trình lên Cloud và chăm cây trưởng thành!`
+          ? `Nhấn "Đăng nhập / Đăng ký" ở góc phải trên để lưu tiến trình lên Cloud và chăm cây anh đào trưởng thành!`
           : `Bôi đen bất kỳ từ tiếng Anh nào để xem nghĩa ngay! Nhấn "Đăng nhập" để lưu hồ sơ riêng.`;
       }
 
       const prof = getActiveProfile();
       const lastLessonName = prof.lastCat && prof.lastCat !== "Tất cả" ? prof.lastCat : "Chào hỏi & Small Talk";
       document.getElementById("btn-resume-last").textContent = `Học tiếp: ${lastLessonName} (Thẻ #${(prof.lastIdx || 0) + 1})`;
-      document.getElementById("btn-jump-garden").textContent = `Vườn cây: Cấp ${earned.level} (${earned.name})`;
+      document.getElementById("btn-jump-garden").textContent = `Vườn cây: Giai đoạn ${earned.level}/8 (${earned.shortName || earned.name})`;
 
       document.getElementById("hero-comm-count").textContent = allCardsForTrack("comm").length;
       document.getElementById("hero-tech-count").textContent = allCardsForTrack("tech").length;
