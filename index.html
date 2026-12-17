@@ -1824,15 +1824,15 @@
         level: 7, min: 1350, max: 1700,
         name: "Kết quả (Fruiting / Cherries)",
         shortName: "Kết quả",
-        next: "8. Thu hoạch hạt & Tiếp tục chu kỳ",
+        next: "8. Thu hoạch quả & lấy hạt",
         desc: "Sau mùa hoa nở rộ, vòm lá xanh kết đầy từng chùm quả anh đào đỏ mọng bóng bẩy đung đưa trĩu cành trong gió."
       },
       {
         level: 8, min: 1700, max: 2200,
-        name: "Thu hoạch hạt & Tiếp tục chu kỳ (Seeds / Cycle Restarts)",
-        shortName: "Thu hoạch hạt",
+        name: "Thu hoạch quả & lấy hạt (Harvest & Seed Extraction)",
+        shortName: "Thu hoạch quả & lấy hạt",
         next: "Hoàn thành trọn vẹn vòng đời",
-        desc: "Quả anh đào chín mọng mang bên trong hạt giống hoàn chỉnh, khép lại vòng đời viên mãn và sẵn sàng tiếp tục chu kỳ mới."
+        desc: "Quả anh đào chín mọng được thu hoạch và tách lấy hạt giống hoàn chỉnh bên trong, khép lại vòng đời viên mãn và sẵn sàng cho chu kỳ mới."
       }
     ];
 
@@ -1886,16 +1886,16 @@
       }, 2400);
     }
 
-    // Exact 2D cutout sprite dimensions & natural wind pivot coordinates sliced directly from user's watercolor diagram
+    // High-resolution 2x Retina cutout dimensions & exact wind pivot coordinates from user's 1024px watercolor artwork
     const STAGE_SPRITE_META = {
-      1: { mode: "seed",     w: 105, h: 78,  dispW: 175 },
-      2: { mode: "sprout",   w: 94,  h: 95,  dispW: 175, ox: "57.4%", oy: "35.8%" },
-      3: { mode: "sprout",   w: 88,  h: 110, dispW: 185, ox: "48.9%", oy: "57.3%" },
-      4: { mode: "tree",     w: 87,  h: 140, dispW: 176, ox: "51.7%", oy: "80.7%" },
-      5: { mode: "tree",     w: 135, h: 158, dispW: 248, ox: "52.6%", oy: "89.2%" },
-      6: { mode: "sakura",   w: 179, h: 182, dispW: 286, ox: "53.6%", oy: "88.5%" },
-      7: { mode: "tree",     w: 175, h: 186, dispW: 278, ox: "54.3%", oy: "90.9%" },
-      8: { mode: "cherries", w: 96,  h: 95,  dispW: 204, ox: "65.6%", oy: "7.4%" }
+      1: { mode: "seed",     w: 480, h: 339, dispW: 205 },
+      2: { mode: "sprout",   w: 500, h: 494, dispW: 205, ox: "57.6%", oy: "32.4%" },
+      3: { mode: "sprout",   w: 431, h: 540, dispW: 214, ox: "49.2%", oy: "57.0%" },
+      4: { mode: "tree",     w: 365, h: 580, dispW: 186, ox: "50.1%", oy: "83.3%" },
+      5: { mode: "tree",     w: 557, h: 620, dispW: 266, ox: "50.3%", oy: "86.8%" },
+      6: { mode: "sakura",   w: 640, h: 630, dispW: 298, ox: "50.9%", oy: "87.3%" },
+      7: { mode: "tree",     w: 640, h: 618, dispW: 298, ox: "49.7%", oy: "86.7%" },
+      8: { mode: "cherries", w: 514, h: 520, dispW: 235, ox: "56.0%", oy: "2.3%" }
     };
 
     function buildRealTreeHtml(level, showWaterDrops) {
@@ -1905,13 +1905,14 @@
       if (m.mode === "seed") {
         html += `
           <div class="tree-sprite-box" style="width:${m.dispW}px;aspect-ratio:${m.w}/${m.h};margin-bottom:26px;">
-            <img src="./assets/tree/stage1.png" alt="1. Hạt" class="tree-single-img" />
+            <img src="./assets/tree/stage1.png?v=2" alt="1. Hạt" class="tree-single-img" />
           </div>
         `;
       } else if (m.mode === "cherries") {
         html += `
           <div class="tree-sprite-box" style="width:${m.dispW}px;aspect-ratio:${m.w}/${m.h};">
-            <img src="./assets/tree/stage8.png" alt="8. Thu hoạch hạt" class="tree-single-img sway-cherries" style="transform-origin:${m.ox} ${m.oy};" />
+            <img src="./assets/tree/stage8_base.png?v=2" alt="" class="tree-layer-img" />
+            <img src="./assets/tree/stage8_top.png?v=2" alt="8. Thu hoạch quả & lấy hạt" class="tree-layer-img sway-cherries" style="transform-origin:${m.ox} ${m.oy};" />
           </div>
         `;
       } else {
@@ -1928,14 +1929,14 @@
             { left: "42%", top: "36%", delay: "-2.9s" }
           ];
           petalsHtml = spawns.map(p =>
-            `<img src="./assets/tree/petal.png" alt="" class="real-petal-sprite" style="left:${p.left};top:${p.top};animation-delay:${p.delay};" />`
+            `<img src="./assets/tree/petal.png?v=2" alt="" class="real-petal-sprite" style="left:${p.left};top:${p.top};animation-delay:${p.delay};" />`
           ).join("");
         }
 
         html += `
           <div class="tree-sprite-box" style="width:${m.dispW}px;aspect-ratio:${m.w}/${m.h};">
-            <img src="./assets/tree/stage${level}_base.png" alt="" class="tree-layer-img" />
-            <img src="./assets/tree/stage${level}_top.png" alt="Giai đoạn ${level}" class="tree-layer-img ${swayCls}" style="transform-origin:${m.ox} ${m.oy};" />
+            <img src="./assets/tree/stage${level}_base.png?v=2" alt="" class="tree-layer-img" />
+            <img src="./assets/tree/stage${level}_top.png?v=2" alt="Giai đoạn ${level}" class="tree-layer-img ${swayCls}" style="transform-origin:${m.ox} ${m.oy};" />
             ${petalsHtml}
           </div>
         `;
@@ -2039,7 +2040,7 @@
         return `
           <div class="ladder-step ${cls}" onclick="previewStage(${s.level})">
             <div style="display:flex;align-items:center;gap:10px;min-width:0;">
-              <img src="./assets/tree/stage${s.level}.png" alt="${s.level}" style="width:36px;height:36px;object-fit:contain;flex-shrink:0;" />
+              <img src="./assets/tree/stage${s.level}.png?v=2" alt="${s.level}" style="width:38px;height:38px;object-fit:contain;flex-shrink:0;" />
               <div style="min-width:0;">
                 <strong style="display:block;">${s.level}. ${s.name}</strong>
                 <div style="font-size:0.74rem;color:var(--muted);">Mốc điểm: ${s.min} XP</div>
