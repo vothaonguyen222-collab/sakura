@@ -1,0 +1,3053 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SakuraFlash. — Học Tiếng Anh Giao Tiếp & IT Theo Từng Chặng</title>
+  <!-- Supabase JS SDK (Pinned v2.120.1) + Project Config -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
+  <script src="./supabase-config.js"></script>
+  <style>
+    :root {
+      --page-bg: #fff5f8;
+      --card-white: #ffffff;
+      --card-subtle: #fff9fb;
+      --border: #fbd5e5;
+      --border-soft: #fce7f0;
+
+      --pink-deep: #be185d;
+      --pink-hero-1: #ec4899;
+      --pink-hero-2: #f472b6;
+      --pink-hero-3: #fb7185;
+      --pink-main: #ec4899;
+      --pink-hover: #db2777;
+      --pink-soft: #fdf2f8;
+      --pink-pill: #fce7f3;
+      --pink-border: #f9a8d4;
+
+      --sasuke-indigo: #6366f1;
+      --sasuke-soft: #eef2ff;
+      --sasuke-border: #c7d2fe;
+
+      --cream-accent: #fff0b3;
+      --gold-ribbon: #ffd166;
+
+      --text: #3b1c2e;
+      --muted: #8a6479;
+      --danger: #f43f5e;
+      --success: #10b981;
+      --shadow-sm: 0 6px 20px rgba(236, 72, 153, 0.08);
+      --shadow-md: 0 16px 38px rgba(219, 39, 119, 0.16);
+      --popup-shadow: 0 18px 42px rgba(190, 24, 93, 0.22);
+    }
+
+    html.dark {
+      --page-bg: #1d131c;
+      --card-white: #281b27;
+      --card-subtle: #322130;
+      --border: #4a3046;
+      --border-soft: #3d273a;
+
+      --pink-deep: #fbcfe8;
+      --pink-hero-1: #9d174d;
+      --pink-hero-2: #be185d;
+      --pink-hero-3: #db2777;
+      --pink-main: #f472b6;
+      --pink-hover: #ec4899;
+      --pink-soft: rgba(244, 114, 182, 0.15);
+      --pink-pill: rgba(244, 114, 182, 0.2);
+      --pink-border: rgba(244, 114, 182, 0.45);
+
+      --sasuke-indigo: #818cf8;
+      --sasuke-soft: rgba(129, 140, 248, 0.15);
+      --sasuke-border: rgba(129, 140, 248, 0.42);
+
+      --text: #fdf2f8;
+      --muted: #cba8bc;
+      --shadow-sm: 0 6px 20px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 16px 38px rgba(0, 0, 0, 0.42);
+      --popup-shadow: 0 18px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Nunito", "Quicksand", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--page-bg);
+      color: var(--text);
+      line-height: 1.56;
+      min-height: 100vh;
+    }
+    ::selection {
+      background: rgba(236, 72, 153, 0.26);
+      color: inherit;
+    }
+
+    .svg-ic {
+      width: 16px;
+      height: 16px;
+      vertical-align: -3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    /* ================= TOP NAVBAR ================= */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 245, 248, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border-soft);
+    }
+    html.dark .topbar { background: rgba(29, 19, 28, 0.92); }
+    .topbar-inner {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .logo-box {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      user-select: none;
+    }
+    .logo-word {
+      font-size: 1.44rem;
+      font-weight: 900;
+      letter-spacing: -0.4px;
+      color: var(--pink-deep);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      line-height: 1.1;
+    }
+    .logo-badge-o {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      background: var(--pink-main);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      margin: 0 2px;
+      box-shadow: 0 3px 8px rgba(236, 72, 153, 0.3);
+    }
+    .logo-dot { color: var(--pink-main); }
+    .logo-sub {
+      font-size: 0.62rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+    .nav-link {
+      background: transparent;
+      border: none;
+      border-radius: 0;
+      padding: 8px 2px;
+      font-size: 0.91rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      position: relative;
+      transition: color 0.18s;
+    }
+    .nav-link:hover {
+      color: var(--pink-main);
+      background: transparent;
+      transform: none;
+    }
+    .nav-link.active {
+      color: var(--pink-deep);
+      font-weight: 900;
+    }
+    .nav-link.active::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 0;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--pink-main);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .save-status {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--pink-main);
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-border);
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .auth-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--card-white);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 999px;
+      padding: 5px 14px 5px 6px;
+      box-shadow: var(--shadow-sm);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.16s;
+    }
+    .auth-pill:hover {
+      transform: translateY(-1px);
+      border-color: var(--pink-main);
+    }
+    .auth-avatar {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: var(--pink-pill);
+      border: 1px solid var(--pink-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .auth-avatar img {
+      width: 27px;
+      height: 27px;
+      object-fit: contain;
+    }
+    .auth-text {
+      font-size: 0.83rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    /* ================= MAIN CONTAINER ================= */
+    .main-wrap {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 20px 20px 92px;
+    }
+
+    /* ================= PINK KAWAII HERO BANNER ================= */
+    .hero-card {
+      position: relative;
+      background: linear-gradient(125deg, var(--pink-hero-1) 0%, var(--pink-hero-2) 55%, var(--pink-hero-3) 100%);
+      border-radius: 30px;
+      padding: 38px 44px;
+      color: #ffffff;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      align-items: center;
+      gap: 24px;
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    @media (max-width: 820px) {
+      .hero-card { grid-template-columns: 1fr; padding: 28px 24px; }
+    }
+    .hero-bubble-1 {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.1);
+      top: -80px;
+      right: 22%;
+      pointer-events: none;
+    }
+    .hero-bubble-2 {
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.09);
+      bottom: -50px;
+      left: 36%;
+      pointer-events: none;
+    }
+
+    .hero-left { position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.79rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      margin: 0 0 22px;
+      font-size: 2.35rem;
+      font-weight: 900;
+      line-height: 1.22;
+      letter-spacing: -0.5px;
+    }
+    .hero-title .accent {
+      display: block;
+      color: var(--cream-accent);
+      text-shadow: 0 2px 10px rgba(190, 24, 93, 0.2);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .resume-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #be185d;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.87rem;
+      box-shadow: 0 8px 20px rgba(157, 23, 77, 0.22);
+    }
+    .resume-btn:hover { background: #fff9fb; transform: translateY(-2px); }
+    .garden-jump-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+    }
+    .garden-jump-btn:hover { background: rgba(255, 255, 255, 0.3); color: #fff; }
+
+    .hero-stats {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      flex-wrap: wrap;
+    }
+    .stat-col {
+      padding-right: 26px;
+      border-right: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .stat-col:last-child { border-right: none; padding-right: 0; }
+    .stat-num { font-size: 1.75rem; font-weight: 900; line-height: 1.1; }
+    .stat-lbl { font-size: 0.79rem; color: rgba(255, 255, 255, 0.88); margin-top: 3px; font-weight: 600; }
+
+    .hero-art {
+      position: relative;
+      z-index: 2;
+      min-height: 235px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ribbon-svg {
+      position: absolute;
+      left: -80px;
+      right: -20px;
+      bottom: -15px;
+      width: calc(100% + 100px);
+      height: 210px;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .chibi-stage {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 8px;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .hero-chibi-sakura {
+      height: 178px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(131, 24, 67, 0.32));
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+    .hero-chibi-sasuke {
+      height: 172px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 18px rgba(131, 24, 67, 0.32));
+      animation: floatSlow 3.6s ease-in-out 0.9s infinite;
+    }
+
+    .float-tile {
+      position: absolute;
+      z-index: 4;
+      background: #ffffff;
+      color: #3b1c2e;
+      border-radius: 14px;
+      padding: 6px 12px;
+      font-size: 0.76rem;
+      font-weight: 800;
+      box-shadow: 0 8px 18px rgba(157, 23, 77, 0.22);
+      user-select: none;
+      animation: floatSlow 4.2s ease-in-out infinite;
+    }
+    .tile-1 { top: 4px; left: 8px; transform: rotate(-7deg); border-bottom: 3px solid #ec4899; }
+    .tile-2 { top: 10px; right: 4px; transform: rotate(6deg); border-bottom: 3px solid #6366f1; animation-delay: 0.7s; }
+    .tile-3 { bottom: 6px; left: 18px; transform: rotate(-5deg); border-bottom: 3px solid #f59e0b; animation-delay: 1.3s; }
+    .tile-4 { bottom: 8px; right: 10px; transform: rotate(5deg); border-bottom: 3px solid #10b981; animation-delay: 1.9s; }
+
+    /* ================= WHITE ROUNDED STAGE ================= */
+    .white-stage {
+      background: var(--card-white);
+      border-radius: 30px;
+      padding: 36px 40px;
+      border: 1.5px solid var(--border-soft);
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 24px;
+    }
+    @media (max-width: 680px) { .white-stage { padding: 24px 18px; } }
+
+    .stage-title {
+      margin: 0 0 6px;
+      font-size: 1.95rem;
+      font-weight: 900;
+      color: var(--pink-deep);
+      letter-spacing: -0.4px;
+    }
+    .stage-sub { margin: 0 0 22px; font-size: 0.93rem; color: var(--muted); }
+
+    .chibi-talk-card {
+      background: var(--card-subtle);
+      border: 2px dashed var(--pink-border);
+      border-radius: 22px;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .chibi-talk-card.tech-mode { background: var(--sasuke-soft); border-color: var(--sasuke-border); }
+    .chibi-talk-img { width: 62px; height: 70px; object-fit: contain; flex-shrink: 0; }
+    .chibi-talk-txt { font-size: 0.9rem; line-height: 1.55; }
+
+    /* ================= DEDICATED TREE GARDEN PAGE (VƯỜN CÂY) ================= */
+    .garden-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: stretch;
+    }
+    @media (max-width: 860px) { .garden-layout { grid-template-columns: 1fr; } }
+
+    .tree-canvas-card {
+      position: relative;
+      border-radius: 26px;
+      border: 2px solid var(--pink-border);
+      background: linear-gradient(180deg, #fff0f6 0%, #fef9fb 65%, #eefaf0 100%);
+      padding: 24px 20px 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 410px;
+      overflow: hidden;
+    }
+    html.dark .tree-canvas-card {
+      background: linear-gradient(180deg, #2d1b2c 0%, #231a27 68%, #1a2a24 100%);
+    }
+
+    .tree-stage-pill {
+      align-self: flex-start;
+      background: var(--card-white);
+      border: 1.5px solid var(--pink-border);
+      color: var(--pink-deep);
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .tree-svg-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      height: 295px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .tree-svg-main {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(0deg); }
+      50% { transform: rotate(1.4deg); }
+    }
+    .tree-canopy-group {
+      transform-origin: 180px 235px;
+      animation: gentleSway 4.8s ease-in-out infinite;
+    }
+    @keyframes dropFall {
+      0% { opacity: 0; transform: translateY(-25px); }
+      35% { opacity: 1; }
+      100% { opacity: 0; transform: translateY(45px); }
+    }
+    .water-drop {
+      animation: dropFall 0.9s ease-in forwards;
+    }
+
+    .garden-chibi-left {
+      position: absolute;
+      left: 16px;
+      bottom: 18px;
+      height: 82px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.12));
+    }
+    .garden-chibi-right {
+      position: absolute;
+      right: 16px;
+      bottom: 18px;
+      height: 78px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 10px rgba(0,0,0,0.12));
+    }
+
+    .garden-info-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .xp-box {
+      background: var(--pink-soft);
+      border: 1.5px solid var(--pink-border);
+      border-radius: 22px;
+      padding: 20px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .xp-box-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .xp-remain { font-size: 0.95rem; font-weight: 800; color: var(--pink-deep); }
+    .xp-pct-pill {
+      background: var(--card-white);
+      color: var(--pink-main);
+      border: 1px solid var(--pink-border);
+      font-weight: 900;
+      font-size: 0.83rem;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .xp-bar-track {
+      width: 100%;
+      height: 12px;
+      background: rgba(236, 72, 153, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #f472b6, #ec4899, #10b981);
+      border-radius: 999px;
+      transition: width 0.45s ease;
+    }
+    .xp-meta { display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--muted); font-weight: 700; }
+
+    .stages-ladder {
+      display: grid;
+      gap: 8px;
+    }
+    .ladder-step {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-radius: 15px;
+      border: 1.5px solid var(--border);
+      background: var(--card-subtle);
+      font-size: 0.84rem;
+      cursor: pointer;
+      transition: all 0.16s;
+    }
+    .ladder-step:hover { border-color: var(--pink-main); }
+    .ladder-step.unlocked {
+      background: var(--card-white);
+    }
+    .ladder-step.current {
+      border-color: var(--pink-main);
+      background: var(--pink-soft);
+      font-weight: 800;
+    }
+    .ladder-step.locked {
+      opacity: 0.58;
+      cursor: not-allowed;
+    }
+    .step-badge {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--pink-pill);
+      color: var(--pink-deep);
+    }
+
+    /* ================= 2 CHẶNG HỌC & LESSON CARDS ================= */
+    .tracks-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .track-switch-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+    .trk-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card-subtle);
+      color: var(--text);
+      font-weight: 800;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .trk-btn img { width: 24px; height: 24px; object-fit: contain; }
+    .trk-btn.active-comm { background: var(--pink-pill); border-color: var(--pink-main); color: var(--pink-deep); }
+    .trk-btn.active-tech { background: var(--sasuke-soft); border-color: var(--sasuke-indigo); color: #4338ca; }
+    html.dark .trk-btn.active-tech { color: #c7d2fe; }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 16px;
+    }
+    .lesson-card {
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--pink-main);
+      box-shadow: var(--shadow-sm);
+      background: var(--card-white);
+    }
+    .lesson-num {
+      display: inline-flex;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+    .lesson-num.comm { background: var(--pink-pill); color: var(--pink-deep); }
+    .lesson-num.tech { background: var(--sasuke-soft); color: var(--sasuke-indigo); }
+    .lesson-name { font-size: 1.04rem; font-weight: 800; margin: 8px 0 4px; }
+    .lesson-preview { font-size: 0.82rem; color: var(--muted); }
+    .lesson-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    /* ================= LEADERBOARD ROWS ================= */
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 18px;
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .lb-row.me { border-color: var(--pink-main); background: var(--pink-soft); }
+    .lb-rank {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--pink-pill);
+      color: var(--pink-deep);
+      font-weight: 900;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ================= BUTTONS & INPUTS ================= */
+    button {
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: var(--card-white);
+      color: var(--text);
+      padding: 8px 16px;
+      transition: all 0.16s ease;
+    }
+    button:hover { transform: translateY(-1px); border-color: var(--pink-main); }
+    button.primary {
+      background: var(--pink-main);
+      border-color: var(--pink-main);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.25);
+    }
+    button.primary:hover { background: var(--pink-hover); border-color: var(--pink-hover); }
+    button.sm { padding: 5px 12px; font-size: 0.78rem; }
+    .hidden { display: none !important; }
+
+    /* ================= FLASHCARD & QUIZ ================= */
+    .review-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+    .cat-pills button.active { background: var(--pink-main); border-color: var(--pink-main); color: #fff; }
+
+    .flashcard {
+      background: var(--card-subtle);
+      border: 2.5px dashed var(--pink-border);
+      border-radius: 26px;
+      padding: 28px;
+      min-height: 235px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.2s ease;
+      user-select: text;
+    }
+    .flashcard:hover { border-style: solid; border-color: var(--pink-main); box-shadow: var(--shadow-sm); }
+    .en-main { font-size: 1.42rem; font-weight: 800; margin-bottom: 8px; cursor: text; }
+    .ipa { font-family: Consolas, Monaco, monospace; font-size: 0.9rem; color: var(--muted); }
+    .vi-main { font-size: 1.2rem; font-weight: 800; color: var(--pink-main); margin: 6px 0 12px; }
+
+    .quiz-opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      border-radius: 18px;
+      padding: 13px 16px;
+      margin-bottom: 9px;
+      font-size: 0.94rem;
+      user-select: text;
+    }
+    .quiz-opt.correct { border-color: var(--success); background: rgba(16, 185, 129, 0.14); font-weight: 800; }
+    .quiz-opt.wrong { border-color: var(--danger); background: rgba(244, 63, 94, 0.12); text-decoration: line-through; opacity: 0.82; }
+
+    input[type="text"], input[type="email"], input[type="password"], textarea, select {
+      width: 100%;
+      background: var(--card-subtle);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      outline: none;
+    }
+    input:focus, textarea:focus, select:focus { border-color: var(--pink-main); }
+    label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+
+    .reader-box, .standup-preview {
+      background: var(--card-subtle);
+      border: 2px dashed var(--pink-border);
+      border-radius: 22px;
+      padding: 20px;
+      font-size: 1rem;
+      line-height: 1.78;
+      white-space: pre-line;
+      margin-top: 12px;
+      user-select: text;
+    }
+
+    /* ================= MODAL ================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 500;
+      background: rgba(59, 28, 46, 0.48);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: var(--card-white);
+      border: 2.5px solid var(--pink-border);
+      border-radius: 28px;
+      width: 100%;
+      max-width: 460px;
+      padding: 26px 28px;
+      box-shadow: var(--popup-shadow);
+      animation: popIn 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--pink-soft);
+      padding: 4px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+    .auth-tab { border: none; background: transparent; padding: 8px 12px; font-weight: 800; color: var(--muted); }
+    .auth-tab.active { background: var(--pink-main); color: #fff; }
+    .avatar-choices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .av-choice {
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      text-align: center;
+      cursor: pointer;
+      background: var(--card-subtle);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .av-choice img { height: 44px; width: auto; object-fit: contain; display: block; margin: 0 auto 4px; }
+    .av-choice.selected { border-color: var(--pink-main); background: var(--pink-pill); }
+
+    /* ================= FLOATING PILLS & POPUP ================= */
+    .floating-dock {
+      position: fixed;
+      right: 22px;
+      bottom: 20px;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .float-btn-pink {
+      background: var(--pink-main);
+      border: none;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.86rem;
+      box-shadow: 0 8px 22px rgba(236, 72, 153, 0.36);
+    }
+    .float-btn-pink:hover { background: var(--pink-hover); color: #fff; }
+    .float-btn-white {
+      background: var(--card-white);
+      border: 2px solid var(--pink-border);
+      color: var(--pink-deep);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #dict-popup {
+      position: fixed;
+      z-index: 9999;
+      width: 345px;
+      max-width: calc(100vw - 24px);
+      background: var(--card-white);
+      border: 2.5px solid var(--pink-main);
+      border-radius: 22px;
+      padding: 13px 15px;
+      box-shadow: var(--popup-shadow);
+      animation: popIn 0.14s ease-out;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(6px) scale(0.95); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= TOP NAVIGATION BAR ================= -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="logo-box" onclick="navigate('home')">
+        <div class="logo-word">
+          <span>Sakura</span><span class="logo-badge-o">S</span><span>Flash</span><span class="logo-dot">.</span>
+        </div>
+        <div class="logo-sub">GIAO TIẾP & SOFTWARE ENGINEERING</div>
+      </div>
+
+      <nav class="top-nav">
+        <button id="nav-home" class="nav-link active" onclick="navigate('home')">Trang chủ</button>
+        <button id="nav-garden" class="nav-link" onclick="navigate('garden')">Vườn cây</button>
+        <button id="nav-roadmap" class="nav-link" onclick="navigate('roadmap')">Lộ trình</button>
+        <button id="nav-review" class="nav-link" onclick="navigate('review')">Ôn tập</button>
+        <button id="nav-materials" class="nav-link" onclick="navigate('materials')">Học liệu</button>
+        <button id="nav-tools" class="nav-link" onclick="navigate('tools')">Công cụ</button>
+        <button id="nav-leaderboard" class="nav-link" onclick="navigate('leaderboard')">Xếp hạng</button>
+      </nav>
+
+      <div class="header-right">
+        <span id="save-indicator" class="save-status">Đã lưu tiến trình</span>
+        <button class="sm" onclick="toggleTheme()" id="theme-toggle-btn" title="Đổi giao diện Sáng / Đêm">Chế độ đêm</button>
+        <div class="auth-pill" onclick="openAuthModal()" title="Tài khoản & Đồng bộ tiến trình">
+          <div class="auth-avatar">
+            <img id="nav-avatar" src="./assets/sakura.png" alt="Avatar" />
+          </div>
+          <span id="nav-user-label" class="auth-text">Đăng nhập</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="main-wrap">
+
+    <!-- PAGE 1: TRANG CHỦ -->
+    <section id="page-home">
+      <div class="hero-card">
+        <div class="hero-bubble-1"></div>
+        <div class="hero-bubble-2"></div>
+
+        <div class="hero-left">
+          <div class="hero-tag" id="hero-welcome-tag">Bôi đen bất kỳ từ tiếng Anh nào để xem nghĩa ngay!</div>
+          <h1 class="hero-title">
+            Học theo từng chặng,
+            <span class="accent">nhớ theo từng bài.</span>
+          </h1>
+
+          <div class="hero-cta-row">
+            <button id="btn-resume-last" class="resume-btn" onclick="resumeLastSession()">
+              Học tiếp bài đang dở
+            </button>
+            <button id="btn-jump-garden" class="garden-jump-btn" onclick="navigate('garden')">
+              Xem vườn cây (Cấp 1)
+            </button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-col">
+              <div id="hero-comm-count" class="stat-num">16</div>
+              <div class="stat-lbl">mẫu Giao tiếp</div>
+            </div>
+            <div class="stat-col">
+              <div id="hero-tech-count" class="stat-num">17</div>
+              <div class="stat-lbl">thẻ Chuyên ngành IT</div>
+            </div>
+            <div class="stat-col">
+              <div id="hero-xp-stat" class="stat-num">0 XP</div>
+              <div class="stat-lbl" id="hero-sync-mode">đồng bộ đa thiết bị</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-art">
+          <svg class="ribbon-svg" viewBox="0 0 520 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M10 155 C 85 95, 145 185, 235 125 C 325 65, 395 155, 505 85" stroke="#ffd166" stroke-width="11" stroke-linecap="round"/>
+            <circle cx="48" cy="110" r="6" fill="#fff0b3"/>
+            <circle cx="215" cy="84" r="6" fill="#ffffff"/>
+            <circle cx="455" cy="55" r="5" fill="#ffd166"/>
+          </svg>
+
+          <div class="float-tile tile-1">Small Talk</div>
+          <div class="float-tile tile-2">Cache /kæʃ/</div>
+          <div class="float-tile tile-3">On the same page</div>
+          <div class="float-tile tile-4">Pull Request</div>
+
+          <div class="chibi-stage">
+            <img src="./assets/sakura.png" alt="Chibi Sakura" class="hero-chibi-sakura" />
+            <img src="./assets/sasuke.png" alt="Chibi Sasuke" class="hero-chibi-sasuke" />
+          </div>
+        </div>
+      </div>
+
+      <!-- White Stage: Lời nhắn nhân vật + 2 Chặng Bài Học -->
+      <div class="white-stage">
+        <div id="home-chibi-box" class="chibi-talk-card">
+          <img id="home-chibi-img" src="./assets/sakura.png" alt="Chibi Companion" class="chibi-talk-img" />
+          <div id="home-chibi-msg" class="chibi-talk-txt"></div>
+        </div>
+
+        <div class="tracks-header">
+          <div>
+            <h2 class="stage-title" style="font-size:1.55rem;margin-bottom:4px;">Chọn chặng và bài học của bạn</h2>
+            <p style="margin:0;font-size:0.88rem;color:var(--muted);">Tách riêng <b>Tiếng Anh Giao Tiếp</b> (Sakura) và <b>Tiếng Anh Chuyên Ngành IT</b> (Sasuke)</p>
+          </div>
+          <div class="track-switch-pills">
+            <button id="home-trk-comm" class="trk-btn active-comm" onclick="selectHomeTrack('comm')">
+              <img src="./assets/sakura.png" alt="Sakura" />
+              <span>Chặng Giao Tiếp</span>
+            </button>
+            <button id="home-trk-tech" class="trk-btn" onclick="selectHomeTrack('tech')">
+              <img src="./assets/sasuke.png" alt="Sasuke" />
+              <span>Chặng Chuyên Ngành IT</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="lessons-grid" class="lessons-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: VƯỜN CÂY TRƯỞNG THÀNH RIÊNG BIỆT (6 CẤP ĐỘ TỰ NHIÊN) -->
+    <section id="page-garden" class="hidden">
+      <div class="white-stage">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;">
+          <div>
+            <h2 id="tree-stage-name" class="stage-title" style="margin-bottom:4px;">Cấp 1: Hạt giống trong đất</h2>
+            <p class="stage-sub" style="margin:0;">
+              Mỗi thẻ đánh dấu đã thuộc cộng <b>25 XP</b> và mỗi câu Quiz đúng cộng <b>15 XP</b>. Khi đủ điểm mỗi cấp, cây sẽ tự động nảy mầm, vươn thân gỗ, ra tán lá xanh, đơm hoa và kết trái.
+            </p>
+          </div>
+          <button class="primary" onclick="waterTreeEffect()">Tưới nước chăm cây</button>
+        </div>
+
+        <div class="garden-layout">
+          <!-- Left: Natural Botanical SVG Tree Stage -->
+          <div class="tree-canvas-card">
+            <div style="width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2;">
+              <span id="tree-preview-badge" class="tree-stage-pill">Đang ở Cấp 1 / 6</span>
+              <button id="btn-reset-preview" class="sm hidden" onclick="exitStagePreview()">Quay về cấp hiện tại</button>
+            </div>
+
+            <div class="tree-svg-wrap">
+              <svg id="natural-tree-svg" class="tree-svg-main" viewBox="0 0 360 280" xmlns="http://www.w3.org/2000/svg"></svg>
+            </div>
+
+            <img src="./assets/sakura.png" alt="Sakura" class="garden-chibi-left" />
+            <img src="./assets/sasuke.png" alt="Sasuke" class="garden-chibi-right" />
+
+            <div id="tree-stage-desc" style="font-size:0.84rem;font-weight:700;color:var(--muted);text-align:center;z-index:2;max-width:75%;">
+              Hạt giống đã nằm ấm áp dưới đất mềm, sẵn sàng nảy mầm khi bạn hoàn thành những bài học đầu tiên.
+            </div>
+          </div>
+
+          <!-- Right: XP Bar & 6 Growth Levels -->
+          <div class="garden-info-col">
+            <div class="xp-box">
+              <div class="xp-box-top">
+                <span id="xp-remain-label" class="xp-remain">Còn 150 XP để đạt Cấp 2: Nảy mầm non</span>
+                <span id="xp-pct-badge" class="xp-pct-pill">0%</span>
+              </div>
+              <div class="xp-bar-track">
+                <div id="xp-bar-fill" class="xp-bar-fill"></div>
+              </div>
+              <div class="xp-meta">
+                <span id="xp-total-label">Tổng tích lũy: 0 XP</span>
+                <span id="mastered-total-label">Đã thuộc: 0/33 thẻ</span>
+              </div>
+            </div>
+
+            <div>
+              <label style="margin-bottom:8px;">Các giai đoạn phát triển của cây (nhấn vào cấp đã mở để xem lại):</label>
+              <div id="stages-ladder" class="stages-ladder"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: ÔN TẬP -->
+    <section id="page-review" class="hidden">
+      <div class="white-stage">
+        <div class="review-header">
+          <div class="track-switch-pills">
+            <button id="rev-trk-comm" class="trk-btn active-comm" onclick="switchTrack('comm')">
+              <img src="./assets/sakura.png" alt="Sakura" />
+              <span>Tiếng Anh Giao Tiếp</span>
+            </button>
+            <button id="rev-trk-tech" class="trk-btn" onclick="switchTrack('tech')">
+              <img src="./assets/sasuke.png" alt="Sasuke" />
+              <span>Chuyên Ngành IT</span>
+            </button>
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+            <button id="btn-mode-flash" class="primary" onclick="setReviewMode('flash')">Học Flashcard</button>
+            <button id="btn-mode-quiz" onclick="setReviewMode('quiz')">Làm Quiz (+15 XP)</button>
+          </div>
+        </div>
+
+        <div id="sub-flash">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+            <div id="cat-pills" class="cat-pills"></div>
+            <label style="display:flex;align-items:center;gap:6px;margin:0;cursor:pointer;">
+              <input type="checkbox" id="only-unmastered" onchange="onFilterChange()" />
+              Chỉ hiện thẻ chưa thuộc
+            </label>
+          </div>
+
+          <div id="card-area" class="flashcard" style="margin-top:16px;" onclick="handleCardClick()">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:0.82rem;color:var(--muted);user-select:none;">
+              <span id="c-tag" style="font-weight:800;color:var(--pink-deep);"></span>
+              <div onclick="event.stopPropagation()" style="display:flex;gap:6px;align-items:center;">
+                <button class="sm" onclick="speakCard(1.0)">Nghe chuẩn</button>
+                <button class="sm" onclick="speakCard(0.75)">Nghe chậm 0.75x</button>
+                <span id="c-index" style="margin-left:6px;font-family:monospace;font-weight:800;">1/4</span>
+              </div>
+            </div>
+
+            <div id="c-front" style="display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;">
+              <div>
+                <div id="c-en" class="en-main"></div>
+                <div id="c-ipa" class="ipa"></div>
+                <p style="font-size:0.82rem;color:var(--muted);margin:16px 0 0;user-select:none;">
+                  Bôi đen từ bất kỳ để hiện nghĩa tiếng Việt, hoặc nhấn khoảng trống trên thẻ / phím Space để lật
+                </p>
+              </div>
+              <img id="c-mascot-front" src="./assets/sakura.png" alt="Mascot" style="width:74px;height:82px;object-fit:contain;flex-shrink:0;user-select:none;" />
+            </div>
+
+            <div id="c-back" class="hidden" style="padding-top:10px;">
+              <div id="c-en-sub" style="font-size:0.94rem;color:var(--muted);"></div>
+              <div id="c-vi" class="vi-main"></div>
+              <div style="border-top:1.5px dashed var(--border);padding-top:12px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:0.92rem;">
+                <div style="display:grid;gap:6px;">
+                  <div><strong>Ví dụ thực tế:</strong> <span id="c-ex"></span></div>
+                  <div><strong id="c-tip-who">Mẹo từ Sakura:</strong> <span id="c-tip" style="color:var(--muted);"></span></div>
+                </div>
+                <img id="c-mascot-back" src="./assets/sakura.png" alt="Mascot" style="width:68px;height:76px;object-fit:contain;flex-shrink:0;" />
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap;">
+            <button onclick="prevCard()">Thẻ trước</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button onclick="flipCard()">Lật thẻ (Space)</button>
+              <button id="btn-master" class="primary" onclick="toggleMaster()">Đã thuộc (+25 XP)</button>
+            </div>
+            <button onclick="nextCard()">Tiếp theo</button>
+          </div>
+        </div>
+
+        <div id="sub-quiz" class="hidden">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <img id="quiz-mascot" src="./assets/sakura.png" alt="Mascot" style="width:48px;height:54px;object-fit:contain;" />
+              <span id="quiz-subtitle" style="font-weight:800;color:var(--muted);">Sakura đang đố bạn: Chặng Giao Tiếp</span>
+            </div>
+            <span id="q-stats" class="xp-pct-pill">Chuỗi đúng: 0 | Kỷ lục: 0</span>
+          </div>
+          <h3 id="q-prompt" style="margin:0 0 16px;font-size:1.15rem;"></h3>
+          <div id="q-options"></div>
+          <div id="q-feedback" class="hidden" style="margin-top:14px;padding-top:14px;border-top:1.5px dashed var(--border);display:flex;justify-content:space-between;align-items:center;gap:12px;">
+            <div id="q-fb-msg" style="font-size:0.92rem;"></div>
+            <button class="primary" onclick="loadQuiz()">Câu tiếp theo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: HỌC LIỆU -->
+    <section id="page-materials" class="hidden">
+      <div class="white-stage">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px;">
+          <div>
+            <h2 style="margin:0;font-size:1.55rem;font-weight:900;color:var(--pink-deep);">Học liệu Đọc và Bôi Đen Dịch Từ</h2>
+            <p style="margin:4px 0 0;font-size:0.88rem;color:var(--muted);">
+              Chọn bài mẫu hoặc tự dán đoạn tiếng Anh của bạn vào, sau đó <b>quét chuột bôi đen từ chưa biết</b> để dịch và lưu thẻ vào tài khoản!
+            </p>
+          </div>
+          <div class="track-switch-pills">
+            <button id="mat-trk-comm" class="trk-btn active-comm" onclick="switchTrack('comm')">
+              <img src="./assets/sakura.png" alt="Sakura" />
+              <span>Bài đọc Giao Tiếp</span>
+            </button>
+            <button id="mat-trk-tech" class="trk-btn" onclick="switchTrack('tech')">
+              <img src="./assets/sasuke.png" alt="Sasuke" />
+              <span>Tài liệu IT / PR</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="reader-samples" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;"></div>
+
+        <label>Hoặc dán đoạn tài liệu Documentation / Email / Tin nhắn Slack của bạn vào đây:</label>
+        <textarea id="reader-input" rows="3" oninput="syncReader()" placeholder="Paste English conversation, email, or documentation here..."></textarea>
+
+        <label style="margin-top:14px;">Khung đọc tương tác (Bôi đen từ bất kỳ bên dưới):</label>
+        <div id="reader-display" class="reader-box"></div>
+      </div>
+
+      <div class="white-stage" id="add-card-box">
+        <h3 style="margin-top:0;font-size:1.25rem;font-weight:900;color:var(--pink-deep);">Tự thêm từ vựng / mẫu câu vào tài khoản của bạn</h3>
+        <div style="display:grid;gap:12px;">
+          <div style="display:grid;grid-template-columns:1fr 1fr 2fr;gap:10px;">
+            <div>
+              <label>Thuộc chặng nào?</label>
+              <select id="new-track">
+                <option value="comm">Giao Tiếp (Sakura)</option>
+                <option value="tech">Chuyên Ngành IT (Sasuke)</option>
+              </select>
+            </div>
+            <div>
+              <label>Tên bài / chủ đề</label>
+              <input type="text" id="new-cat" value="Từ của tôi" />
+            </div>
+            <div>
+              <label>Câu / Từ tiếng Anh *</label>
+              <input type="text" id="new-en" placeholder="VD: Could you elaborate on that?" />
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div>
+              <label>Nghĩa tiếng Việt *</label>
+              <input type="text" id="new-vi" placeholder="VD: Bạn có thể nói chi tiết hơn điểm đó không?" />
+            </div>
+            <div>
+              <label>Phiên âm IPA (nếu có)</label>
+              <input type="text" id="new-ipa" placeholder="VD: /ɪˈlæbəreɪt/" />
+            </div>
+          </div>
+          <div>
+            <label>Câu ví dụ thực tế</label>
+            <input type="text" id="new-ex" placeholder="VD: That sounds great—could you elaborate on that?" />
+          </div>
+          <div>
+            <button class="primary" onclick="addCustomCard()">Lưu vào tài khoản của tôi</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 5: LỘ TRÌNH -->
+    <section id="page-roadmap" class="hidden">
+      <div class="white-stage">
+        <h2 class="stage-title">Lộ trình 12 tuần — Học theo từng chặng</h2>
+        <p class="stage-sub">Kết hợp 45 phút mỗi ngày giữa phản xạ Giao Tiếp tự nhiên và từ vựng Kỹ Thuật Phần Mềm.</p>
+
+        <div style="background:var(--pink-soft);border:1.5px solid var(--pink-border);border-radius:22px;padding:20px;margin-bottom:22px;">
+          <h3 style="margin:0 0 10px;color:var(--pink-deep);">Checklist 45 phút hôm nay (Tự động đồng bộ tài khoản)</h3>
+          <label style="display:flex;align-items:center;gap:10px;color:var(--text);font-size:0.92rem;cursor:pointer;margin-bottom:8px;">
+            <input type="checkbox" id="chk-1" onchange="saveChecks()" style="transform:scale(1.25);accent-color:var(--pink-main);" />
+            <span><b>15 phút sáng (Giao tiếp):</b> Học 1 bài Small Talk / Họp hành cùng Sakura và đọc to thành tiếng.</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;color:var(--text);font-size:0.92rem;cursor:pointer;margin-bottom:8px;">
+            <input type="checkbox" id="chk-2" onchange="saveChecks()" style="transform:scale(1.25);accent-color:var(--pink-main);" />
+            <span><b>15 phút trưa (Chuyên ngành IT):</b> Luyện phát âm thuật ngữ IT và đọc 1 đoạn Docs bôi đen lưu 3 từ mới.</span>
+          </label>
+          <label style="display:flex;align-items:center;gap:10px;color:var(--text);font-size:0.92rem;cursor:pointer;margin-bottom:0;">
+            <input type="checkbox" id="chk-3" onchange="saveChecks()" style="transform:scale(1.25);accent-color:var(--pink-main);" />
+            <span><b>15 phút tối (Công cụ nói):</b> Soạn và đọc to bài cập nhật công việc Daily Standup thực tế trong ngày.</span>
+          </label>
+        </div>
+
+        <div class="garden-layout">
+          <div style="background:var(--pink-soft);border:1.5px solid var(--pink-border);border-radius:22px;padding:22px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              <img src="./assets/sakura.png" alt="Sakura" style="width:52px;height:58px;object-fit:contain;" />
+              <div>
+                <h3 style="margin:0;color:var(--pink-deep);">Chặng A: Tiếng Anh Giao Tiếp</h3>
+                <div style="font-size:0.8rem;color:var(--muted);">Tự tin mở lời, nghe hiểu và phản xạ công sở</div>
+              </div>
+            </div>
+            <ul style="margin:0;padding-left:18px;font-size:0.9rem;display:grid;gap:6px;">
+              <li><b>Bài 1 — Chào hỏi & Small Talk:</b> Phá băng đầu giờ họp tự nhiên.</li>
+              <li><b>Bài 2 — Hỏi lại khi chưa nghe kịp:</b> Xin nói chậm, báo mạng giật (<i>cut out</i>), chốt ý hiểu (<i>on the same page</i>).</li>
+              <li><b>Bài 3 — Phối hợp công việc:</b> Nhờ hỗ trợ (<i>give me a hand</i>), báo tiến độ (<i>keep you posted</i>), xin dời hạn.</li>
+              <li><b>Bài 4 — Phỏng vấn HR:</b> Giới thiệu bản thân và văn hóa làm việc nhóm.</li>
+            </ul>
+          </div>
+
+          <div style="background:var(--sasuke-soft);border:1.5px solid var(--sasuke-border);border-radius:22px;padding:22px;">
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px;">
+              <img src="./assets/sasuke.png" alt="Sasuke" style="width:52px;height:58px;object-fit:contain;" />
+              <div>
+                <h3 style="margin:0;color:#4338ca;">Chặng B: Chuyên Ngành IT</h3>
+                <div style="font-size:0.8rem;color:var(--muted);">Chuẩn thuật ngữ Software Engineering</div>
+              </div>
+            </div>
+            <ul style="margin:0;padding-left:18px;font-size:0.9rem;display:grid;gap:6px;">
+              <li><b>Bài 1 — Code, Debug & PR:</b> <i>Reproduce bug, handle edge cases, refactor legacy code, roll back</i>.</li>
+              <li><b>Bài 2 — API, DB & Kiến trúc:</b> <i>Scalable services, Redis caching, idempotent API, query bottleneck</i>.</li>
+              <li><b>Bài 3 — Thuật toán & Thiết kế:</b> Phân tích <i>trade-off, Big-O time complexity, race conditions</i>.</li>
+              <li><b>Bài 4 — Chuẩn âm IT:</b> Sửa dứt điểm <i>cache, queue, archive, async, deprecated</i>.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: CÔNG CỤ -->
+    <section id="page-tools" class="hidden">
+      <div class="white-stage">
+        <div style="display:flex;align-items:center;gap:16px;margin-bottom:16px;flex-wrap:wrap;">
+          <img src="./assets/duo.png" alt="Sakura & Sasuke" style="height:70px;width:auto;object-fit:contain;" />
+          <div>
+            <h2 style="margin:0;font-size:1.55rem;font-weight:900;color:var(--pink-deep);">Công cụ Soạn và Luyện Nói Daily Standup</h2>
+            <p style="margin:4px 0 0;font-size:0.88rem;color:var(--muted);">
+              Nội dung bạn gõ được tự động đồng bộ vào tài khoản để mở trên điện thoại hay laptop đều có sẵn.
+            </p>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:12px;">
+          <div>
+            <label>1. Câu chào mở đầu (Giao tiếp):</label>
+            <select id="st-greeting" onchange="updateStandup(true)">
+              <option value="Good morning everyone! Hope you're all doing well. Here's a quick update from my side:">Thân thiện: Good morning everyone! Hope you're all doing well...</option>
+              <option value="Hi team! Let me share a quick update on my progress:">Gọn gàng: Hi team! Let me share a quick update on my progress:</option>
+              <option value="Hey everyone! Hope you had a great weekend. Here's what I've been working on:">Thứ Hai đầu tuần: Hey everyone! Hope you had a great weekend...</option>
+            </select>
+          </div>
+          <div>
+            <label>2. Hôm qua bạn đã làm gì? (Yesterday, I worked on...)</label>
+            <input type="text" id="st-yesterday" value="fixing the login bug and reviewing two pull requests" oninput="updateStandup(true)" />
+          </div>
+          <div>
+            <label>3. Hôm nay bạn tập trung làm gì? (Today, I'm focusing on...)</label>
+            <input type="text" id="st-today" value="integrating the notification API and testing edge cases" oninput="updateStandup(true)" />
+          </div>
+          <div>
+            <label>4. Vướng mắc cần hỗ trợ (Bỏ trống nếu không có blocker):</label>
+            <input type="text" id="st-blocker" placeholder="VD: waiting for the staging database credentials" oninput="updateStandup(true)" />
+          </div>
+        </div>
+
+        <div id="st-output" class="standup-preview"></div>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;">
+          <button class="primary" onclick="speakStandup(1.0)">Nghe đọc mẫu toàn bài</button>
+          <button onclick="speakStandup(0.8)">Nghe chậm (0.8x) để nhại theo</button>
+          <button onclick="copyStandup()" id="btn-copy-st">Sao chép gửi Slack/Teams</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: BẢNG XẾP HẠNG -->
+    <section id="page-leaderboard" class="hidden">
+      <div class="white-stage">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img src="./assets/duo.png" alt="Duo" style="height:64px;width:auto;object-fit:contain;" />
+            <div>
+              <h2 class="stage-title" style="margin:0;">Bảng Xếp Hạng Học Viên</h2>
+              <p class="stage-sub" style="margin:3px 0 0;">Đua Top XP và cấp độ cây trưởng thành cùng mọi người đang học trên Web.</p>
+            </div>
+          </div>
+          <button onclick="loadLeaderboard()">Làm mới bảng xếp hạng</button>
+        </div>
+
+        <div id="leaderboard-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= LOGIN / REGISTER / ACCOUNT MODAL ================= -->
+  <div id="auth-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="./assets/duo.png" alt="Duo" style="height:46px;width:auto;object-fit:contain;" />
+          <strong style="font-size:1.12rem;color:var(--pink-deep);" id="auth-modal-title">Tài khoản học tập</strong>
+        </div>
+        <button class="sm" onclick="closeAuthModal()">Đóng</button>
+      </div>
+
+      <div id="cloud-mode-banner" style="font-size:0.78rem;padding:8px 12px;border-radius:12px;margin-bottom:12px;background:var(--pink-soft);border:1px solid var(--pink-border);"></div>
+
+      <div id="auth-guest-view">
+        <div class="auth-tabs">
+          <button id="tab-btn-login" class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập</button>
+          <button id="tab-btn-register" class="auth-tab" onclick="switchAuthTab('register')">Đăng ký mới</button>
+        </div>
+
+        <div id="auth-msg" class="hidden" style="padding:9px 12px;border-radius:12px;font-size:0.83rem;font-weight:700;margin-bottom:12px;"></div>
+
+        <div id="form-login" style="display:grid;gap:12px;">
+          <div>
+            <label>Email đăng nhập</label>
+            <input type="email" id="login-email" placeholder="VD: ban@gmail.com" onkeydown="if(event.key==='Enter') doLogin()" />
+          </div>
+          <div>
+            <label>Mật khẩu</label>
+            <input type="password" id="login-pass" placeholder="Nhập mật khẩu của bạn" onkeydown="if(event.key==='Enter') doLogin()" />
+          </div>
+          <button id="btn-submit-login" class="primary" style="width:100%;padding:11px;" onclick="doLogin()">Đăng nhập và Đồng bộ tiến trình</button>
+        </div>
+
+        <div id="form-register" class="hidden" style="display:grid;gap:11px;">
+          <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:10px;">
+            <div>
+              <label>Email của bạn *</label>
+              <input type="email" id="reg-email" placeholder="VD: ban@gmail.com" />
+            </div>
+            <div>
+              <label>Tên hiển thị *</label>
+              <input type="text" id="reg-name" placeholder="VD: Minh" />
+            </div>
+          </div>
+          <div>
+            <label>Mật khẩu (tối thiểu 6 ký tự) *</label>
+            <input type="password" id="reg-pass" placeholder="Nhập ít nhất 6 ký tự" />
+          </div>
+          <div>
+            <label>Chọn nhân vật đại diện:</label>
+            <div class="avatar-choices">
+              <div id="av-sakura" class="av-choice selected" onclick="pickRegAvatar('sakura')">
+                <img src="./assets/sakura.png" alt="Sakura" />
+                Sakura
+              </div>
+              <div id="av-sasuke" class="av-choice" onclick="pickRegAvatar('sasuke')">
+                <img src="./assets/sasuke.png" alt="Sasuke" />
+                Sasuke
+              </div>
+              <div id="av-duo" class="av-choice" onclick="pickRegAvatar('duo')">
+                <img src="./assets/duo.png" alt="Duo" />
+                Cả hai
+              </div>
+            </div>
+          </div>
+          <button id="btn-submit-reg" class="primary" style="width:100%;padding:11px;" onclick="doRegister()">Tạo tài khoản và Lưu lên Cloud</button>
+        </div>
+      </div>
+
+      <div id="auth-profile-view" class="hidden" style="display:grid;gap:14px;">
+        <div style="background:var(--pink-soft);border:1.5px solid var(--pink-border);border-radius:20px;padding:16px;display:flex;align-items:center;gap:14px;">
+          <img id="prof-avatar" src="./assets/sakura.png" alt="Avatar" style="width:58px;height:64px;object-fit:contain;" />
+          <div>
+            <div id="prof-name" style="font-size:1.12rem;font-weight:900;color:var(--pink-deep);"></div>
+            <div id="prof-email" style="font-size:0.8rem;color:var(--muted);"></div>
+            <div id="prof-stats" style="font-size:0.84rem;font-weight:800;margin-top:4px;"></div>
+          </div>
+        </div>
+
+        <div id="prof-sync-note" style="font-size:0.82rem;color:var(--muted);background:var(--card-subtle);border:1px dashed var(--border);border-radius:14px;padding:10px 14px;"></div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <button onclick="exportProgressFile()">Tải bản sao lưu (.json)</button>
+          <button onclick="document.getElementById('import-file-input').click()">Nạp file sao lưu</button>
+        </div>
+
+        <button onclick="doLogout()" style="border-color:var(--danger);color:var(--danger);">Đăng xuất khỏi thiết bị này</button>
+      </div>
+
+      <input type="file" id="import-file-input" accept=".json" class="hidden" onchange="importProgressFile(event)" />
+    </div>
+  </div>
+
+  <!-- ================= FLOATING BOTTOM-RIGHT PILLS ================= -->
+  <div class="floating-dock">
+    <button class="float-btn-white" onclick="navigate('garden')">Vườn cây</button>
+    <button class="float-btn-pink" onclick="resumeLastSession()">Học tiếp ngay</button>
+  </div>
+
+  <!-- ================= HIGHLIGHT-TO-TRANSLATE POPUP ================= -->
+  <div id="dict-popup" class="hidden" onmousedown="event.stopPropagation()">
+    <div style="display:flex;align-items:flex-start;gap:10px;">
+      <img id="dp-mascot" src="./assets/sakura.png" alt="Helper" style="width:48px;height:54px;object-fit:contain;flex-shrink:0;" />
+      <div style="flex:1;min-width:0;">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:2px;">
+          <span id="dp-word" style="font-weight:800;font-size:1.02rem;word-break:break-word;"></span>
+          <div style="display:flex;gap:4px;flex-shrink:0;">
+            <button class="sm" onclick="speakPopupWord()" title="Nghe phát âm">Nghe</button>
+            <button class="sm" onclick="hidePopup()" title="Đóng">Đóng</button>
+          </div>
+        </div>
+        <div id="dp-ipa" style="font-family:Consolas,monospace;font-size:0.79rem;color:var(--muted);margin-bottom:4px;"></div>
+        <div id="dp-meaning" style="font-size:0.92rem;font-weight:800;color:var(--pink-main);line-height:1.42;margin-bottom:8px;"></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px dashed var(--border);">
+      <span id="dp-source" style="font-size:0.72rem;color:var(--muted);">Từ điển tích hợp</span>
+      <button id="dp-save-btn" class="sm primary" onclick="savePopupToFlashcard()">Lưu Flashcard</button>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. SUPABASE CLOUD CLIENT INITIALIZATION
+    // =========================================================================
+    let sbClient = null;
+    let isCloudConfigured = false;
+    let cloudSessionUser = null;
+
+    (function initSupabaseClient() {
+      const cfg = window.SUPABASE_CONFIG || {};
+      if (
+        window.supabase &&
+        cfg.url &&
+        cfg.anonKey &&
+        cfg.url.startsWith("https://") &&
+        !cfg.url.includes("YOUR_SUPABASE") &&
+        !cfg.anonKey.includes("YOUR_SUPABASE")
+      ) {
+        try {
+          sbClient = window.supabase.createClient(cfg.url.trim(), cfg.anonKey.trim(), {
+            auth: { persistSession: true, autoRefreshToken: true }
+          });
+          isCloudConfigured = true;
+        } catch (err) {
+          console.error("Supabase init error:", err);
+        }
+      }
+    })();
+
+    // =========================================================================
+    // 2. NATURAL 6-STAGE BOTANICAL TREE GROWTH SYSTEM (REAL SVG ART)
+    // =========================================================================
+    const TREE_STAGES = [
+      {
+        level: 1, min: 0, max: 150,
+        name: "Hạt giống trong đất",
+        next: "Cấp 2: Nảy mầm non",
+        desc: "Hạt giống nằm ấm áp trong lớp đất màu mỡ, bắt đầu bén những sợi rễ đầu tiên."
+      },
+      {
+        level: 2, min: 150, max: 350,
+        name: "Nảy mầm non",
+        next: "Cấp 3: Cây con cứng cáp",
+        desc: "Mầm xanh non vươn lên khỏi mặt đất, xòe hai chiếc lá mầm đón ánh nắng."
+      },
+      {
+        level: 3, min: 350, max: 600,
+        name: "Cây con cứng cáp",
+        next: "Cấp 4: Cây trưởng thành tán xanh",
+        desc: "Thân cây bắt đầu hóa gỗ vững chãi, đâm nhánh nhỏ và ra nhiều lá xanh tươi."
+      },
+      {
+        level: 4, min: 600, max: 900,
+        name: "Cây trưởng thành tán xanh",
+        next: "Cấp 5: Cây đơm hoa",
+        desc: "Thân gỗ lớn khỏe khoắn cùng vòm tán lá xanh rậm rạp đung đưa trong gió."
+      },
+      {
+        level: 5, min: 900, max: 1300,
+        name: "Cây đơm hoa",
+        next: "Cấp 6: Đại thụ kết trái",
+        desc: "Trên vòm lá xanh mướt, những chùm hoa hồng phấn bắt đầu bung nở rực rỡ."
+      },
+      {
+        level: 6, min: 1300, max: 2200,
+        name: "Đại thụ kết trái",
+        next: "Đỉnh cao viên mãn",
+        desc: "Cây đại thụ bám rễ sâu, tán lá xum xuê vừa nở hoa vừa trĩu quả ngọt chín mọng."
+      }
+    ];
+
+    let previewTreeLevel = null; // null = show user's actual earned level
+
+    function buildNaturalTreeSvg(level, showWaterDrops) {
+      // Base meadow + rich soil mound shared across all stages
+      let svg = `
+        <defs>
+          <radialGradient id="sunGlow" cx="50%" cy="22%" r="48%">
+            <stop offset="0%" stop-color="#fff3c4" stop-opacity="0.75"/>
+            <stop offset="100%" stop-color="#fff3c4" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="trunkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+            <stop offset="0%" stop-color="#6d4c3d"/>
+            <stop offset="55%" stop-color="#8d634f"/>
+            <stop offset="100%" stop-color="#5c3d2e"/>
+          </linearGradient>
+          <radialGradient id="leafRich" cx="38%" cy="32%" r="65%">
+            <stop offset="0%" stop-color="#6ee7b7"/>
+            <stop offset="55%" stop-color="#22c55e"/>
+            <stop offset="100%" stop-color="#15803d"/>
+          </radialGradient>
+          <radialGradient id="leafDeep" cx="40%" cy="35%" r="65%">
+            <stop offset="0%" stop-color="#4ade80"/>
+            <stop offset="100%" stop-color="#166534"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Warm Sunlight Halo -->
+        <circle cx="180" cy="78" r="95" fill="url(#sunGlow)" />
+
+        <!-- Soft Meadow Ground -->
+        <ellipse cx="180" cy="256" rx="135" ry="18" fill="#bbf7d0" />
+        <ellipse cx="180" cy="257" rx="95" ry="12" fill="#86efac" />
+        <!-- Earth Soil Mound -->
+        <path d="M126 256 Q180 232 234 256 Z" fill="#7c5338" />
+        <ellipse cx="180" cy="256" rx="54" ry="7" fill="#63402a" />
+      `;
+
+      if (level === 1) {
+        // Stage 1: Plump Seed in Soil with tiny rootlets
+        svg += `
+          <g class="tree-canopy-group">
+            <path d="M180 248 Q177 258 171 263 M180 248 Q184 259 189 264" stroke="#d6b588" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <ellipse cx="180" cy="245" rx="11" ry="8" transform="rotate(-14 180 245)" fill="#c68b59" stroke="#5c3d2e" stroke-width="1.8"/>
+            <path d="M175 244 Q180 241 185 244" stroke="#e7c39c" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+          </g>
+        `;
+      } else if (level === 2) {
+        // Stage 2: Tender green sprout with 2 cotyledon leaves
+        svg += `
+          <g class="tree-canopy-group">
+            <path d="M180 250 Q178 220 181 196" stroke="#22c55e" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+            <path d="M180 206 C158 196 150 176 168 175 C180 175 182 194 180 206 Z" fill="url(#leafRich)"/>
+            <path d="M181 198 C202 186 212 168 194 167 C182 167 180 186 181 198 Z" fill="url(#leafRich)"/>
+            <path d="M167 184 Q175 194 180 204 M194 176 Q186 186 181 196" stroke="#bbf7d0" stroke-width="1.3" fill="none"/>
+          </g>
+        `;
+      } else if (level === 3) {
+        // Stage 3: Sturdy young sapling with woody lower stem & several leaves
+        svg += `
+          <g class="tree-canopy-group">
+            <!-- Woody young stem & two small twigs -->
+            <path d="M180 252 Q178 205 180 142" stroke="url(#trunkGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M179 202 Q158 186 146 174" stroke="url(#trunkGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+            <path d="M180 185 Q202 170 214 156" stroke="url(#trunkGrad)" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+
+            <!-- Sapling leaf clusters -->
+            <ellipse cx="143" cy="170" rx="18" ry="11" transform="rotate(-24 143 170)" fill="url(#leafRich)"/>
+            <ellipse cx="158" cy="182" rx="14" ry="9" transform="rotate(18 158 182)" fill="url(#leafDeep)"/>
+            <ellipse cx="216" cy="153" rx="18" ry="11" transform="rotate(24 216 153)" fill="url(#leafRich)"/>
+            <ellipse cx="201" cy="167" rx="14" ry="9" transform="rotate(-18 201 167)" fill="url(#leafDeep)"/>
+            <ellipse cx="168" cy="142" rx="19" ry="12" transform="rotate(-32 168 142)" fill="url(#leafRich)"/>
+            <ellipse cx="192" cy="140" rx="19" ry="12" transform="rotate(30 192 140)" fill="url(#leafRich)"/>
+            <ellipse cx="180" cy="126" rx="16" ry="20" fill="url(#leafRich)"/>
+          </g>
+        `;
+      } else if (level >= 4) {
+        // Stage 4, 5, 6: Real Full Tree with Roots, Branching Wooden Trunk & Layered Leaf Canopy
+        const isGrand = level === 6;
+        const trunkScale = isGrand ? 1.07 : 1.0;
+
+        svg += `
+          <g transform="translate(180,252) scale(${trunkScale}) translate(-180,-252)">
+            <!-- Surface Roots & Solid Wooden Trunk -->
+            <path d="M162 254 Q171 242 172 215 L173 145 L187 145 L188 215 Q190 242 199 254 Z" fill="url(#trunkGrad)"/>
+            <path d="M175 168 Q145 144 126 122" stroke="url(#trunkGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M185 164 Q215 140 234 118" stroke="url(#trunkGrad)" stroke-width="9" fill="none" stroke-linecap="round"/>
+            <path d="M180 150 Q180 120 180 96" stroke="url(#trunkGrad)" stroke-width="8" fill="none" stroke-linecap="round"/>
+
+            <!-- swaying canopy -->
+            <g class="tree-canopy-group">
+              <!-- Back deep green shadow foliage -->
+              <circle cx="125" cy="122" r="36" fill="url(#leafDeep)"/>
+              <circle cx="235" cy="120" r="36" fill="url(#leafDeep)"/>
+              <circle cx="152" cy="86" r="40" fill="url(#leafDeep)"/>
+              <circle cx="208" cy="86" r="40" fill="url(#leafDeep)"/>
+
+              <!-- Front vibrant sunlit green canopy -->
+              <circle cx="115" cy="132" r="29" fill="url(#leafRich)"/>
+              <circle cx="245" cy="130" r="29" fill="url(#leafRich)"/>
+              <circle cx="148" cy="118" r="35" fill="url(#leafRich)"/>
+              <circle cx="212" cy="118" r="35" fill="url(#leafRich)"/>
+              <circle cx="180" cy="76" r="44" fill="url(#leafRich)"/>
+              <circle cx="180" cy="112" r="38" fill="url(#leafRich)"/>
+        `;
+
+        // Stage 5 & 6: Add Delicate Pink-White Tree Blossoms across the canopy
+        if (level >= 5) {
+          const flowers = [
+            [132, 108], [156, 76], [184, 58], [212, 78], [232, 112],
+            [116, 134], [168, 106], [198, 104], [244, 134], [146, 136], [214, 136]
+          ];
+          flowers.forEach(([fx, fy]) => {
+            svg += `
+              <g transform="translate(${fx},${fy})">
+                <circle cx="0" cy="-5" r="4.2" fill="#fbcfe8"/>
+                <circle cx="4.8" cy="-1.5" r="4.2" fill="#f9a8d4"/>
+                <circle cx="3" cy="4" r="4.2" fill="#fbcfe8"/>
+                <circle cx="-3" cy="4" r="4.2" fill="#f9a8d4"/>
+                <circle cx="-4.8" cy="-1.5" r="4.2" fill="#fbcfe8"/>
+                <circle cx="0" cy="0" r="2.6" fill="#fde047"/>
+              </g>
+            `;
+          });
+        }
+
+        // Stage 6: Add Ripe Plump Fruits hanging naturally among the leaves
+        if (level >= 6) {
+          const fruits = [
+            [138, 125], [176, 88], [220, 124], [158, 132], [202, 128], [192, 72], [122, 118]
+          ];
+          fruits.forEach(([gx, gy]) => {
+            svg += `
+              <g transform="translate(${gx},${gy})">
+                <line x1="0" y1="-8" x2="0" y2="-3" stroke="#5c3d2e" stroke-width="1.6"/>
+                <circle cx="0" cy="2" r="6.8" fill="#fb7185"/>
+                <circle cx="-2" cy="0" r="2.1" fill="#ffe4e6" opacity="0.8"/>
+              </g>
+            `;
+          });
+        }
+
+        svg += `
+            </g>
+          </g>
+        `;
+      }
+
+      // Optional watering droplets effect
+      if (showWaterDrops) {
+        const drops = [[155, 55], [175, 42], [195, 50], [165, 72], [205, 68]];
+        drops.forEach(([wx, wy], i) => {
+          svg += `<path class="water-drop" style="animation-delay:${i * 0.08}s" d="M${wx} ${wy} Q${wx - 5} ${wy + 9} ${wx} ${wy + 13} Q${wx + 5} ${wy + 9} ${wx} ${wy} Z" fill="#38bdf8"/>`;
+        });
+      }
+
+      return svg;
+    }
+
+    function getEarnedTreeStage(xp) {
+      let st = TREE_STAGES[TREE_STAGES.length - 1];
+      for (const s of TREE_STAGES) {
+        if (xp < s.max) { st = s; break; }
+      }
+      return st;
+    }
+
+    function waterTreeEffect() {
+      const xp = calcTotalXp();
+      const earned = getEarnedTreeStage(xp);
+      const lvl = previewTreeLevel || earned.level;
+      document.getElementById("natural-tree-svg").innerHTML = buildNaturalTreeSvg(lvl, true);
+      setTimeout(() => {
+        document.getElementById("natural-tree-svg").innerHTML = buildNaturalTreeSvg(lvl, false);
+      }, 1050);
+    }
+
+    function previewStage(lvl) {
+      const earned = getEarnedTreeStage(calcTotalXp());
+      if (lvl > earned.level) return;
+      previewTreeLevel = lvl === earned.level ? null : lvl;
+      renderGardenPage();
+    }
+
+    function exitStagePreview() {
+      previewTreeLevel = null;
+      renderGardenPage();
+    }
+
+    function renderGardenPage() {
+      const xp = calcTotalXp();
+      const totalCards = allCards().length;
+      const masteredCount = getMasteredSet().size;
+      const earned = getEarnedTreeStage(xp);
+      const displayLvl = previewTreeLevel || earned.level;
+      const displayObj = TREE_STAGES.find(s => s.level === displayLvl) || earned;
+
+      document.getElementById("tree-stage-name").textContent = `Cấp ${displayObj.level}: ${displayObj.name}`;
+      document.getElementById("tree-stage-desc").textContent = displayObj.desc;
+      document.getElementById("tree-preview-badge").textContent = previewTreeLevel
+        ? `Đang xem lại Cấp ${displayObj.level} (Cấp hiện tại của bạn: Cấp ${earned.level})`
+        : `Cấp hiện tại: Cấp ${earned.level} / 6`;
+      document.getElementById("btn-reset-preview").classList.toggle("hidden", !previewTreeLevel);
+
+      document.getElementById("natural-tree-svg").innerHTML = buildNaturalTreeSvg(displayLvl, false);
+
+      const isMax = earned.level === TREE_STAGES.length && xp >= earned.max;
+      const span = earned.max - earned.min;
+      const gained = Math.min(span, Math.max(0, xp - earned.min));
+      const pct = isMax ? 100 : Math.round((gained / span) * 100);
+      const remain = Math.max(0, earned.max - xp);
+
+      document.getElementById("xp-remain-label").textContent = !isMax && remain > 0
+        ? `Còn ${remain.toLocaleString("vi-VN")} XP để cây phát triển lên ${earned.next}`
+        : `Cây của bạn đã phát triển tới giai đoạn viên mãn nhất (${earned.name})`;
+      document.getElementById("xp-pct-badge").textContent = `${pct}%`;
+      document.getElementById("xp-bar-fill").style.width = `${pct}%`;
+      document.getElementById("xp-total-label").textContent = `Tổng tích lũy: ${xp.toLocaleString("vi-VN")} XP`;
+      document.getElementById("mastered-total-label").textContent = `Đã thuộc: ${masteredCount}/${totalCards} thẻ`;
+
+      document.getElementById("stages-ladder").innerHTML = TREE_STAGES.map(s => {
+        const unlocked = s.level <= earned.level;
+        const isCurrent = s.level === displayLvl;
+        const cls = isCurrent ? "current" : (unlocked ? "unlocked" : "locked");
+        const statusTxt = s.level === earned.level ? "Đang ở cấp này" : (unlocked ? "Đã đạt (Nhấn để xem)" : `Mở ở ${s.min} XP`);
+        return `
+          <div class="ladder-step ${cls}" onclick="previewStage(${s.level})">
+            <div>
+              <strong>Cấp ${s.level}: ${s.name}</strong>
+              <div style="font-size:0.76rem;color:var(--muted);">Mốc điểm: ${s.min} XP</div>
+            </div>
+            <span class="step-badge">${statusTxt}</span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    // =========================================================================
+    // 3. BUILT-IN DICTIONARY & COURSE CONTENT (CLEAN TEXT, NO EMOJIS)
+    // =========================================================================
+    const BUILTIN_DICT = {
+      "so far": { ipa: "/soʊ fɑːr/", vi: "(cụm giao tiếp) cho đến lúc này, tính đến hiện tại" },
+      "wrapping up": { ipa: "/ˈræpɪŋ ʌp/", vi: "(cụm giao tiếp) đang hoàn tất nốt, gói gọn công việc cuối" },
+      "wrap up": { ipa: "/ræp ʌp/", vi: "(v) kết thúc, chốt lại (buổi họp hoặc công việc)" },
+      "cut out": { ipa: "/kʌt aʊt/", vi: "(v) bị mất tiếng / giật âm thanh đột ngột khi gọi online" },
+      "on the same page": { ipa: "/ɒn ðə seɪm peɪdʒ/", vi: "(thành ngữ) hiểu thống nhất ý nhau, không hiểu lệch" },
+      "makes sense": { ipa: "/meɪks sens/", vi: "(cụm giao tiếp) nghe hợp lý đấy, dễ hiểu đấy" },
+      "make sense": { ipa: "/meɪk sens/", vi: "(cụm giao tiếp) có lý, hợp lý" },
+      "elaborate on": { ipa: "/ɪˈlæbəreɪt ɒn/", vi: "(v) giải thích sâu hơn, nói chi tiết hơn về điều gì" },
+      "give me a hand": { ipa: "/ɡɪv mi ə hænd/", vi: "(thành ngữ giao tiếp) giúp mình một tay, hỗ trợ mình" },
+      "keep you posted": { ipa: "/kiːp ju ˈpoʊstɪd/", vi: "(thành ngữ công sở) sẽ cập nhật tình hình mới nhất cho bạn" },
+      "behind schedule": { ipa: "/bɪˈhaɪnd ˈskedʒuːl/", vi: "(cụm công sở) bị chậm tiến độ / trễ hơn dự kiến" },
+      "on track": { ipa: "/ɒn træk/", vi: "(cụm công sở) đúng tiến độ, đi đúng hướng" },
+      "on my end": { ipa: "/ɒn maɪ end/", vi: "(cụm giao tiếp) ở phía của mình / về phần mình" },
+      "quick sync": { ipa: "/kwɪk sɪŋk/", vi: "(n) cuộc trao đổi ngắn để cập nhật thông tin" },
+      "fast-paced": { ipa: "/fæst peɪst/", vi: "(adj) nhịp độ nhanh, năng động (môi trường làm việc)" },
+      "reach out": { ipa: "/riːtʃ aʊt/", vi: "(v) chủ động liên hệ, nhắn tin trao đổi với ai" },
+      "walk you through": { ipa: "/wɔːk ju θruː/", vi: "(cụm giao tiếp) dẫn dắt, trình bày từng bước cho bạn dễ hiểu" },
+      "clearly": { ipa: "/ˈklɪrli/", vi: "(adv) một cách rõ ràng" },
+      "weekend": { ipa: "/ˈwiːkend/", vi: "(n) dịp cuối tuần" },
+      "busy": { ipa: "/ˈbɪzi/", vi: "(adj) bận rộn" },
+      "slower": { ipa: "/ˈsloʊər/", vi: "(adj/adv) chậm hơn một chút" },
+      "miss": { ipa: "/mɪs/", vi: "(v) bỏ lỡ, nghe sót thông tin" },
+      "repeat": { ipa: "/rɪˈpiːt/", vi: "(v) nhắc lại, nói lại lần nữa" },
+      "elaborate": { ipa: "/ɪˈlæbəreɪt/", vi: "(v) giải thích kỹ hơn, trình bày chi tiết hơn" },
+      "moment": { ipa: "/ˈmoʊmənt/", vi: "(n) một lát, một khoảnh khắc rảnh" },
+      "progress": { ipa: "/ˈprɒɡres/", vi: "(n) tiến độ, sự tiến triển" },
+      "schedule": { ipa: "/ˈskedʒuːl/", vi: "(n/v) lịch trình, tiến độ dự kiến; xếp lịch" },
+      "unexpected": { ipa: "/ˌʌnɪkˈspektɪd/", vi: "(adj) bất ngờ, phát sinh ngoài dự tính" },
+      "tomorrow": { ipa: "/təˈmɒroʊ/", vi: "(adv/n) ngày mai" },
+      "afternoon": { ipa: "/ˌæftərˈnuːn/", vi: "(n) buổi chiều" },
+      "background": { ipa: "/ˈbækɡraʊnd/", vi: "(n) nền tảng kinh nghiệm (giao tiếp) / chạy ngầm (IT)" },
+      "collaborate": { ipa: "/kəˈlæbəreɪt/", vi: "(v) phối hợp, cộng tác làm việc cùng nhau" },
+      "collaborating": { ipa: "/kəˈlæbəreɪtɪŋ/", vi: "(v-ing) việc phối hợp làm việc nhóm" },
+      "environment": { ipa: "/ɪnˈvaɪrənmənt/", vi: "(n) môi trường (làm việc hoặc chạy phần mềm)" },
+      "priority": { ipa: "/praɪˈɒrəti/", vi: "(n) mục tiêu ưu tiên hàng đầu" },
+      "priorities": { ipa: "/praɪˈɒrətiz/", vi: "(n) những việc ưu tiên quan trọng nhất" },
+      "role": { ipa: "/roʊl/", vi: "(n) vị trí công việc, vai trò" },
+      "deadline": { ipa: "/ˈdedlaɪn/", vi: "(n) hạn chót hoàn thành công việc" },
+      "appreciate": { ipa: "/əˈpriːʃieɪt/", vi: "(v) rất trân trọng, cảm kích" },
+      "available": { ipa: "/əˈveɪləbl/", vi: "(adj) đang rảnh / có mặt; sẵn sàng hoạt động" },
+      "feedback": { ipa: "/ˈfiːdbæk/", vi: "(n) ý kiến phản hồi, góp ý" },
+      "challenge": { ipa: "/ˈtʃælɪndʒ/", vi: "(n) thử thách, bài toán khó" },
+
+      "worked on": { ipa: "/wɜːrkt ɒn/", vi: "đã làm việc / xử lý (tính năng, lỗi bug)" },
+      "focusing on": { ipa: "/ˈfoʊkəsɪŋ ɒn/", vi: "đang tập trung xử lý" },
+      "blocked by": { ipa: "/blɒkt baɪ/", vi: "bị kẹt / chặn tiến độ bởi" },
+      "edge cases": { ipa: "/edʒ ˈkeɪsɪz/", vi: "các trường hợp biên / ngoại lệ dễ gây lỗi" },
+      "edge case": { ipa: "/edʒ keɪs/", vi: "trường hợp biên / đầu vào đặc biệt" },
+      "trade-off": { ipa: "/ˈtreɪd ɒf/", vi: "sự đánh đổi kỹ thuật giữa các phương án" },
+      "hash map": { ipa: "/hæʃ mæp/", vi: "bảng băm (cấu trúc key-value tra cứu tốc độ O(1))" },
+      "time complexity": { ipa: "/taɪm kəmˈpleksəti/", vi: "độ phức tạp thời gian của thuật toán" },
+      "roll back": { ipa: "/roʊl bæk/", vi: "khôi phục bản triển khai về phiên bản ổn định trước đó" },
+      "root cause": { ipa: "/ruːt kɔːz/", vi: "nguyên nhân gốc rễ gây ra lỗi" },
+      "race conditions": { ipa: "/reɪs kənˈdɪʃnz/", vi: "các lỗi tranh chấp dữ liệu đồng thời" },
+      "race condition": { ipa: "/reɪs kənˈdɪʃn/", vi: "lỗi tranh chấp khi nhiều luồng ghi/đọc cùng lúc" },
+      "unit tests": { ipa: "/ˈjuːnɪt tests/", vi: "các bài kiểm thử đơn vị" },
+      "pull request": { ipa: "/pʊl rɪˈkwest/", vi: "yêu cầu review & gộp code (PR)" },
+      "response time": { ipa: "/rɪˈspɒns taɪm/", vi: "thời gian hệ thống phản hồi" },
+      "message queue": { ipa: "/ˈmesɪdʒ kjuː/", vi: "hàng đợi xử lý tin nhắn bất đồng bộ" },
+      "reproduce": { ipa: "/ˌriːprəˈduːs/", vi: "(v - IT) tái hiện lại lỗi bug để tìm nguyên nhân" },
+      "locally": { ipa: "/ˈloʊkəli/", vi: "(adv - IT) trên máy cá nhân (local)" },
+      "null": { ipa: "/nʌl/", vi: "(adj/n - IT) giá trị rỗng" },
+      "refactor": { ipa: "/ˌriːˈfæktər/", vi: "(v - IT) tái cấu trúc mã nguồn cho sạch hơn mà không đổi tính năng" },
+      "legacy": { ipa: "/ˈleɡəsi/", vi: "(adj - IT) mã nguồn / hệ thống cũ để lại" },
+      "module": { ipa: "/ˈmɒdjuːl/", vi: "(n - IT) mô-đun / khối chức năng phần mềm" },
+      "maintainable": { ipa: "/meɪnˈteɪnəbl/", vi: "(adj - IT) dễ bảo trì và nâng cấp" },
+      "deployment": { ipa: "/dɪˈplɔɪmənt/", vi: "(n - IT) đợt triển khai phần mềm lên server" },
+      "production": { ipa: "/prəˈdʌkʃn/", vi: "(n - IT) môi trường chạy thật phục vụ người dùng" },
+      "staging": { ipa: "/ˈsteɪdʒɪŋ/", vi: "(n - IT) môi trường thử nghiệm giống thật trước khi golive" },
+      "scalable": { ipa: "/ˈskeɪləbl/", vi: "(adj - IT) có khả năng mở rộng chịu tải cao" },
+      "backend": { ipa: "/ˈbækend/", vi: "(n - IT) tầng xử lý logic và database phía server" },
+      "idempotent": { ipa: "/ˌaɪdemˈpoʊtənt/", vi: "(adj - IT) gọi lặp nhiều lần vẫn cho cùng kết quả an toàn" },
+      "endpoint": { ipa: "/ˈendpɔɪnt/", vi: "(n - IT) đường dẫn URL của một API" },
+      "bottleneck": { ipa: "/ˈbɒtlnek/", vi: "(n - IT) điểm nghẽn cổ chai làm chậm hệ thống" },
+      "query": { ipa: "/ˈkwɪri/", vi: "(n/v - IT) câu truy vấn cơ sở dữ liệu" },
+      "latency": { ipa: "/ˈleɪtənsi/", vi: "(n - IT) độ trễ phản hồi" },
+      "consistency": { ipa: "/kənˈsɪstənsi/", vi: "(n - IT) tính nhất quán dữ liệu" },
+      "clarify": { ipa: "/ˈklærəfaɪ/", vi: "(v) làm rõ yêu cầu" },
+      "requirements": { ipa: "/rɪˈkwaɪərmənts/", vi: "(n) các yêu cầu bài toán" },
+      "constraints": { ipa: "/kənˈstreɪnts/", vi: "(n) các giới hạn, ràng buộc kỹ thuật" },
+      "optimize": { ipa: "/ˈɒptɪmaɪz/", vi: "(v) tối ưu hóa hiệu năng / thuật toán" },
+      "concurrency": { ipa: "/kənˈkɜːrənsi/", vi: "(n - IT) xử lý đồng thời nhiều luồng" },
+      "cache": { ipa: "/kæʃ/", vi: "(n/v - IT) bộ nhớ đệm truy xuất nhanh (đọc y hệt 'cash')" },
+      "caching": { ipa: "/ˈkæʃɪŋ/", vi: "(n - IT) lưu dữ liệu vào bộ nhớ đệm" },
+      "invalidate": { ipa: "/ɪnˈvælɪdeɪt/", vi: "(v - IT) xóa / làm hết hiệu lực cache cũ" },
+      "queue": { ipa: "/kjuː/", vi: "(n - IT) hàng đợi xử lý tuần tự (đọc y hệt chữ 'Q')" },
+      "archive": { ipa: "/ˈɑːrkaɪv/", vi: "(n/v - IT) kho lưu trữ dữ liệu cũ (/ˈɑːrkaɪv/)" },
+      "asynchronous": { ipa: "/eɪˈsɪŋkrənəs/", vi: "(adj - IT) bất đồng bộ" },
+      "async": { ipa: "/ˈeɪsɪŋk/", vi: "(adj - IT) bất đồng bộ" },
+      "deprecate": { ipa: "/ˈdeprəkeɪt/", vi: "(v - IT) ngừng khuyến khích dùng (sắp bị gỡ)" },
+      "deprecated": { ipa: "/ˈdeprəkeɪtɪd/", vi: "(adj - IT) đã lỗi thời, sắp bị gỡ bỏ ở bản mới" },
+      "authentication": { ipa: "/ɔːˌθentɪˈkeɪʃn/", vi: "(n - IT) xác thực danh tính đăng nhập" },
+      "payload": { ipa: "/ˈpeɪloʊd/", vi: "(n - IT) dữ liệu gửi kèm trong gói tin API" },
+      "exception": { ipa: "/ɪkˈsepʃn/", vi: "(n - IT) lỗi ngoại lệ lúc chạy chương trình" },
+      "transaction": { ipa: "/trænˈzækʃn/", vi: "(n - IT) giao dịch cơ sở dữ liệu toàn vẹn" },
+      "timeout": { ipa: "/ˈtaɪmaʊt/", vi: "(n - IT) lỗi quá thời gian chờ phản hồi" },
+      "retry": { ipa: "/ˌriːˈtraɪ/", vi: "(v/n - IT) tự động thử gửi lại request" },
+      "mitigate": { ipa: "/ˈmɪtɪɡeɪt/", vi: "(v) giảm thiểu tác động của sự cố" },
+      "outage": { ipa: "/ˈaʊtɪdʒ/", vi: "(n - IT) sự cố ngừng hoạt động dịch vụ" },
+      "nit": { ipa: "/nɪt/", vi: "(n - PR) góp ý nhỏ thiện chí khi review code" }
+    };
+
+    const DEFAULT_CARDS = [
+      { id: "c1", track: "comm", cat: "Chào hỏi & Small Talk", en: "How's your week going so far?", ipa: "/haʊz jʊr wiːk ˈɡoʊɪŋ soʊ fɑːr/", vi: "Tuần này của bạn đến giờ thế nào rồi?", ex: "Hey Sarah! While we wait for the others to join, how's your week going so far?", tip: "Tự nhiên hơn nhiều so với 'How are you?' để mở đầu cuộc gọi." },
+      { id: "c2", track: "comm", cat: "Chào hỏi & Small Talk", en: "Pretty good! Just been busy wrapping up a few tasks.", ipa: "/ˈprɪti ɡʊd | dʒʌst bɪn ˈbɪzi ˈræpɪŋ ʌp ə fjuː tæsks/", vi: "Khá ổn! Mình chỉ hơi bận hoàn tất nốt vài đầu việc thôi.", ex: "Pretty good! Just been busy wrapping up a few tasks. How about you?", tip: "Câu trả lời tích cực, lịch sự khi đồng nghiệp hỏi thăm." },
+      { id: "c3", track: "comm", cat: "Chào hỏi & Small Talk", en: "Can everyone hear me clearly and see my screen?", ipa: "/kæn ˈevriwʌn hɪr mi ˈklɪrli ænd siː maɪ skriːn/", vi: "Mọi người có nghe mình nói rõ và thấy màn hình của mình chưa?", ex: "Before I start, can everyone hear me clearly and see my screen?", tip: "Câu cửa miệng cần thiết khi họp qua Zoom / Meet / Teams." },
+      { id: "c4", track: "comm", cat: "Chào hỏi & Small Talk", en: "Thanks for your time today! Have a great rest of your day.", ipa: "/θæŋks fɔːr jʊr taɪm təˈdeɪ | hæv ə ɡreɪt rest əv jʊr deɪ/", vi: "Cảm ơn bạn đã dành thời gian hôm nay! Chúc phần còn lại của ngày thật vui.", ex: "That covers everything! Thanks for your time today—have a great rest of your day.", tip: "Câu kết thúc cuộc gọi ấm áp và chuyên nghiệp." },
+      { id: "c5", track: "comm", cat: "Hỏi lại & Họp hành", en: "Sorry, could you speak a little bit slower, please?", ipa: "/ˈsɒri | kʊd ju spiːk ə ˈlɪtl bɪt ˈsloʊər pliːz/", vi: "Xin lỗi, bạn có thể nói chậm lại một chút giúp mình được không?", ex: "Sorry, could you speak a little bit slower, please? I don't want to miss any details.", tip: "Đừng ngại hỏi lại lịch sự khi đối phương nói nhanh!" },
+      { id: "c6", track: "comm", cat: "Hỏi lại & Họp hành", en: "Sorry, you cut out for a second. Could you repeat the last part?", ipa: "/ˈsɒri ju kʌt aʊt fɔːr ə ˈsekənd | kʊd ju rɪˈpiːt ðə læst pɑːrt/", vi: "Xin lỗi âm thanh vừa bị ngắt một chút. Bạn nhắc lại đoạn cuối giúp mình nhé?", ex: "Sorry, you cut out for a second. Could you repeat the last part about the timeline?", tip: "'You cut out' là cách người bản xứ nói khi mạng lag mất tiếng." },
+      { id: "c7", track: "comm", cat: "Hỏi lại & Họp hành", en: "Just to make sure we're on the same page, do you mean...?", ipa: "/dʒʌst tə meɪk ʃʊr wɪr ɒn ðə seɪm peɪdʒ | du ju miːn/", vi: "Để chắc chắn là mình hiểu đúng ý nhau, ý của bạn là... phải không?", ex: "Just to make sure we're on the same page, do you mean we should launch next Monday?", tip: "Diễn đạt lại ý mình hiểu để không bao giờ làm lệch yêu cầu." },
+      { id: "c8", track: "comm", cat: "Hỏi lại & Họp hành", en: "That makes sense. Could you elaborate on that a bit more?", ipa: "/ðæt meɪks sens | kʊd ju ɪˈlæbəreɪt ɒn ðæt ə bɪt mɔːr/", vi: "Nghe hợp lý đấy. Bạn có thể nói chi tiết hơn về điểm đó một chút không?", ex: "That makes sense. Could you elaborate on that a bit more so I can take notes?", tip: "'Elaborate on...' lịch sự hơn rất nhiều so với 'Explain more'." },
+      { id: "c9", track: "comm", cat: "Phối hợp công việc", en: "Could you give me a hand with this when you have a moment?", ipa: "/kʊd ju ɡɪv mi ə hænd wɪð ðɪs wen ju hæv ə ˈmoʊmənt/", vi: "Khi nào bạn rảnh một chút thì hỗ trợ mình việc này với nhé?", ex: "Hey David, could you give me a hand with this setup when you have a moment?", tip: "Thêm 'when you have a moment' giúp lời nhờ vả rất tinh tế." },
+      { id: "c10", track: "comm", cat: "Phối hợp công việc", en: "I'm looking into it right now. I'll keep you posted!", ipa: "/aɪm ˈlʊkɪŋ ˈɪntu ɪt raɪt naʊ | aɪl kiːp ju ˈpoʊstɪd/", vi: "Mình đang kiểm tra ngay đây. Có gì mới mình sẽ cập nhật cho bạn ngay!", ex: "Thanks for flagging this! I'm looking into it right now—I'll keep you posted.", tip: "Câu trả lời Slack/Teams cực chuẩn khi vừa tiếp nhận vấn đề." },
+      { id: "c11", track: "comm", cat: "Phối hợp công việc", en: "I'm running a bit behind schedule. Can we push the deadline to tomorrow?", ipa: "/aɪm ˈrʌnɪŋ ə bɪt bɪˈhaɪnd ˈskedʒuːl | kæn wi pʊʃ ðə ˈdedlaɪn tə təˈmɒroʊ/", vi: "Mình đang hơi chậm tiến độ một chút. Mình dời hạn sang ngày mai được không?", ex: "Due to an unexpected issue, I'm running a bit behind schedule.", tip: "Chủ động báo sớm luôn chuyên nghiệp hơn để trễ hạn mới nói." },
+      { id: "c12", track: "comm", cat: "Phối hợp công việc", en: "Can we have a quick sync later today to align on this?", ipa: "/kæn wi hæv ə kwɪk sɪŋk ˈleɪtər təˈdeɪ tə əˈlaɪn ɒn ðɪs/", vi: "Lát nữa trong hôm nay mình trao đổi nhanh vài phút để thống nhất việc này nhé?", ex: "Can we have a quick sync later today? Are you available around 3 PM?", tip: "Gọi nhanh 5 phút để chốt việc thay vì nhắn tin dài dòng." },
+      { id: "c13", track: "comm", cat: "Phỏng vấn Giao tiếp", en: "Let me tell you a little bit about my background.", ipa: "/let mi tel ju ə ˈlɪtl bɪt əˈbaʊt maɪ ˈbækɡraʊnd/", vi: "Cho phép tôi chia sẻ đôi chút về nền tảng kinh nghiệm của mình.", ex: "Thank you for having me! Let me tell you a little bit about my background.", tip: "Câu mở đầu mượt mà cho câu hỏi 'Tell me about yourself'." },
+      { id: "c14", track: "comm", cat: "Phỏng vấn Giao tiếp", en: "I really enjoy collaborating in a fast-paced environment.", ipa: "/aɪ ˈriːəli ɪnˈdʒɔɪ kəˈlæbəreɪtɪŋ ɪn ə fæst peɪst ɪnˈvaɪrənmənt/", vi: "Tôi rất thích phối hợp làm việc nhóm trong môi trường năng động.", ex: "I really enjoy collaborating in a fast-paced environment.", tip: "Ghi điểm mạnh về tinh thần hợp tác nhóm với HR." },
+      { id: "c15", track: "comm", cat: "Phỏng vấn Giao tiếp", en: "Everything is on track, and there are no blockers on my end.", ipa: "/ˈevriθɪŋ ɪz ɒn træk ænd ðer ɑːr noʊ ˈblɒkərz ɒn maɪ end/", vi: "Mọi việc vẫn đúng tiến độ, phía mình không có vướng mắc gì cả.", ex: "I'll finish my part today. Everything is on track, and no blockers on my end.", tip: "Câu chốt tiến độ gọn gàng trong mọi buổi họp." },
+      { id: "c16", track: "comm", cat: "Phỏng vấn Giao tiếp", en: "What are the top priorities for the person in this role?", ipa: "/wɒt ɑːr ðə tɒp praɪˈɒrətiz fɔːr ðə ˈpɜːrsn ɪn ðɪs roʊl/", vi: "Những ưu tiên quan trọng nhất cho người đảm nhận vị trí này là gì?", ex: "What are the top priorities for the person in this role in the first 3 months?", tip: "Câu hỏi ngược lại cực hay ở cuối buổi phỏng vấn." },
+
+      { id: "t1", track: "tech", cat: "Code, Debug & PR", en: "I wasn't able to reproduce the bug locally.", ipa: "/aɪ ˈwɒznt ˈeɪbl tə ˌriːprəˈduːs ðə bʌɡ ˈloʊkəli/", vi: "Mình chưa tái hiện lại được lỗi này trên máy cá nhân (local).", ex: "I wasn't able to reproduce the bug locally. Could you share the exact payload?", tip: "Thuật ngữ chuẩn ngành: 'reproduce a bug' (tái hiện lỗi)." },
+      { id: "t2", track: "tech", cat: "Code, Debug & PR", en: "We need to handle edge cases when the input payload is null.", ipa: "/wi niːd tə ˈhændl edʒ ˈkeɪsɪz wen ði ˈɪnpʊt ˈpeɪloʊd ɪz nʌl/", vi: "Chúng ta cần xử lý các trường hợp biên khi dữ liệu đầu vào bị rỗng (null).", ex: "Looks good overall! Just one nit: we need to handle edge cases when input is null.", tip: "'Nit:' trong Code Review báo hiệu góp ý nhỏ thiện chí." },
+      { id: "t3", track: "tech", cat: "Code, Debug & PR", en: "I refactored the legacy module to make it more maintainable.", ipa: "/aɪ ˌriːˈfæktərd ðə ˈleɡəsi ˈmɒdjuːl tə meɪk ɪt mɔːr meɪnˈteɪnəbl/", vi: "Mình đã tái cấu trúc lại mô-đun code cũ để dễ bảo trì hơn.", ex: "Yesterday, I refactored the legacy authentication module and added unit tests.", tip: "Cụm từ chuyên ngành: 'refactor legacy code' -> 'maintainable'." },
+      { id: "t4", track: "tech", cat: "Code, Debug & PR", en: "Let's roll back the deployment to mitigate the production outage.", ipa: "/lets roʊl bæk ðə dɪˈplɔɪmənt tə ˈmɪtɪɡeɪt ðə prəˈdʌkʃn ˈaʊtɪdʒ/", vi: "Hãy khôi phục về bản triển khai trước để giảm thiểu sự cố trên môi trường thật.", ex: "Error rates spiked—let's roll back the deployment immediately.", tip: "3 từ khóa xử lý sự cố: 'roll back', 'mitigate', 'outage'." },
+      { id: "t5", track: "tech", cat: "API, DB & Kiến trúc", en: "I have experience building scalable backend services.", ipa: "/aɪ hæv ɪkˈspɪriəns ˈbɪldɪŋ ˈskeɪləbl ˈbækend ˈsɜːrvɪsɪz/", vi: "Tôi có kinh nghiệm xây dựng các dịch vụ backend mở rộng chịu tải cao.", ex: "I have 3 years of experience building scalable backend services and RESTful APIs.", tip: "Câu giới thiệu năng lực chuyên môn chuẩn xác cho phỏng vấn IT." },
+      { id: "t6", track: "tech", cat: "API, DB & Kiến trúc", en: "By adding Redis caching, we reduced API response time by 40%.", ipa: "/baɪ ˈædɪŋ ˈredɪs ˈkæʃɪŋ wi rɪˈduːst ˌeɪpiːˈaɪ rɪˈspɒns taɪm baɪ ˈfɔːrti pərˈsent/", vi: "Nhờ bổ sung Redis cache, chúng tôi đã giảm 40% thời gian phản hồi API.", ex: "By adding Redis caching, we reduced API response time by 40%.", tip: "Luôn nêu thành tựu tối ưu hiệu năng kèm con số cụ thể." },
+      { id: "t7", track: "tech", cat: "API, DB & Kiến trúc", en: "This payment endpoint must be idempotent to safely handle retries.", ipa: "/ðɪs ˈpeɪmənt ˈendpɔɪnt mʌst bi ˌaɪdemˈpoʊtənt tə ˈseɪfli ˈhændl ˌriːˈtraɪz/", vi: "API thanh toán này phải có tính idempotent để không bị xử lý trùng khi gọi lại.", ex: "This payment endpoint must be idempotent to safely handle client retries.", tip: "'Idempotent' (/ˌaɪdemˈpoʊtənt/) là thuật ngữ cực đắt giá về API." },
+      { id: "t8", track: "tech", cat: "API, DB & Kiến trúc", en: "Missing database indexes caused a severe query bottleneck.", ipa: "/ˈmɪsɪŋ ˈdeɪtəbeɪs ˈɪndeksɪz kɔːzd ə sɪˈvɪr ˈkwɪri ˈbɒtlnek/", vi: "Việc thiếu chỉ mục database đã gây ra điểm nghẽn truy vấn nghiêm trọng.", ex: "Missing database indexes caused a severe query bottleneck.", tip: "'Query bottleneck' = điểm nghẽn cổ chai ở tầng truy vấn." },
+      { id: "t9", track: "tech", cat: "Thuật toán & Thiết kế", en: "First, let me clarify the functional requirements and constraints.", ipa: "/fɜːrst let mi ˈklærəfaɪ ðə ˈfʌŋkʃənl rɪˈkwaɪərmənts ænd kənˈstreɪnts/", vi: "Trước tiên, cho phép tôi làm rõ các yêu cầu chức năng và ràng buộc kỹ thuật.", ex: "Before coding, first let me clarify the functional requirements and constraints.", tip: "Bước mở đầu bắt buộc trong phỏng vấn System Design & Live Coding." },
+      { id: "t10", track: "tech", cat: "Thuật toán & Thiết kế", en: "There is a trade-off between low latency and strong consistency.", ipa: "/ðer ɪz ə ˈtreɪd ɒf bɪˈtwiːn loʊ ˈleɪtənsi ænd strɒŋ kənˈsɪstənsi/", vi: "Có một sự đánh đổi giữa độ trễ thấp và tính nhất quán dữ liệu chặt chẽ.", ex: "In distributed databases, there is a trade-off between low latency and strong consistency.", tip: "Phân tích 'trade-off' thể hiện tư duy thiết kế sâu sắc." },
+      { id: "t11", track: "tech", cat: "Thuật toán & Thiết kế", en: "We can optimize the time complexity from O(n²) to O(n) using a hash map.", ipa: "/wi kæn ˈɒptɪmaɪz ðə taɪm kəmˈpleksəti frɒm oʊ en skwerd tə oʊ en ˈjuːzɪŋ ə hæʃ mæp/", vi: "Ta có thể tối ưu độ phức tạp thời gian từ O(n²) xuống O(n) bằng bảng băm.", ex: "We can optimize the time complexity to O(n) using a hash map.", tip: "O(n²) đọc là 'Big O of n squared'." },
+      { id: "t12", track: "tech", cat: "Thuật toán & Thiết kế", en: "We used database transactions to prevent race conditions under high concurrency.", ipa: "/wi juːzd ˈdeɪtəbeɪs trænˈzækʃnz tə prɪˈvent reɪs kənˈdɪʃnz ˈʌndər haɪ kənˈkɜːrənsi/", vi: "Chúng tôi dùng transaction để ngăn lỗi tranh chấp dữ liệu khi truy cập đồng thời cao.", ex: "Transactions prevent race conditions under high concurrency.", tip: "Cặp từ chuyên sâu: 'race conditions' & 'high concurrency'." },
+      { id: "p1", track: "tech", cat: "Từ IT dễ phát âm sai", en: "Cache / Caching", ipa: "/kæʃ/ — Đọc giống hệt 'cash' (tiền mặt), KHÔNG đọc là 'cây-chờ' hay 'cát-xê'", vi: "Bộ nhớ đệm / Lưu vào bộ nhớ đệm", ex: "We should invalidate the cache whenever the user updates their profile.", tip: "Sửa đúng âm /kæʃ/ giúp bạn nghe ra ngay trong các cuộc họp kỹ thuật." },
+      { id: "p2", track: "tech", cat: "Từ IT dễ phát âm sai", en: "Queue", ipa: "/kjuː/ — Đọc y hệt chữ cái 'Q', KHÔNG đọc là 'quêu' hay 'kiu-ơ'", vi: "Hàng đợi (Message Queue, Task Queue)", ex: "Heavy background jobs are pushed into a message queue.", tip: "4 chữ 'ueue' phía sau hoàn toàn câm — chỉ đọc gọn âm /kjuː/." },
+      { id: "p3", track: "tech", cat: "Từ IT dễ phát âm sai", en: "Archive", ipa: "/ˈɑːrkaɪv/ — Âm 'ch' đọc là /k/, vần 'ive' đọc là /aɪv/ ('ác-kai-v')", vi: "Lưu trữ lâu dài / Kho lưu trữ", ex: "Old server logs are automatically moved to an archive.", tip: "Đừng đọc là 'ơ-chíp'! Âm /k/ giống trong từ 'Architecture'." },
+      { id: "p4", track: "tech", cat: "Từ IT dễ phát âm sai", en: "Asynchronous (Async / Await)", ipa: "/eɪˈsɪŋkrənəs/ | /ˈeɪsɪŋk əˈweɪt/ — Âm đầu đọc là /eɪ/ (như chữ A)", vi: "Bất đồng bộ (Không chặn luồng thực thi chính)", ex: "We use asynchronous calls so the UI doesn't freeze.", tip: "Trọng âm rơi vào âm 'SYN': a-SYN-chro-nous." },
+      { id: "p5", track: "tech", cat: "Từ IT dễ phát âm sai", en: "Deprecate / Deprecated", ipa: "/ˈdeprəkeɪt/ | /ˈdeprəkeɪtɪd/ — Nhấn âm 1 ('DÉP-rơ-kây-tịt')", vi: "Lỗi thời / Ngừng khuyến khích dùng (sắp bị gỡ ở bản sau)", ex: "This legacy method is deprecated and will be removed in v3.0.", tip: "Từ xuất hiện liên tục trong tài liệu Official Documentation." }
+    ];
+
+    const SAMPLE_READINGS = {
+      comm: [
+        { label: "Mẫu 1: Small Talk & Họp Online", text: `Small Talk & Starting a Remote Meeting:\n— "Hey everyone! Can you hear me clearly? While we wait for Alex to join, how's your week going so far?"\n— "Pretty good! Just been busy wrapping up a few tasks before the deadline. Sorry, you cut out for a second there—could you repeat the last part?"\n— "Sure! I was just asking if we're still on track for Friday. Just to make sure we're on the same page, let's do a quick sync this afternoon so nobody runs behind schedule."` },
+        { label: "Mẫu 2: Nhắn Slack Nhờ Giúp & Lùi Hạn", text: `Workplace Slack Message (Asking for Help & Deadline Update):\nHi Sarah! Thanks for reaching out. I'm currently looking into the issue you flagged, and I'll keep you posted on the progress.\n\nTo be transparent, I'm running a bit behind schedule due to an unexpected environment setup problem. Could you give me a hand with the access permissions when you have a moment? If possible, can we push the delivery deadline to tomorrow afternoon? I really appreciate your support!` },
+        { label: "Mẫu 3: Trả Lời Phỏng Vấn HR", text: `HR / Behavioral Interview Answer:\nThank you for having me today! Let me tell you a little bit about my background. Over the past two years, I've been working in a fast-paced team where clear communication is a top priority.\n\nI really enjoy collaborating with teammates to solve tough challenges. Whenever requirements aren't clear, I proactively reach out to ask for feedback and make sure everyone is on the same page.` }
+      ],
+      tech: [
+        { label: "Mẫu 1: Tài liệu API Docs", text: `Idempotent Payment API Documentation:\nWhen processing an asynchronous payment request, network timeouts can occur while the client is waiting for a response. To prevent duplicate transactions, include a unique Idempotency-Key in the request payload.\n\nIf the backend service receives a retry with the same key, it returns the cached response immediately. Note: The legacy v1 endpoint is deprecated and will be removed in the next deployment.` },
+        { label: "Mẫu 2: Bình luận Code Review (PR)", text: `Pull Request Code Review (#PR-208):\nGreat job refactoring this legacy module to make it more maintainable! Just two small nits before we merge:\n1. We need to handle edge cases when the input payload is null so it doesn't throw an unhandled exception.\n2. Under high concurrency, this query might become a database bottleneck. Adding Redis caching here could significantly reduce latency.` },
+        { label: "Mẫu 3: Báo cáo Sự cố Production", text: `Production Incident Report:\nShortly after the latest deployment, we observed a severe latency spike and partial outage on the authentication service. We weren't able to reproduce the bug locally at first.\n\nTo mitigate the outage immediately, we rolled back the deployment. After investigating server logs from the archive, we found the root cause: a race condition when invalidating expired tokens in the cache.` }
+      ]
+    };
+
+    const AVATAR_MAP = {
+      sakura: "./assets/sakura.png",
+      sasuke: "./assets/sasuke.png",
+      duo: "./assets/duo.png"
+    };
+
+    // =========================================================================
+    // 4. STATE MANAGEMENT: SUPABASE CLOUD + LOCAL FALLBACK CACHE
+    // =========================================================================
+    const DB_KEY = "sakura_flash_store_v1";
+
+    function createEmptyProfile() {
+      return {
+        displayName: "Học viên Sakura",
+        avatar: "sakura",
+        mastered: [],
+        customCards: [],
+        quizXp: 0,
+        bestStreak: 0,
+        dailyChecks: {},
+        lastTrack: "comm",
+        lastCat: "Chào hỏi & Small Talk",
+        lastIdx: 0,
+        standupDraft: {
+          greetingIdx: 0,
+          yesterday: "fixing the login bug and reviewing two pull requests",
+          today: "integrating the notification API and testing edge cases",
+          blocker: ""
+        },
+        updatedAt: new Date().toISOString()
+      };
+    }
+
+    let appStore = {
+      theme: "light",
+      currentUser: null,
+      users: {},
+      guestProfile: createEmptyProfile(),
+      cloudProfileCache: {},
+      dictCache: {}
+    };
+
+    try {
+      const savedRaw = localStorage.getItem(DB_KEY);
+      if (savedRaw) appStore = { ...appStore, ...JSON.parse(savedRaw) };
+    } catch (e) {}
+
+    function getActiveProfile() {
+      if (isCloudConfigured && cloudSessionUser) {
+        if (!appStore.cloudProfileCache[cloudSessionUser.id]) {
+          appStore.cloudProfileCache[cloudSessionUser.id] = createEmptyProfile();
+        }
+        return appStore.cloudProfileCache[cloudSessionUser.id];
+      }
+      if (!isCloudConfigured && appStore.currentUser && appStore.users[appStore.currentUser]) {
+        return appStore.users[appStore.currentUser].profile;
+      }
+      return appStore.guestProfile;
+    }
+
+    function getActiveAccountDisplay() {
+      if (isCloudConfigured && cloudSessionUser) {
+        const prof = getActiveProfile();
+        return {
+          isLogged: true,
+          displayName: prof.displayName || cloudSessionUser.user_metadata?.display_name || cloudSessionUser.email.split("@")[0],
+          subtitle: cloudSessionUser.email,
+          avatar: prof.avatar || cloudSessionUser.user_metadata?.avatar || "sakura"
+        };
+      }
+      if (!isCloudConfigured && appStore.currentUser && appStore.users[appStore.currentUser]) {
+        const u = appStore.users[appStore.currentUser];
+        return {
+          isLogged: true,
+          displayName: u.displayName,
+          subtitle: "@" + u.username + " (Lưu trên máy)",
+          avatar: u.avatar || "sakura"
+        };
+      }
+      return { isLogged: false, displayName: "Khách", subtitle: "", avatar: "sakura" };
+    }
+
+    let cloudSyncTimer = null;
+    function flashSaveStatus(txt) {
+      const el = document.getElementById("save-indicator");
+      if (el) el.textContent = txt;
+    }
+
+    function persistAll(customMsg) {
+      const prof = getActiveProfile();
+      prof.updatedAt = new Date().toISOString();
+      try {
+        localStorage.setItem(DB_KEY, JSON.stringify(appStore));
+      } catch (e) {}
+
+      const hhmm = new Date().toTimeString().slice(0, 5);
+      if (isCloudConfigured && cloudSessionUser) {
+        flashSaveStatus("Đang đồng bộ Cloud...");
+        clearTimeout(cloudSyncTimer);
+        cloudSyncTimer = setTimeout(() => pushStateToSupabase(), 350);
+      } else {
+        flashSaveStatus(customMsg || `Đã lưu (${hhmm})`);
+      }
+    }
+
+    async function pushStateToSupabase() {
+      if (!isCloudConfigured || !sbClient || !cloudSessionUser) return;
+      const prof = getActiveProfile();
+      const acc = getActiveAccountDisplay();
+      const totalXp = (prof.mastered ? prof.mastered.length : 0) * 25 + (prof.quizXp || 0);
+      const masteredCount = prof.mastered ? prof.mastered.length : 0;
+
+      try {
+        const [r1, r2] = await Promise.all([
+          sbClient.from("profiles").upsert({
+            user_id: cloudSessionUser.id,
+            display_name: acc.displayName,
+            avatar: acc.avatar,
+            total_xp: totalXp,
+            mastered_count: masteredCount,
+            best_streak: prof.bestStreak || 0,
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id" }),
+          sbClient.from("study_states").upsert({
+            user_id: cloudSessionUser.id,
+            state: prof,
+            updated_at: new Date().toISOString()
+          }, { onConflict: "user_id" })
+        ]);
+
+        const hhmm = new Date().toTimeString().slice(0, 5);
+        if (r1.error || r2.error) {
+          flashSaveStatus("Đã lưu tạm trên máy");
+        } else {
+          flashSaveStatus(`Đã lưu Cloud (${hhmm})`);
+        }
+      } catch (err) {
+        flashSaveStatus("Offline — Đã lưu tạm");
+      }
+    }
+
+    async function pullStateFromSupabase(user) {
+      if (!isCloudConfigured || !sbClient || !user) return;
+      flashSaveStatus("Đang tải dữ liệu...");
+      try {
+        const [profRes, stateRes] = await Promise.all([
+          sbClient.from("profiles").select("*").eq("user_id", user.id).maybeSingle(),
+          sbClient.from("study_states").select("*").eq("user_id", user.id).maybeSingle()
+        ]);
+
+        const existingLocal = appStore.cloudProfileCache[user.id] || createEmptyProfile();
+        const remoteState = stateRes.data?.state || {};
+        const mergedMastered = [...new Set([...(existingLocal.mastered || []), ...(remoteState.mastered || [])])];
+
+        const hydrated = {
+          ...createEmptyProfile(),
+          ...existingLocal,
+          ...remoteState,
+          mastered: mergedMastered,
+          displayName: profRes.data?.display_name || remoteState.displayName || user.user_metadata?.display_name || user.email.split("@")[0],
+          avatar: profRes.data?.avatar || remoteState.avatar || user.user_metadata?.avatar || "sakura",
+          bestStreak: Math.max(existingLocal.bestStreak || 0, remoteState.bestStreak || 0, profRes.data?.best_streak || 0),
+          quizXp: Math.max(existingLocal.quizXp || 0, remoteState.quizXp || 0)
+        };
+
+        appStore.cloudProfileCache[user.id] = hydrated;
+        localStorage.setItem(DB_KEY, JSON.stringify(appStore));
+
+        if (!profRes.data || !stateRes.data) {
+          await pushStateToSupabase();
+        } else {
+          const hhmm = new Date().toTimeString().slice(0, 5);
+          flashSaveStatus(`Đã đồng bộ (${hhmm})`);
+        }
+      } catch (err) {}
+      loadProfileIntoRuntime();
+    }
+
+    // =========================================================================
+    // 5. AUTHENTICATION FLOWS
+    // =========================================================================
+    let currentPage = "home";
+    let activeTrack = "comm";
+    let reviewMode = "flash";
+    let currentCat = "Chào hỏi & Small Talk";
+    let currentIdx = 0;
+    let flipped = false;
+    let streak = 0;
+    let activeQuiz = null;
+    let quizLocked = false;
+    let currentPopupData = null;
+    let selectedRegAvatar = "sakura";
+
+    function simpleHash(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return (h >>> 0).toString(16);
+    }
+
+    function openAuthModal() {
+      const acc = getActiveAccountDisplay();
+      document.getElementById("auth-msg").classList.add("hidden");
+
+      const banner = document.getElementById("cloud-mode-banner");
+      if (isCloudConfigured) {
+        banner.innerHTML = "<b>Đã kết nối Supabase Cloud Database!</b> Tài khoản của bạn đăng nhập và đồng bộ tiến trình trên mọi thiết bị.";
+      } else {
+        banner.innerHTML = "<b>Chế độ Local:</b> Bạn có thể đăng ký dùng ngay trên máy này, hoặc cấu hình <code>supabase-config.js</code> để bật đồng bộ Cloud.";
+      }
+
+      if (acc.isLogged) {
+        document.getElementById("auth-modal-title").textContent = "Hồ sơ của " + acc.displayName;
+        document.getElementById("auth-guest-view").classList.add("hidden");
+        document.getElementById("auth-profile-view").classList.remove("hidden");
+        document.getElementById("prof-avatar").src = AVATAR_MAP[acc.avatar] || AVATAR_MAP.sakura;
+        document.getElementById("prof-name").textContent = acc.displayName;
+        document.getElementById("prof-email").textContent = acc.subtitle;
+        document.getElementById("prof-stats").textContent = `${calcTotalXp()} XP • Đã thuộc ${getMasteredSet().size}/${allCards().length} thẻ`;
+        document.getElementById("prof-sync-note").innerHTML = isCloudConfigured
+          ? "<b>Đồng bộ Đám mây đang hoạt động:</b> Toàn bộ tiến trình học, cấp độ cây trưởng thành và điểm XP của bạn đang được lưu trên Supabase PostgreSQL."
+          : "<b>Lưu cục bộ trên trình duyệt:</b> Tiến trình được tự động lưu trên máy này.";
+      } else {
+        document.getElementById("auth-modal-title").textContent = "Đăng nhập / Đăng ký tài khoản";
+        document.getElementById("auth-guest-view").classList.remove("hidden");
+        document.getElementById("auth-profile-view").classList.add("hidden");
+        switchAuthTab("login");
+      }
+      document.getElementById("auth-modal").classList.remove("hidden");
+    }
+
+    function closeAuthModal() { document.getElementById("auth-modal").classList.add("hidden"); }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("tab-btn-login").classList.toggle("active", isLogin);
+      document.getElementById("tab-btn-register").classList.toggle("active", !isLogin);
+      document.getElementById("form-login").classList.toggle("hidden", !isLogin);
+      document.getElementById("form-register").classList.toggle("hidden", isLogin);
+      document.getElementById("auth-msg").classList.add("hidden");
+    }
+
+    function pickRegAvatar(key) {
+      selectedRegAvatar = key;
+      ["sakura", "sasuke", "duo"].forEach(k => document.getElementById("av-" + k).classList.toggle("selected", k === key));
+    }
+
+    function showAuthMsg(text, isErr) {
+      const el = document.getElementById("auth-msg");
+      el.textContent = text;
+      el.style.background = isErr ? "rgba(244, 63, 94, 0.12)" : "rgba(16, 185, 129, 0.14)";
+      el.style.color = isErr ? "var(--danger)" : "var(--success)";
+      el.classList.remove("hidden");
+    }
+
+    async function doRegister() {
+      const email = document.getElementById("reg-email").value.trim().toLowerCase();
+      const displayName = document.getElementById("reg-name").value.trim();
+      const pass = document.getElementById("reg-pass").value;
+
+      if (!email || !email.includes("@")) { showAuthMsg("Vui lòng nhập đúng địa chỉ Email (VD: minh@gmail.com).", true); return; }
+      if (!displayName) { showAuthMsg("Vui lòng nhập Tên hiển thị.", true); return; }
+      if (!pass || pass.length < 6) { showAuthMsg("Mật khẩu cần ít nhất 6 ký tự.", true); return; }
+
+      if (isCloudConfigured && sbClient) {
+        const btn = document.getElementById("btn-submit-reg");
+        btn.disabled = true;
+        btn.textContent = "Đang tạo tài khoản trên Cloud...";
+        const { data, error } = await sbClient.auth.signUp({
+          email,
+          password: pass,
+          options: { data: { display_name: displayName, avatar: selectedRegAvatar } }
+        });
+        btn.disabled = false;
+        btn.textContent = "Tạo tài khoản và Lưu lên Cloud";
+
+        if (error) {
+          showAuthMsg("Lỗi đăng ký: " + error.message, true);
+          return;
+        }
+
+        if (data.user) {
+          const carried = JSON.parse(JSON.stringify(appStore.guestProfile));
+          carried.displayName = displayName;
+          carried.avatar = selectedRegAvatar;
+          appStore.cloudProfileCache[data.user.id] = carried;
+          appStore.guestProfile = createEmptyProfile();
+          localStorage.setItem(DB_KEY, JSON.stringify(appStore));
+        }
+
+        if (data.session && data.user) {
+          cloudSessionUser = data.user;
+          await pushStateToSupabase();
+          loadProfileIntoRuntime();
+          closeAuthModal();
+        } else {
+          showAuthMsg("Đăng ký thành công! Vui lòng mở hộp thư Email bấm link xác nhận rồi Đăng nhập.", false);
+        }
+        return;
+      }
+
+      if (appStore.users[email]) { showAuthMsg("Email này đã đăng ký trên máy — hãy qua tab Đăng nhập.", true); return; }
+      const merged = JSON.parse(JSON.stringify(appStore.guestProfile));
+      merged.displayName = displayName;
+      merged.avatar = selectedRegAvatar;
+      appStore.users[email] = { username: email, displayName, passwordHash: simpleHash(pass), avatar: selectedRegAvatar, profile: merged };
+      appStore.currentUser = email;
+      appStore.guestProfile = createEmptyProfile();
+      persistAll("Đã tạo tài khoản");
+      loadProfileIntoRuntime();
+      closeAuthModal();
+    }
+
+    async function doLogin() {
+      const email = document.getElementById("login-email").value.trim().toLowerCase();
+      const pass = document.getElementById("login-pass").value;
+
+      if (!email || !pass) { showAuthMsg("Vui lòng nhập đầy đủ Email và Mật khẩu.", true); return; }
+
+      if (isCloudConfigured && sbClient) {
+        const btn = document.getElementById("btn-submit-login");
+        btn.disabled = true;
+        btn.textContent = "Đang đăng nhập Cloud...";
+        const { data, error } = await sbClient.auth.signInWithPassword({ email, password: pass });
+        btn.disabled = false;
+        btn.textContent = "Đăng nhập và Đồng bộ tiến trình";
+
+        if (error) {
+          showAuthMsg("Email hoặc mật khẩu chưa đúng (" + error.message + ")", true);
+          return;
+        }
+        cloudSessionUser = data.user;
+        await pullStateFromSupabase(data.user);
+        closeAuthModal();
+        return;
+      }
+
+      const u = appStore.users[email];
+      if (!u || u.passwordHash !== simpleHash(pass)) {
+        showAuthMsg("Email hoặc mật khẩu chưa đúng trên thiết bị này.", true);
+        return;
+      }
+      appStore.currentUser = email;
+      persistAll("Đã khôi phục tiến trình");
+      loadProfileIntoRuntime();
+      closeAuthModal();
+    }
+
+    async function doLogout() {
+      if (isCloudConfigured && sbClient) {
+        await pushStateToSupabase();
+        await sbClient.auth.signOut();
+        cloudSessionUser = null;
+      } else {
+        appStore.currentUser = null;
+      }
+      persistAll("Đã đăng xuất");
+      loadProfileIntoRuntime();
+      closeAuthModal();
+    }
+
+    // =========================================================================
+    // 6. LEADERBOARD
+    // =========================================================================
+    async function loadLeaderboard() {
+      const wrap = document.getElementById("leaderboard-list");
+      wrap.innerHTML = `<p style="color:var(--muted);">Đang tải bảng xếp hạng...</p>`;
+
+      if (isCloudConfigured && sbClient) {
+        const { data, error } = await sbClient
+          .from("profiles")
+          .select("user_id, display_name, avatar, total_xp, mastered_count, best_streak")
+          .order("total_xp", { ascending: false })
+          .limit(20);
+
+        if (error) {
+          wrap.innerHTML = `<p style="color:var(--danger);">Không thể tải bảng xếp hạng: ${escapeHtml(error.message)}</p>`;
+          return;
+        }
+
+        if (!data || data.length === 0) {
+          wrap.innerHTML = `<p style="color:var(--muted);">Chưa có học viên nào trên Bảng xếp hạng. Hãy Đăng ký tài khoản và học thẻ đầu tiên để dẫn đầu bảng nhé!</p>`;
+          return;
+        }
+
+        wrap.innerHTML = data.map((row, idx) => {
+          const isMe = cloudSessionUser && row.user_id === cloudSessionUser.id;
+          const st = getEarnedTreeStage(row.total_xp || 0);
+          const avSrc = AVATAR_MAP[row.avatar] || AVATAR_MAP.sakura;
+          return `
+            <div class="lb-row ${isMe ? "me" : ""}">
+              <div style="display:flex;align-items:center;gap:12px;">
+                <div class="lb-rank">#${idx + 1}</div>
+                <img src="${avSrc}" alt="Avatar" style="width:40px;height:44px;object-fit:contain;" />
+                <div>
+                  <div style="font-weight:900;">${escapeHtml(row.display_name)}${isMe ? " (Bạn)" : ""}</div>
+                  <div style="font-size:0.78rem;color:var(--muted);">Cây Cấp ${st.level} (${st.name}) • Đã thuộc ${row.mastered_count} thẻ • Chuỗi Quiz: ${row.best_streak}</div>
+                </div>
+              </div>
+              <div class="xp-pct-pill">${row.total_xp.toLocaleString("vi-VN")} XP</div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      wrap.innerHTML = `<p style="color:var(--muted);">Hãy kết nối Supabase Cloud để xem bảng xếp hạng trực tuyến giữa các học viên.</p>`;
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    // =========================================================================
+    // 7. CORE LEARNING UI & NAVIGATION
+    // =========================================================================
+    function loadProfileIntoRuntime() {
+      const prof = getActiveProfile();
+      activeTrack = prof.lastTrack || "comm";
+      currentCat = prof.lastCat || (activeTrack === "comm" ? "Chào hỏi & Small Talk" : "Code, Debug & PR");
+      currentIdx = prof.lastIdx || 0;
+      flipped = false;
+      streak = 0;
+
+      if (prof.standupDraft) {
+        const sel = document.getElementById("st-greeting");
+        if (sel && typeof prof.standupDraft.greetingIdx === "number") sel.selectedIndex = prof.standupDraft.greetingIdx;
+        document.getElementById("st-yesterday").value = prof.standupDraft.yesterday || "";
+        document.getElementById("st-today").value = prof.standupDraft.today || "";
+        document.getElementById("st-blocker").value = prof.standupDraft.blocker || "";
+      }
+
+      const today = new Date().toISOString().slice(0, 10);
+      const savedChecks = prof.dailyChecks || {};
+      const arr = savedChecks.date === today && Array.isArray(savedChecks.items) ? savedChecks.items : [false, false, false];
+      [1, 2, 3].forEach((n, idx) => {
+        const el = document.getElementById("chk-" + n);
+        if (el) el.checked = !!arr[idx];
+      });
+
+      applyTheme(appStore.theme || "light");
+      syncTrackButtons();
+      renderHome();
+      renderGardenPage();
+      renderCategories();
+      renderCard();
+      renderReaderSamples();
+      updateStandup(false);
+    }
+
+    function allCards() { return [...DEFAULT_CARDS, ...(getActiveProfile().customCards || [])]; }
+    function allCardsForTrack(track) { return allCards().filter(c => (c.track || "tech") === track); }
+    function getMasteredSet() { return new Set(getActiveProfile().mastered || []); }
+    function calcTotalXp() {
+      const prof = getActiveProfile();
+      return (prof.mastered ? prof.mastered.length : 0) * 25 + (prof.quizXp || 0);
+    }
+
+    function navigate(page) {
+      currentPage = page;
+      hidePopup();
+      ["home", "garden", "roadmap", "review", "materials", "tools", "leaderboard"].forEach(p => {
+        document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
+        document.getElementById("nav-" + p).classList.toggle("active", p === page);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (page === "home") renderHome();
+      if (page === "garden") renderGardenPage();
+      if (page === "review") { renderCategories(); renderCard(); if (reviewMode === "quiz") loadQuiz(); }
+      if (page === "materials") renderReaderSamples();
+      if (page === "tools") updateStandup(false);
+      if (page === "leaderboard") loadLeaderboard();
+    }
+
+    function resumeLastSession() {
+      const prof = getActiveProfile();
+      activeTrack = prof.lastTrack || "comm";
+      currentCat = prof.lastCat || "Tất cả";
+      currentIdx = prof.lastIdx || 0;
+      flipped = false;
+      syncTrackButtons();
+      setReviewMode("flash");
+      navigate("review");
+    }
+
+    function updateXpAndHeader() {
+      const xp = calcTotalXp();
+      const earned = getEarnedTreeStage(xp);
+      const acc = getActiveAccountDisplay();
+
+      document.getElementById("hero-sync-mode").textContent = isCloudConfigured ? "Cloud Database Online" : "lưu tiến trình tự động";
+
+      if (acc.isLogged) {
+        document.getElementById("nav-avatar").src = AVATAR_MAP[acc.avatar] || AVATAR_MAP.sakura;
+        document.getElementById("nav-user-label").textContent = `${acc.displayName} • ${xp} XP`;
+        document.getElementById("hero-welcome-tag").textContent = `Chào mừng ${acc.displayName}! Tiến trình học của bạn luôn được lưu và đồng bộ tự động.`;
+      } else {
+        document.getElementById("nav-avatar").src = "./assets/sakura.png";
+        document.getElementById("nav-user-label").textContent = `Đăng nhập / Đăng ký`;
+        document.getElementById("hero-welcome-tag").textContent = isCloudConfigured
+          ? `Nhấn "Đăng nhập / Đăng ký" ở góc phải trên để lưu tiến trình lên Cloud và chăm cây trưởng thành!`
+          : `Bôi đen bất kỳ từ tiếng Anh nào để xem nghĩa ngay! Nhấn "Đăng nhập" để lưu hồ sơ riêng.`;
+      }
+
+      const prof = getActiveProfile();
+      const lastLessonName = prof.lastCat && prof.lastCat !== "Tất cả" ? prof.lastCat : "Chào hỏi & Small Talk";
+      document.getElementById("btn-resume-last").textContent = `Học tiếp: ${lastLessonName} (Thẻ #${(prof.lastIdx || 0) + 1})`;
+      document.getElementById("btn-jump-garden").textContent = `Vườn cây: Cấp ${earned.level} (${earned.name})`;
+
+      document.getElementById("hero-comm-count").textContent = allCardsForTrack("comm").length;
+      document.getElementById("hero-tech-count").textContent = allCardsForTrack("tech").length;
+      document.getElementById("hero-xp-stat").textContent = `${xp} XP`;
+    }
+
+    function selectHomeTrack(track) {
+      activeTrack = track;
+      getActiveProfile().lastTrack = track;
+      persistAll();
+      syncTrackButtons();
+      renderHome();
+    }
+
+    function syncTrackButtons() {
+      const isComm = activeTrack === "comm";
+      ["home", "rev", "mat"].forEach(prefix => {
+        const cBtn = document.getElementById(`${prefix}-trk-comm`);
+        const tBtn = document.getElementById(`${prefix}-trk-tech`);
+        if (cBtn) cBtn.className = `trk-btn ${isComm ? "active-comm" : ""}`;
+        if (tBtn) tBtn.className = `trk-btn ${!isComm ? "active-tech" : ""}`;
+      });
+      document.getElementById("new-track").value = activeTrack;
+
+      const mascotSrc = isComm ? "./assets/sakura.png" : "./assets/sasuke.png";
+      document.getElementById("c-mascot-front").src = mascotSrc;
+      document.getElementById("c-mascot-back").src = mascotSrc;
+      document.getElementById("quiz-mascot").src = mascotSrc;
+      document.getElementById("dp-mascot").src = mascotSrc;
+      document.getElementById("c-tip-who").textContent = isComm ? "Mẹo từ Sakura:" : "Mẹo từ Sasuke:";
+      document.getElementById("quiz-subtitle").textContent = isComm
+        ? "Sakura đang đố bạn: Chặng Tiếng Anh Giao Tiếp"
+        : "Sasuke đang kiểm tra: Chặng Chuyên Ngành IT";
+    }
+
+    function renderHome() {
+      updateXpAndHeader();
+      syncTrackButtons();
+      const isComm = activeTrack === "comm";
+      const acc = getActiveAccountDisplay();
+      const helloName = acc.isLogged ? acc.displayName : "bạn";
+
+      const box = document.getElementById("home-chibi-box");
+      box.className = `chibi-talk-card ${isComm ? "" : "tech-mode"}`;
+      document.getElementById("home-chibi-img").src = isComm ? "./assets/sakura.png" : "./assets/sasuke.png";
+      document.getElementById("home-chibi-msg").innerHTML = isComm
+        ? `<b>Sakura:</b> Chào <b>${escapeHtml(helloName)}</b>! Mình cùng học <b>Chặng Giao Tiếp</b> theo từng bài bên dưới nhé. Gặp từ nào chưa rõ bạn chỉ cần <b>quét chuột bôi đen</b> là nghĩa tiếng Việt sẽ hiện ngay. Đừng quên ghé mục <b>Vườn cây</b> trên thanh menu để xem cây lớn lên theo điểm XP của bạn nha!`
+        : `<b>Sasuke:</b> Chào <b>${escapeHtml(helloName)}</b>. Đang ở <b>Chặng Chuyên Ngành IT</b>. Chọn bài học bên dưới để nắm chắc thuật ngữ phần mềm và phát âm chuẩn. Điểm tích lũy sẽ giúp cây của bạn trong mục <b>Vườn cây</b> phát triển qua từng cấp.`;
+
+      const cards = allCardsForTrack(activeTrack);
+      const cats = [...new Set(cards.map(c => c.cat))];
+      const mSet = getMasteredSet();
+
+      document.getElementById("lessons-grid").innerHTML = cats.map((cat, idx) => {
+        const items = cards.filter(c => c.cat === cat);
+        const done = items.filter(c => mSet.has(c.id)).length;
+        const sample = items[0] ? items[0].en : "";
+        return `
+          <div class="lesson-card" onclick="openLesson('${activeTrack}', '${cat.replace(/'/g, "\\'")}')">
+            <div>
+              <span class="lesson-num ${isComm ? "comm" : "tech"}">Bài ${idx + 1}</span>
+              <div class="lesson-name">${escapeHtml(cat)}</div>
+              <div class="lesson-preview">VD: "${escapeHtml(sample)}"</div>
+            </div>
+            <div class="lesson-foot">
+              <span>Đã thuộc: ${done}/${items.length}</span>
+              <span style="color:var(--pink-main);">Vào học</span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openLesson(track, cat) {
+      activeTrack = track;
+      currentCat = cat;
+      currentIdx = 0;
+      flipped = false;
+      const prof = getActiveProfile();
+      prof.lastTrack = track;
+      prof.lastCat = cat;
+      prof.lastIdx = 0;
+      persistAll();
+      syncTrackButtons();
+      setReviewMode("flash");
+      navigate("review");
+    }
+
+    function switchTrack(track) {
+      activeTrack = track;
+      const cards = allCardsForTrack(track);
+      currentCat = cards[0] ? cards[0].cat : "Tất cả";
+      currentIdx = 0;
+      flipped = false;
+      const prof = getActiveProfile();
+      prof.lastTrack = track;
+      prof.lastCat = currentCat;
+      prof.lastIdx = 0;
+      persistAll();
+      hidePopup();
+      syncTrackButtons();
+      updateXpAndHeader();
+      renderCategories();
+      renderCard();
+      renderReaderSamples();
+      if (reviewMode === "quiz") loadQuiz();
+    }
+
+    function setReviewMode(m) {
+      reviewMode = m;
+      const isFlash = m === "flash";
+      document.getElementById("sub-flash").classList.toggle("hidden", !isFlash);
+      document.getElementById("sub-quiz").classList.toggle("hidden", isFlash);
+      document.getElementById("btn-mode-flash").className = isFlash ? "primary" : "";
+      document.getElementById("btn-mode-quiz").className = !isFlash ? "primary" : "";
+      if (!isFlash) loadQuiz();
+    }
+
+    function filteredCards() {
+      const onlyUn = document.getElementById("only-unmastered").checked;
+      const mSet = getMasteredSet();
+      return allCardsForTrack(activeTrack).filter(c => {
+        const catOk = currentCat === "Tất cả" || c.cat === currentCat;
+        const mOk = !onlyUn || !mSet.has(c.id);
+        return catOk && mOk;
+      });
+    }
+
+    function renderCategories() {
+      const cards = allCardsForTrack(activeTrack);
+      const cats = ["Tất cả", ...new Set(cards.map(c => c.cat))];
+      document.getElementById("cat-pills").innerHTML = cats.map(cat => `
+        <button class="sm ${cat === currentCat ? "active" : ""}" onclick="selectCat('${cat.replace(/'/g, "\\'")}')">${escapeHtml(cat)}</button>
+      `).join("");
+    }
+
+    function selectCat(cat) {
+      currentCat = cat;
+      currentIdx = 0;
+      flipped = false;
+      const prof = getActiveProfile();
+      prof.lastCat = cat;
+      prof.lastIdx = 0;
+      persistAll();
+      renderCategories();
+      renderCard();
+    }
+
+    function onFilterChange() { currentIdx = 0; flipped = false; renderCard(); }
+
+    function renderCard() {
+      updateXpAndHeader();
+      const list = filteredCards();
+      const mSet = getMasteredSet();
+      const prefix = activeTrack === "comm" ? "Chặng Giao Tiếp" : "Chặng Chuyên Ngành IT";
+
+      if (!list.length) {
+        document.getElementById("c-tag").textContent = `${prefix} • ${currentCat}`;
+        document.getElementById("c-index").textContent = "0/0";
+        document.getElementById("c-front").classList.remove("hidden");
+        document.getElementById("c-back").classList.add("hidden");
+        document.getElementById("c-en").textContent = "Tuyệt vời! Bạn đã thuộc toàn bộ thẻ trong bài này.";
+        document.getElementById("c-ipa").textContent = "Hãy bỏ chọn 'Chỉ hiện thẻ chưa thuộc' hoặc chuyển sang bài học tiếp theo.";
+        return;
+      }
+
+      if (currentIdx >= list.length) currentIdx = 0;
+      const item = list[currentIdx];
+      const isMastered = mSet.has(item.id);
+
+      document.getElementById("c-tag").textContent = `${prefix} • ${item.cat}${isMastered ? " • Đã thuộc" : ""}`;
+      document.getElementById("c-index").textContent = `${currentIdx + 1}/${list.length}`;
+      document.getElementById("c-en").textContent = item.en;
+      document.getElementById("c-en-sub").textContent = item.en;
+      document.getElementById("c-ipa").textContent = item.ipa || "";
+      document.getElementById("c-vi").textContent = item.vi;
+      document.getElementById("c-ex").textContent = item.ex || "—";
+      document.getElementById("c-tip").textContent = item.tip || "Đọc to câu này 3 lần để ghi nhớ lâu hơn.";
+
+      document.getElementById("c-front").classList.toggle("hidden", flipped);
+      document.getElementById("c-back").classList.toggle("hidden", !flipped);
+
+      const btn = document.getElementById("btn-master");
+      btn.textContent = isMastered ? "Bỏ đánh dấu thuộc" : "Đã thuộc (+25 XP)";
+      btn.className = isMastered ? "" : "primary";
+    }
+
+    function handleCardClick() {
+      const sel = window.getSelection ? window.getSelection().toString().trim() : "";
+      if (sel.length > 0) return;
+      flipCard();
+    }
+    function flipCard() { if (filteredCards().length) { flipped = !flipped; renderCard(); } }
+    function nextCard() { const l = filteredCards(); if (!l.length) return; currentIdx = (currentIdx + 1) % l.length; flipped = false; getActiveProfile().lastIdx = currentIdx; persistAll(); hidePopup(); renderCard(); }
+    function prevCard() { const l = filteredCards(); if (!l.length) return; currentIdx = (currentIdx - 1 + l.length) % l.length; flipped = false; getActiveProfile().lastIdx = currentIdx; persistAll(); hidePopup(); renderCard(); }
+
+    function toggleMaster() {
+      const list = filteredCards();
+      if (!list.length) return;
+      const item = list[currentIdx];
+      const prof = getActiveProfile();
+      const set = new Set(prof.mastered || []);
+      if (set.has(item.id)) set.delete(item.id);
+      else set.add(item.id);
+      prof.mastered = [...set];
+      previewTreeLevel = null;
+      persistAll("Đã lưu thẻ (+XP)");
+      renderCard();
+    }
+
+    function loadQuiz() {
+      quizLocked = false;
+      const prof = getActiveProfile();
+      document.getElementById("q-feedback").classList.add("hidden");
+      const deck = allCardsForTrack(activeTrack);
+      const target = deck[Math.floor(Math.random() * deck.length)];
+      const others = deck.filter(c => c.id !== target.id).sort(() => Math.random() - 0.5).slice(0, 3);
+      const options = [target, ...others].sort(() => Math.random() - 0.5);
+      activeQuiz = { target, options };
+
+      document.getElementById("q-stats").textContent = `Chuỗi đúng: ${streak} | Kỷ lục: ${prof.bestStreak || 0}`;
+      document.getElementById("q-prompt").textContent = `Tình huống / Nghĩa: "${target.vi}"`;
+      document.getElementById("q-options").innerHTML = options.map((o, i) => `
+        <button id="qo-${i}" class="quiz-opt" onclick="pickQuiz(${i})">
+          <strong>${String.fromCharCode(65 + i)}.</strong> ${escapeHtml(o.en)}
+        </button>
+      `).join("");
+    }
+
+    function pickQuiz(idx) {
+      const sel = window.getSelection ? window.getSelection().toString().trim() : "";
+      if (sel.length > 0 || quizLocked) return;
+      quizLocked = true;
+      const prof = getActiveProfile();
+      const chosen = activeQuiz.options[idx];
+      const ok = chosen.id === activeQuiz.target.id;
+      if (ok) {
+        streak++;
+        prof.quizXp = (prof.quizXp || 0) + 15;
+        if (streak > (prof.bestStreak || 0)) prof.bestStreak = streak;
+        previewTreeLevel = null;
+        speakText(activeQuiz.target.en.split("/")[0], 1.0);
+        persistAll("Đã cộng +15 XP");
+        updateXpAndHeader();
+      } else {
+        streak = 0;
+      }
+      document.getElementById("q-stats").textContent = `Chuỗi đúng: ${streak} | Kỷ lục: ${prof.bestStreak || 0}`;
+
+      activeQuiz.options.forEach((o, i) => {
+        const el = document.getElementById("qo-" + i);
+        if (o.id === activeQuiz.target.id) el.classList.add("correct");
+        else if (i === idx && !ok) el.classList.add("wrong");
+      });
+
+      document.getElementById("q-fb-msg").innerHTML = ok
+        ? `<strong>Chính xác (+15 XP)!</strong> ${escapeHtml(activeQuiz.target.tip || "")}`
+        : `<strong>Đáp án chuẩn là:</strong> <b>${escapeHtml(activeQuiz.target.en)}</b>`;
+      document.getElementById("q-feedback").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // 8. HIGHLIGHT-TO-TRANSLATE ENGINE, BACKUP & HELPERS
+    // =========================================================================
+    function normalizeKey(raw) {
+      return raw.toLowerCase().replace(/^[^a-z0-9]+|[^a-z0-9]+$/gi, "").replace(/\s+/g, " ").trim();
+    }
+
+    function lookupOfflineDict(rawText) {
+      const clean = normalizeKey(rawText);
+      if (!clean) return null;
+      if (BUILTIN_DICT[clean]) return { word: rawText.trim(), ...BUILTIN_DICT[clean], source: "Từ điển tích hợp (Offline)" };
+
+      const cands = [];
+      if (clean.endsWith("ies") && clean.length > 4) cands.push(clean.slice(0, -3) + "y");
+      if (clean.endsWith("es") && clean.length > 4) cands.push(clean.slice(0, -2), clean.slice(0, -1));
+      if (clean.endsWith("s") && clean.length > 3) cands.push(clean.slice(0, -1));
+      if (clean.endsWith("ing") && clean.length > 5) cands.push(clean.slice(0, -3), clean.slice(0, -3) + "e");
+      if (clean.endsWith("ed") && clean.length > 4) cands.push(clean.slice(0, -2), clean.slice(0, -1));
+      if (clean.endsWith("ly") && clean.length > 4) cands.push(clean.slice(0, -2));
+
+      for (const c of cands) {
+        if (BUILTIN_DICT[c]) return { word: `${rawText.trim()} (gốc: ${c})`, ...BUILTIN_DICT[c], source: "Từ điển tích hợp (Offline)" };
+      }
+      if (appStore.dictCache[clean]) return { word: rawText.trim(), ...appStore.dictCache[clean], source: "Đã lưu trong sổ tay" };
+      return null;
+    }
+
+    async function fetchOnlineMeaning(rawText) {
+      const clean = normalizeKey(rawText);
+      let ipa = "", vi = "";
+      const tasks = [
+        fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(rawText.trim())}&langpair=en|vi`)
+          .then(r => r.json())
+          .then(d => { if (d?.responseData?.translatedText) vi = d.responseData.translatedText; })
+          .catch(() => {})
+      ];
+      if (clean.split(" ").length === 1 && /^[a-z-]+$/i.test(clean)) {
+        tasks.push(
+          fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(clean)}`)
+            .then(r => r.ok ? r.json() : null)
+            .then(arr => { if (Array.isArray(arr) && arr[0]) ipa = arr[0].phonetic || arr[0].phonetics?.find(p => p.text)?.text || ""; })
+            .catch(() => {})
+        );
+      }
+      await Promise.all(tasks);
+      if (vi) {
+        appStore.dictCache[clean] = { ipa, vi };
+        localStorage.setItem(DB_KEY, JSON.stringify(appStore));
+        return { word: rawText.trim(), ipa, vi, source: "Dịch tự động Online" };
+      }
+      return null;
+    }
+
+    function positionPopup(rect) {
+      const popup = document.getElementById("dict-popup");
+      popup.classList.remove("hidden");
+      const pw = popup.offsetWidth || 345;
+      const ph = popup.offsetHeight || 130;
+      let left = Math.max(12, Math.min(rect.left + rect.width / 2 - pw / 2, window.innerWidth - pw - 12));
+      let top = rect.top - ph - 10;
+      if (top < 10) top = rect.bottom + 10;
+      popup.style.left = `${left}px`;
+      popup.style.top = `${top}px`;
+    }
+
+    function renderPopupContent(data, isLoading) {
+      document.getElementById("dp-word").textContent = data.word;
+      document.getElementById("dp-ipa").textContent = data.ipa || "";
+      document.getElementById("dp-ipa").classList.toggle("hidden", !data.ipa);
+      document.getElementById("dp-meaning").textContent = isLoading ? "Đang dịch nghĩa tiếng Việt..." : data.vi;
+      document.getElementById("dp-source").textContent = data.source || "";
+      const saveBtn = document.getElementById("dp-save-btn");
+      saveBtn.textContent = "Lưu Flashcard";
+      saveBtn.disabled = !!isLoading;
+    }
+
+    async function handleTextSelection() {
+      const sel = window.getSelection();
+      if (!sel || sel.isCollapsed || sel.rangeCount === 0) return;
+      const selectedText = sel.toString().trim();
+      if (!selectedText || selectedText.length < 2 || selectedText.length > 120 || !/[a-zA-Z]/.test(selectedText)) return;
+
+      const anchorEl = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+      if (anchorEl && (anchorEl.closest("#dict-popup") || anchorEl.closest("#auth-modal") || ["INPUT", "TEXTAREA", "SELECT"].includes(anchorEl.tagName))) return;
+
+      const rect = sel.getRangeAt(0).getBoundingClientRect();
+      if (!rect.width && !rect.height) return;
+
+      const containerText = anchorEl ? (anchorEl.textContent || "").trim() : selectedText;
+      const contextSentence = containerText.length <= 180 ? containerText : selectedText;
+
+      const offlineHit = lookupOfflineDict(selectedText);
+      if (offlineHit) {
+        currentPopupData = { ...offlineHit, rawWord: selectedText, context: contextSentence };
+        renderPopupContent(currentPopupData, false);
+        positionPopup(rect);
+        return;
+      }
+
+      currentPopupData = { word: selectedText, rawWord: selectedText, ipa: "", vi: "", source: "Đang tra cứu...", context: contextSentence };
+      renderPopupContent(currentPopupData, true);
+      positionPopup(rect);
+
+      const onlineHit = await fetchOnlineMeaning(selectedText);
+      if (onlineHit) {
+        currentPopupData = { ...onlineHit, rawWord: selectedText, context: contextSentence };
+        renderPopupContent(currentPopupData, false);
+        positionPopup(rect);
+      } else {
+        currentPopupData.vi = "Chưa có sẵn Offline (bật mạng để dịch tự động mọi từ lạ, hoặc nhấn Nghe để nghe phát âm).";
+        currentPopupData.source = "Offline";
+        renderPopupContent(currentPopupData, false);
+      }
+    }
+
+    function hidePopup() { document.getElementById("dict-popup").classList.add("hidden"); }
+    function speakPopupWord() { if (currentPopupData) speakText(currentPopupData.rawWord || currentPopupData.word, 0.92); }
+
+    function savePopupToFlashcard() {
+      if (!currentPopupData || !currentPopupData.vi) return;
+      const prof = getActiveProfile();
+      prof.customCards = prof.customCards || [];
+      prof.customCards.push({
+        id: "custom_" + Date.now(),
+        track: activeTrack,
+        cat: "Từ của tôi",
+        en: currentPopupData.rawWord,
+        ipa: currentPopupData.ipa || "",
+        vi: currentPopupData.vi,
+        ex: currentPopupData.context || currentPopupData.rawWord,
+        tip: "Từ được bạn bôi đen và lưu nhanh vào tài khoản."
+      });
+      persistAll("Đã lưu thẻ mới");
+      updateXpAndHeader();
+      if (currentPage === "home") renderHome();
+      const btn = document.getElementById("dp-save-btn");
+      btn.textContent = "Đã lưu";
+      btn.disabled = true;
+    }
+
+    document.addEventListener("mouseup", () => setTimeout(handleTextSelection, 20));
+    document.addEventListener("mousedown", (e) => { if (!e.target.closest("#dict-popup")) hidePopup(); });
+
+    function speakText(text, rate) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-US";
+      u.rate = rate || 1.0;
+      window.speechSynthesis.speak(u);
+    }
+
+    function speakCard(rate) {
+      const list = filteredCards();
+      if (!list.length) return;
+      const item = list[currentIdx];
+      const text = item.cat === "Từ IT dễ phát âm sai" ? `${item.en.split("(")[0].split("/")[0]}. ${item.ex}` : item.en;
+      speakText(text, rate);
+    }
+
+    function renderReaderSamples() {
+      const samples = SAMPLE_READINGS[activeTrack] || SAMPLE_READINGS.comm;
+      document.getElementById("reader-samples").innerHTML = samples.map((s, idx) => `
+        <button class="sm" onclick="pickReaderSample(${idx})">${s.label}</button>
+      `).join("");
+      pickReaderSample(0);
+    }
+    function pickReaderSample(idx) {
+      const samples = SAMPLE_READINGS[activeTrack] || SAMPLE_READINGS.comm;
+      document.getElementById("reader-input").value = (samples[idx] || samples[0]).text;
+      syncReader();
+    }
+    function syncReader() {
+      const val = document.getElementById("reader-input").value.trim();
+      document.getElementById("reader-display").textContent = val || "Dán đoạn tiếng Anh vào ô bên trên để đọc và bôi đen tra từ...";
+    }
+
+    function addCustomCard() {
+      const track = document.getElementById("new-track").value;
+      const cat = document.getElementById("new-cat").value.trim() || "Từ của tôi";
+      const en = document.getElementById("new-en").value.trim();
+      const vi = document.getElementById("new-vi").value.trim();
+      const ipa = document.getElementById("new-ipa").value.trim();
+      const ex = document.getElementById("new-ex").value.trim();
+      if (!en || !vi) { alert("Vui lòng nhập Câu/Từ tiếng Anh và Nghĩa tiếng Việt."); return; }
+
+      const prof = getActiveProfile();
+      prof.customCards = prof.customCards || [];
+      prof.customCards.push({ id: "custom_" + Date.now(), track, cat, en, vi, ipa, ex: ex || en, tip: "Thẻ do bạn tự bổ sung." });
+      persistAll("Đã thêm thẻ mới");
+
+      document.getElementById("new-en").value = "";
+      document.getElementById("new-vi").value = "";
+      document.getElementById("new-ipa").value = "";
+      document.getElementById("new-ex").value = "";
+      openLesson(track, cat);
+    }
+
+    function getStandupText() {
+      const g = document.getElementById("st-greeting").value;
+      const y = document.getElementById("st-yesterday").value.trim() || "my assigned tasks";
+      const t = document.getElementById("st-today").value.trim() || "continuing yesterday's work";
+      const b = document.getElementById("st-blocker").value.trim();
+      const blockerLine = b
+        ? `Currently, I'm blocked by ${b}. Could someone give me a hand with this after the meeting?`
+        : `Everything is on track, and there are no blockers on my end.`;
+      return `${g}\n- Yesterday, I worked on ${y}.\n- Today, I'm focusing on ${t}.\n- ${blockerLine}`;
+    }
+
+    function updateStandup(shouldPersist) {
+      document.getElementById("st-output").textContent = getStandupText();
+      if (shouldPersist) {
+        const prof = getActiveProfile();
+        prof.standupDraft = {
+          greetingIdx: document.getElementById("st-greeting").selectedIndex,
+          yesterday: document.getElementById("st-yesterday").value,
+          today: document.getElementById("st-today").value,
+          blocker: document.getElementById("st-blocker").value
+        };
+        persistAll();
+      }
+    }
+    function speakStandup(rate) { speakText(getStandupText().replace(/-/g, ""), rate); }
+    function copyStandup() {
+      navigator.clipboard.writeText(getStandupText()).then(() => {
+        const btn = document.getElementById("btn-copy-st");
+        btn.textContent = "Đã sao chép";
+        setTimeout(() => { btn.textContent = "Sao chép gửi Slack/Teams"; }, 1800);
+      });
+    }
+
+    function applyTheme(theme) {
+      const isDark = theme === "dark";
+      document.documentElement.classList.toggle("dark", isDark);
+      document.getElementById("theme-toggle-btn").textContent = isDark ? "Chế độ sáng" : "Chế độ đêm";
+    }
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      appStore.theme = isDark ? "dark" : "light";
+      document.getElementById("theme-toggle-btn").textContent = isDark ? "Chế độ sáng" : "Chế độ đêm";
+      localStorage.setItem(DB_KEY, JSON.stringify(appStore));
+    }
+
+    function saveChecks() {
+      const today = new Date().toISOString().slice(0, 10);
+      const items = [1, 2, 3].map(i => document.getElementById("chk-" + i).checked);
+      getActiveProfile().dailyChecks = { date: today, items };
+      persistAll("Đã lưu checklist");
+    }
+
+    function exportProgressFile() {
+      const prof = getActiveProfile();
+      const blob = new Blob([JSON.stringify(prof, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "sakura-flash-progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importProgressFile(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        try {
+          const imported = JSON.parse(ev.target.result);
+          const prof = getActiveProfile();
+          if (Array.isArray(imported.mastered)) {
+            Object.assign(prof, imported);
+            persistAll("Đã nạp tiến trình");
+            loadProfileIntoRuntime();
+            closeAuthModal();
+            alert("Nạp tiến trình học thành công!");
+          } else {
+            alert("File không đúng định dạng tiến trình.");
+          }
+        } catch (err) { alert("Không thể đọc file này."); }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+      if (e.code === "Escape") { hidePopup(); closeAuthModal(); return; }
+      if (currentPage !== "review" || reviewMode !== "flash") return;
+      if (e.code === "Space") { e.preventDefault(); flipCard(); }
+      else if (e.code === "ArrowRight") nextCard();
+      else if (e.code === "ArrowLeft") prevCard();
+    });
+
+    // =========================================================================
+    // 9. BOOTSTRAP
+    // =========================================================================
+    (async function bootstrap() {
+      loadProfileIntoRuntime();
+      if (isCloudConfigured && sbClient) {
+        const { data } = await sbClient.auth.getSession();
+        if (data?.session?.user) {
+          cloudSessionUser = data.session.user;
+          await pullStateFromSupabase(cloudSessionUser);
+        }
+        sbClient.auth.onAuthStateChange((_event, session) => {
+          cloudSessionUser = session?.user || null;
+          updateXpAndHeader();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
