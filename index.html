@@ -1092,6 +1092,7 @@
         <button id="nav-review" class="nav-link" onclick="navigate('review')">Ôn tập</button>
         <button id="nav-materials" class="nav-link" onclick="navigate('materials')">Học liệu</button>
         <button id="nav-tools" class="nav-link" onclick="navigate('tools')">Công cụ</button>
+        <button id="nav-speaking" class="nav-link" onclick="navigate('speaking')">Luyện nói</button>
         <button id="nav-leaderboard" class="nav-link" onclick="navigate('leaderboard')">Xếp hạng</button>
       </nav>
 
@@ -1534,6 +1535,61 @@
           <button onclick="speakStandup(0.8)">Nghe chậm (0.8x) để nhại theo</button>
           <button onclick="copyStandup()" id="btn-copy-st">Sao chép gửi Slack/Teams</button>
         </div>
+      </div>
+    </section>
+
+    <!-- PAGE: LUYEN NOI (CHAM THEO IELTS SPEAKING) -->
+    <section id="page-speaking" class="hidden">
+      <div class="white-stage">
+        <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:space-between;margin-bottom:16px;">
+          <div style="display:flex;align-items:center;gap:14px;">
+            <img id="spk-mascot" src="./assets/sakura.png" alt="Giám khảo" style="height:66px;width:auto;object-fit:contain;" />
+            <div>
+              <h2 class="stage-title" style="margin:0;font-size:1.6rem;">Luyện nói và chấm điểm kiểu IELTS</h2>
+              <p class="stage-sub" style="margin:3px 0 0;">Giám khảo hôm nay: <b id="spk-examiner">Sakura</b>. Chấm 4 tiêu chí: Fluency, Lexical Resource, Grammar, Pronunciation và độ đúng trọng tâm.</p>
+            </div>
+          </div>
+          <div class="track-switch-pills">
+            <button id="spk-grp-life" class="trk-btn active-comm" onclick="spkSetGroup('life')"><img src="./assets/sakura.png" alt="" /><span>Giao tiếp đời sống</span></button>
+            <button id="spk-grp-it" class="trk-btn" onclick="spkSetGroup('it')"><img src="./assets/sasuke.png" alt="" /><span>Chuyên ngành IT</span></button>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button id="spk-part-1" class="sm primary" onclick="spkSetPart(1)">Part 1</button>
+          <button id="spk-part-2" class="sm" onclick="spkSetPart(2)">Part 2 (cue card)</button>
+          <button id="spk-part-3" class="sm" onclick="spkSetPart(3)">Part 3</button>
+          <button class="sm" onclick="spkNextQuestion()">Câu hỏi khác</button>
+        </div>
+
+        <div id="spk-card" class="spk-card">
+          <div id="spk-meta" class="spk-meta"></div>
+          <div id="spk-question" class="spk-q"></div>
+          <div id="spk-bullets"></div>
+          <div id="spk-useful" style="font-size:0.82rem;color:var(--muted);margin-top:10px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;">
+            <button class="sm" onclick="spkSpeakQuestion()">Nghe câu hỏi</button>
+            <button id="spk-prep-btn" class="sm hidden" onclick="spkPrep()">Chuẩn bị 60 giây</button>
+            <span id="spk-timer" class="spk-timer">00:00</span>
+            <button id="spk-rec-btn" class="primary" onclick="spkToggleRecord()">Bắt đầu nói</button>
+          </div>
+        </div>
+
+        <div id="spk-support-note" class="spk-note hidden">Trình duyệt này chưa hỗ trợ ghi âm nhận dạng giọng nói. Hãy mở bằng Google Chrome hoặc Microsoft Edge, hoặc gõ câu trả lời vào ô bên dưới để chấm.</div>
+
+        <label style="margin-top:16px;">Lời bạn nói (bôi đen từ lạ để xem nghĩa):</label>
+        <div id="spk-live" class="spk-live"></div>
+
+        <label style="margin-top:14px;">Hoặc gõ / dán câu trả lời tiếng Anh để chấm (không đo được tốc độ và phát âm):</label>
+        <textarea id="spk-typed" rows="3" placeholder="Type your answer here..."></textarea>
+        <div style="margin-top:10px;"><button onclick="spkGradeTyped()">Chấm văn bản này</button></div>
+
+        <div id="spk-result" style="margin-top:20px;"></div>
+      </div>
+
+      <div class="white-stage">
+        <h3 style="margin:0 0 12px;font-size:1.2rem;font-weight:900;color:var(--pink-deep);">Lịch sử luyện nói gần đây</h3>
+        <div id="spk-history"></div>
       </div>
     </section>
 
@@ -2676,7 +2732,8 @@
       if (page !== "garden") stopLifecycleAutoplay();
       currentPage = page;
       hidePopup();
-      ["home", "garden", "roadmap", "review", "materials", "tools", "leaderboard"].forEach(p => {
+      if (page !== "speaking" && typeof spkAbort === "function") spkAbort();
+      ["home", "garden", "roadmap", "review", "materials", "tools", "speaking", "leaderboard"].forEach(p => {
         document.getElementById("page-" + p).classList.toggle("hidden", p !== page);
         document.getElementById("nav-" + p).classList.toggle("active", p === page);
       });
@@ -2687,6 +2744,7 @@
       if (page === "materials") renderReaderSamples();
       if (page === "tools") updateStandup(false);
       if (page === "leaderboard") loadLeaderboard();
+      if (page === "speaking" && typeof renderSpeakingPage === "function") renderSpeakingPage();
     }
 
     function resumeLastSession() {
@@ -3295,5 +3353,6 @@
       }
     })();
   </script>
+  <script src="./speaking.js"></script>
 </body>
 </html>
