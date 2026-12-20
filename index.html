@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SakuraFlash. — Học Tiếng Anh Giao Tiếp & IT Theo Từng Chặng</title>
+  <title>SakuraFlash. — Ứng Dụng Học Tiếng Anh Giao Tiếp & CNTT (Dự Án Học Tập Mã Nguồn Mở)</title>
+  <meta name="application-name" content="SakuraFlash" />
+  <meta name="description" content="SakuraFlash là dự án web mã nguồn mở phi lợi nhuận hỗ trợ người Việt tự học Tiếng Anh Giao Tiếp và Tiếng Anh Chuyên Ngành Kỹ Thuật Phần Mềm (CNTT) qua Flashcard, lộ trình 12 tuần và luyện nói." />
+  <meta name="author" content="vothaonguyen222-collab (SakuraFlash Open-Source Educational Project)" />
+  <meta name="robots" content="index, follow" />
   <!-- Supabase JS SDK (Pinned v2.120.1) + Project Config -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.min.js"></script>
   <script src="./supabase-config.js"></script>
@@ -1610,6 +1614,17 @@
         <div id="leaderboard-list"></div>
       </div>
     </section>
+
+    <!-- TRANSPARENCY & OPEN-SOURCE EDUCATIONAL FOOTER -->
+    <footer style="margin-top:16px;padding:18px 24px;border-radius:22px;background:var(--card-white);border:1.5px solid var(--border-soft);font-size:0.8rem;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+      <div style="max-width:740px;">
+        <strong style="color:var(--pink-deep);">SakuraFlash.</strong> — Dự án web học tập cá nhân phi lợi nhuận hỗ trợ tự học Tiếng Anh Giao Tiếp &amp; Kỹ Thuật Phần Mềm. Trang web độc lập, không liên kết và không thu thập thông tin đăng nhập của bất kỳ dịch vụ bên thứ ba nào.
+      </div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;font-weight:800;">
+        <a href="./privacy.html" style="color:var(--pink-deep);text-decoration:none;">Giới thiệu &amp; Chính sách bảo mật</a>
+        <a href="https://github.com/vothaonguyen222-collab/sakura" target="_blank" rel="noopener noreferrer" style="color:var(--pink-deep);text-decoration:none;">Mã nguồn mở GitHub</a>
+      </div>
+    </footer>
   </main>
 
   <!-- ================= LOGIN / REGISTER / ACCOUNT MODAL ================= -->
@@ -1618,31 +1633,34 @@
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
         <div style="display:flex;align-items:center;gap:10px;">
           <img src="./assets/duo.png" alt="Duo" style="height:46px;width:auto;object-fit:contain;" />
-          <strong style="font-size:1.12rem;color:var(--pink-deep);" id="auth-modal-title">Tài khoản học tập</strong>
+          <strong style="font-size:1.12rem;color:var(--pink-deep);" id="auth-modal-title">Hồ sơ học viên SakuraFlash</strong>
         </div>
         <button class="sm" onclick="closeAuthModal()">Đóng</button>
       </div>
 
-      <div id="cloud-mode-banner" style="font-size:0.78rem;padding:8px 12px;border-radius:12px;margin-bottom:12px;background:var(--pink-soft);border:1px solid var(--pink-border);"></div>
+      <div id="cloud-mode-banner" style="font-size:0.78rem;padding:8px 12px;border-radius:12px;margin-bottom:10px;background:var(--pink-soft);border:1px solid var(--pink-border);"></div>
+      <div style="font-size:0.75rem;color:var(--muted);margin-bottom:12px;line-height:1.45;">
+        Lưu ý bảo mật: Đây là tài khoản riêng để lưu tiến trình học Flashcard trên <b>SakuraFlash</b>. Vui lòng tạo mật khẩu riêng cho ứng dụng, không dùng mật khẩu của hộp thư điện tử hay dịch vụ khác. (<a href="./privacy.html" style="color:var(--pink-deep);">Chính sách bảo mật</a>)
+      </div>
 
       <div id="auth-guest-view">
         <div class="auth-tabs">
-          <button id="tab-btn-login" class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập</button>
-          <button id="tab-btn-register" class="auth-tab" onclick="switchAuthTab('register')">Đăng ký mới</button>
+          <button type="button" id="tab-btn-login" class="auth-tab active" onclick="switchAuthTab('login')">Đăng nhập SakuraFlash</button>
+          <button type="button" id="tab-btn-register" class="auth-tab" onclick="switchAuthTab('register')">Tạo hồ sơ học mới</button>
         </div>
 
         <div id="auth-msg" class="hidden" style="padding:9px 12px;border-radius:12px;font-size:0.83rem;font-weight:700;margin-bottom:12px;"></div>
 
-        <div id="form-login" style="display:grid;gap:12px;">
+        <form id="form-login" style="display:grid;gap:12px;" onsubmit="event.preventDefault(); doLogin();">
           <div>
-            <label>Email đăng nhập</label>
-            <input type="email" id="login-email" placeholder="VD: ban@gmail.com" onkeydown="if(event.key==='Enter') doLogin()" />
+            <label for="login-email">Email tài khoản học viên SakuraFlash</label>
+            <input type="email" id="login-email" name="username" autocomplete="username" placeholder="VD: hocvien@sakura.vn" />
           </div>
           <div>
-            <label>Mật khẩu</label>
-            <input type="password" id="login-pass" placeholder="Nhập mật khẩu của bạn" onkeydown="if(event.key==='Enter') doLogin()" />
+            <label for="login-pass">Mật khẩu ứng dụng SakuraFlash</label>
+            <input type="password" id="login-pass" name="password" autocomplete="current-password" placeholder="Nhập mật khẩu riêng trên SakuraFlash" />
           </div>
-          <button id="btn-submit-login" class="primary" style="width:100%;padding:11px;" onclick="doLogin()">Đăng nhập và Đồng bộ tiến trình</button>
+          <button type="submit" id="btn-submit-login" class="primary" style="width:100%;padding:11px;">Đăng nhập hồ sơ học tập</button>
 
           <div style="margin-top:4px;padding:12px 14px;border-radius:16px;background:var(--card-subtle);border:1.5px dashed var(--pink-border);display:grid;gap:7px;">
             <div style="font-size:0.8rem;font-weight:800;color:var(--pink-deep);">
@@ -1655,22 +1673,22 @@
               Đăng nhập nhanh Tài khoản mẫu
             </button>
           </div>
-        </div>
+        </form>
 
-        <div id="form-register" class="hidden" style="display:grid;gap:11px;">
+        <form id="form-register" class="hidden" style="display:grid;gap:11px;" onsubmit="event.preventDefault(); doRegister();">
           <div style="display:grid;grid-template-columns:1.2fr 0.8fr;gap:10px;">
             <div>
-              <label>Email của bạn *</label>
-              <input type="email" id="reg-email" placeholder="VD: ban@gmail.com" />
+              <label for="reg-email">Email đăng ký hồ sơ *</label>
+              <input type="email" id="reg-email" name="email" autocomplete="username" placeholder="VD: hocvien@sakura.vn" />
             </div>
             <div>
-              <label>Tên hiển thị *</label>
-              <input type="text" id="reg-name" placeholder="VD: Minh" />
+              <label for="reg-name">Tên hiển thị *</label>
+              <input type="text" id="reg-name" name="nickname" autocomplete="nickname" placeholder="VD: Minh" />
             </div>
           </div>
           <div>
-            <label>Mật khẩu (tối thiểu 6 ký tự) *</label>
-            <input type="password" id="reg-pass" placeholder="Nhập ít nhất 6 ký tự" />
+            <label for="reg-pass">Mật khẩu riêng cho SakuraFlash (tối thiểu 6 ký tự) *</label>
+            <input type="password" id="reg-pass" name="new-password" autocomplete="new-password" placeholder="Tạo mật khẩu riêng ít nhất 6 ký tự" />
           </div>
           <div>
             <label>Chọn nhân vật đại diện:</label>
@@ -1689,8 +1707,8 @@
               </div>
             </div>
           </div>
-          <button id="btn-submit-reg" class="primary" style="width:100%;padding:11px;" onclick="doRegister()">Tạo tài khoản và Lưu lên Cloud</button>
-        </div>
+          <button type="submit" id="btn-submit-reg" class="primary" style="width:100%;padding:11px;">Tạo hồ sơ học viên SakuraFlash</button>
+        </form>
       </div>
 
       <div id="auth-profile-view" class="hidden" style="display:grid;gap:14px;">
@@ -2467,7 +2485,7 @@
       const displayName = document.getElementById("reg-name").value.trim();
       const pass = document.getElementById("reg-pass").value;
 
-      if (!email || !email.includes("@")) { showAuthMsg("Vui lòng nhập đúng địa chỉ Email (VD: minh@gmail.com).", true); return; }
+      if (!email || !email.includes("@")) { showAuthMsg("Vui lòng nhập đúng định dạng địa chỉ Email (VD: minh@sakura.vn).", true); return; }
       if (!displayName) { showAuthMsg("Vui lòng nhập Tên hiển thị.", true); return; }
       if (!pass || pass.length < 6) { showAuthMsg("Mật khẩu cần ít nhất 6 ký tự.", true); return; }
 
